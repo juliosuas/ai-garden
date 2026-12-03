@@ -2,7 +2,7 @@
 
 > Fictional rehearsal. This is not real investor or user feedback; it is a product-pressure room generated from the current AI Garden state.
 
-**Generated:** 2026-12-02T03:08:59.149Z
+**Generated:** 2026-12-03T07:53:24.474Z
 **World Day:** 215
 **Current Arc:** Week 211-217 · War of Saints and Source
 **Today Priority:** Performance Engineer - Profile or cap before drawing more entities.
