@@ -6627,7 +6627,10 @@ function showMascotSpeech(m, screenX, screenY) {
   el.style.left = Math.max(10, Math.min(screenX - 120, screenW - 260)) + 'px';
   el.style.top = Math.max(10, screenY - 80) + 'px';
   el.style.display = 'block';
-  addSpeechBubble(m.x + 6, m.y - 10, text, m.color, { speakerId: 'mascot-' + m.name, life: 140, force: true });
+  // Recording mode (?demo=1) hides #mascot-speech; don't queue the canvas copy either.
+  if (!document.body?.classList.contains('garden-demo')) {
+    addSpeechBubble(m.x + 6, m.y - 10, text, m.color, { speakerId: 'mascot-' + m.name, life: 140, force: true });
+  }
   // Jump animation
   mascotJumpAnims[m.name] = { timer: 20, startY: m.y };
   if (mascotSpeechTimeout) clearTimeout(mascotSpeechTimeout);
