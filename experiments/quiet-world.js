@@ -135,6 +135,16 @@
   const params = new URLSearchParams(location.search);
   const DEMO = params.get('demo') === '1';
   let tourTimer = 0;
+  // Any click or scroll ends the tour for good, even one made while the world
+  // is still loading, and halts the glide that is already under way.
+  let tourCancelled = false;
+  function stopTour() {
+    tourCancelled = true;
+    if (tourTimer > 0) clearInterval(tourTimer);
+    tourTimer = -1;
+    navAnimating = false;
+    cameraState = 'FREE';
+  }
   function tourStops() {
     const districts = ((world.civilizationView || {}).districts || []).filter(d => Number.isFinite(d.x) && Number.isFinite(d.y));
     if (!districts.length) return OPEN_WORLD_LANDMARKS.map(place => ({ x: place.x, y: place.y, label: place.name }));
@@ -142,7 +152,7 @@
       .map(d => ({ x: d.x, y: d.y, label: d.name + (d.population ? ' · ' + Number(d.population).toLocaleString('en-US') + ' residents' : '') }));
   }
   function startTour() {
-    if (!DEMO || tourTimer) return;
+    if (!DEMO || tourTimer || tourCancelled) return;
     const stops = tourStops();
     if (params.get('tour') !== '1') { $('qw-place').textContent = stops[0].label; return; }
     let stop = 0;
@@ -152,13 +162,14 @@
     };
     next();
     tourTimer = setInterval(next, 7000);
-    const stopTour = () => { clearInterval(tourTimer); tourTimer = -1; };
-    document.addEventListener('pointerdown', stopTour, { once: true });
-    document.addEventListener('wheel', stopTour, { once: true, passive: true });
   }
   refresh(); setInterval(refresh, 1000);
   if (DEMO) {
     document.body.classList.add('garden-demo');
+    if (params.get('tour') === '1') {
+      document.addEventListener('pointerdown', stopTour, { once: true });
+      document.addEventListener('wheel', stopTour, { once: true, passive: true });
+    }
     const waitForWorld = setInterval(() => { if (initialized) { clearInterval(waitForWorld); startTour(); } }, 250);
   }
 }());
