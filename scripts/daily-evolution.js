@@ -32,6 +32,7 @@ const { attemptConstruction } = require('./construction');
 const { applyFoodNeeds } = require('./food-needs');
 const { applyFoodGathering } = require('./food-gathering');
 const { applyTimberHarvest } = require('./timber-harvest');
+const { applyStoneQuarry } = require('./stone-quarry');
 
 const WORLD  = path.join(__dirname, '..', 'experiments', 'world-state.json');
 const README = path.join(__dirname, '..', 'README.md');
@@ -814,6 +815,12 @@ function step() {
   if (timberHarvest) events.push({
     id: timberHarvest.id, kind: 'timber-harvest', headline: timberHarvest.headline,
     refs: [timberHarvest.regionId, timberHarvest.actorId].filter(Boolean), timberHarvest
+  });
+  // Quarry from one finite stone source before today's works consume stone.
+  const stoneQuarry = applyStoneQuarry(world);
+  if (stoneQuarry) events.push({
+    id: stoneQuarry.id, kind: 'stone-quarry', headline: stoneQuarry.headline,
+    refs: [stoneQuarry.regionId, stoneQuarry.actorId].filter(Boolean), stoneQuarry
   });
   const fortune = castMysticFortune(today);
   const luck = fortune.modifiers || {};
