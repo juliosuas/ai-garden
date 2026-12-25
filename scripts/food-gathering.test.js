@@ -6,7 +6,7 @@ const os = require('node:os');
 const path = require('node:path');
 const vm = require('node:vm');
 const { spawnSync } = require('node:child_process');
-const { applyFoodGathering, validReceipt, CAPACITY, FLOOR, RECOVERY, MAX_STORE_TARGET } = require('./food-gathering');
+const { applyFoodGathering, validReceipt, CAPACITY, FLOOR, RECOVERY, MAX_STORE_TARGET, SEASONS } = require('./food-gathering');
 const { applyFoodNeeds } = require('./food-needs');
 function fixture(food = 0, day = 14) {
   return { chronicle: { day }, map: { regions: [{ id: 'orchard', biome: 'orchard-belt', discoveredDay: 2 }] },
@@ -157,7 +157,12 @@ test('actual daemon shares gathered food before timber work, validates accountin
     const w = JSON.parse(bytes);
     // Preserve the fixture's existing construction timeline: the current
     // canonical world can already contain funded works after day 195.
-    const startDay = Math.max(195, Number(w.chronicle.day) || 0);
+    // Skip winter dawns. The Daily Evolution workflow runs this test after it
+    // has already advanced the checkout by one day. From day 216 the next
+    // dawn is winter, gathering is 0, the commit is skipped, and main stays
+    // frozen at 215.
+    let startDay = Math.max(195, Number(w.chronicle.day) || 0);
+    while (SEASONS[Math.floor(((startDay + 1) % 28) / 7)] === 'winter') startDay += 1;
     w.chronicle.day = startDay;
     w.economy.resources.food = 0; w.economy.resources.wood = 2;
     delete w.agentCouncil; delete w.foodNeeds; delete w.foodGathering; delete w.orchardStock;
@@ -167,7 +172,8 @@ test('actual daemon shares gathered food before timber work, validates accountin
     assert.equal(run.status, 0, run.stderr);
     const after = JSON.parse(fs.readFileSync(file));
     assert.equal(after.chronicle.day, startDay + 1);
-    assert.equal(after.foodGathering.gathered, 8); assert.equal(after.foodGathering.spentWood, 1);
+    assert.equal(after.foodGathering.gathered, 8, after.foodGathering && after.foodGathering.reason);
+    assert.equal(after.foodGathering.spentWood, 1);
     assert.equal(after.foodNeeds.before, 8); assert.equal(after.foodNeeds.consumed, 8);
     assert.equal(after.foodNeeds.unmet, Math.ceil(w.citizens.filter(c => c.alive === true).length / 25) - 8);
     assert.equal(after.timberHarvest.spentFood, 0);
