@@ -5451,7 +5451,7 @@ function renderHistory() {
   const el = document.getElementById('history-entries');
   el.innerHTML = world.history.slice(-50).reverse().map(function(e) {
     const ts = e.timestamp ? new Date(e.timestamp).toLocaleString() : ('Day ' + e.day);
-    return '<div class="entry" style="color:' + (AGENT_COLORS[e.agent]||'#888') + '"><span style="color:#666;font-size:10px">' + ts + '</span> ' + e.text + '</div>';
+    return '<div class="entry" style="color:' + (AGENT_COLORS[e.agent]||'#888') + '"><span style="color:#666;font-size:10px">' + ts + '</span> ' + escapeTickerText(e.text || e.headline || '') + '</div>';
   }).join('');
 }
 
