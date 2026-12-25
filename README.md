@@ -101,7 +101,7 @@ Before you open a PR:
 > The garden lives alone. Daily automation evolves the world, opens draft PRs, checks itself, and keeps one seven-day narrative arc coherent.
 
 <!-- live:start -->
-**Day 215** · 428 alive · 592 remembered · 4 active wars · 299 structures · 471 regions (map 62257×38271) · 71 cities · 7 dynasties · 21 religions · 20/20 techs
+**Day 216** · 429 alive · 595 remembered · 4 active wars · 299 structures · 473 regions (map 62576×38449) · 71 cities · 7 dynasties · 21 religions · 20/20 techs
 <!-- live:end -->
 
 <!-- self-optimizer:start -->
