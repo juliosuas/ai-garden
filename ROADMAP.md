@@ -247,11 +247,11 @@ The daily roadmap pulse should run after the self optimizer. It should:
 Schedule: `17 7 * * *` UTC.
 
 <!-- roadmap-pulse:start -->
-**Roadmap Pulse** - Day 218 - 9/9 contracts healthy - season: winter - arc: War of Saints and Source
+**Roadmap Pulse** - Day 219 - 9/9 contracts healthy - season: winter - arc: War of Saints and Source
 
 - Focus: Phase 1 proof loop polish.
-- Next: keep the mobile HUD quiet, dismissible, and action-first
-- Generated: 2026-12-27T14:34:11.793Z
+- Next: profile the canvas and keep animation density readable before adding more life
+- Generated: 2026-12-28T17:48:42.813Z
 
 | Contract | Status | Why |
 |----------|--------|-----|
