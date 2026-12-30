@@ -164,17 +164,14 @@ test('the real daemon stops new works at zero supplies without spending the rese
   } finally { fs.rmSync(directory, { recursive: true, force: true }); }
 });
 
-test('the story log shows one recent construction result and lets stale results expire', () => {
-  const source = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-  const start = source.indexOf('function constructionRow(');
-  assert.ok(start >= 0);
-  const context = {};
-  vm.runInNewContext(source.slice(start, source.indexOf('\n}', start) + 2), context);
-  assert.equal(context.constructionRow([]), null);
+test('the story log shows one recent construction result and lets stale results expire', async () => {
+  const { constructionRow } = await import('../client/world/history.js');
+  assert.equal(constructionRow([]), null);
   const event = { kind: 'construction-blocked', construction: { type: 'funded-construction-v1' }, headline: 'Work halted: no available wood.' };
   const history = [{ day: 10, events: [event] }, { day: 11 }];
-  assert.equal(context.constructionRow(history).text, event.headline);
+  assert.equal(constructionRow(history).text, event.headline);
   history.push({ day: 12 }, { day: 13 });
-  assert.equal(context.constructionRow(history), null);
-  assert.match(source, /const workRow = constructionRow\(world.history\);/);
+  assert.equal(constructionRow(history), null);
+  const source = fs.readFileSync(path.join(__dirname, '../client/world/history.js'), 'utf8');
+  assert.match(source, /export function constructionRow/);
 });

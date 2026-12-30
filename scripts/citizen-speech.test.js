@@ -10,17 +10,13 @@ const source = fs.readFileSync(path.join(ROOT, 'experiments/witness-perception.j
 function world() {
   return { chronicle: { day: 190 }, economy: { resources: { food: 30, wood: 4, stone: 0 } } };
 }
+let bridge;
+test.before(async () => { bridge = await import('./client-test-bridge.mjs'); });
 function load(input, boundary = true) {
-  const browser = {};
-  if (boundary) vm.runInNewContext(source, { globalThis: browser });
-  const scope = { window: browser, world: input,
-    recentActionForCitizen: () => ({ type: 'research' }),
-    citizenLifeNeed: () => ({ lines: ['SOMETHING IS WATCHING'] }), hashText: () => 0,
-    deterministicPick: values => values[0],
-    PIXEL_DIALOGUE: { action: { research: ['DEBUG THE SIGN'] }, citizen: { default: ['I SAW THE OMEN'] } } };
-  const start = html.indexOf('function citizenDialogueLine(');
-  vm.runInNewContext(html.slice(start, html.indexOf('\nfunction ambientDialogueSources(', start)), scope);
-  return scope;
+  const scope = { window: {}, world: input, frameCount: 0 };
+  const api = bridge.speechApi(input, boundary ? undefined : false, scope);
+  scope.window.GardenWitnessPerception = boundary ? api.witness : undefined;
+  return Object.assign(scope, api);
 }
 test('citizen speech reports stores instead of free mottos, narrative actions or clock-based needs', () => {
   const scope = load(world());
@@ -89,19 +85,18 @@ test('actual ambient route speaks counted evidence and keeps the two-citizen cap
     visibleCrabAgents: () => [], civicPulseDialogueSources: () => [], pointVisible: () => true,
     citizenVisualPosition: (c, i) => ({ x: i * 50, y: 0 }), citizenVoicePosition: () => null,
     citizenDrawPriority: () => 0, citizenTooCloseToDrawn: () => false, citizenVoiceColor: () => '#fff' });
-  const start = html.indexOf('function ambientDialogueSources(');
-  vm.runInNewContext(html.slice(start, html.indexOf('\nfunction updateAmbientDialogues(', start)), scope);
-  const speakers = scope.ambientDialogueSources();
+  const actors = { citizens: input.citizens.map((citizen, i) => ({ ...citizen, x: i * 50, y: 0 })) };
+  const camera = { x: 0, y: 0, scale: 3, screenW: 1200, screenH: 720 };
+  const speakers = scope.ambientDialogueSources(camera, 0, actors).filter(item => String(item.id).startsWith('citizen-'));
   assert.equal(speakers.length, 2);
   assert.equal(speakers[0].text, 'FOOD: 30'); assert.equal(speakers[1].text, 'WOOD: 4');
   input.economy.resources.food = 0;
-  assert.equal(scope.ambientDialogueSources()[0].text, 'FOOD: 0');
+  assert.equal(scope.ambientDialogueSources(camera, 0, actors).filter(item => String(item.id).startsWith('citizen-'))[0].text, 'FOOD: 0');
   input.economy.resources.food = 30;
   assert.deepEqual(input, before);
 });
 test('entire citizen measurements and attitudes survive the real pixel wrapper', () => {
-  const scope = load(world()); const start = html.indexOf('function normalizePixelSpeech(');
-  vm.runInNewContext(html.slice(start, html.indexOf('function addSpeechBubble(', start)), scope);
+  const scope = load(world());
   for (const profession of professions.concat('unknown')) {
     for (let salt = 0; salt < 4; salt++) {
       const text = scope.citizenDialogueLine({ profession }, salt);

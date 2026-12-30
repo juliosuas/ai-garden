@@ -133,17 +133,14 @@ test('outside prose and maintenance metadata never enter orchard decisions or ev
   assert.deepEqual(applyFoodGathering(other), applyFoodGathering(w));
   assert.doesNotMatch(JSON.stringify(w.foodGathering), /observer|human|developer|automation|user|creator/i);
 });
-test('the story log shows recent seasonal costs and expires old gathering evidence', () => {
-  const source = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-  const start = source.indexOf('function foodGatheringRow('); assert.ok(start >= 0);
-  const context = {}; vm.runInNewContext(source.slice(start, source.indexOf('\n}', start) + 2), context);
+test('the story log shows recent seasonal costs and expires old gathering evidence', async () => {
+  const { foodGatheringRow } = await import('../client/world/history.js');
   const r = applyFoodGathering(fixture());
   const history = [{ day: 14, events: [{ foodGathering: r, headline: r.headline }] }];
-  assert.equal(context.foodGatheringRow(history).text, r.headline);
-  assert.equal(context.foodGatheringRow(history).label, 'Orchard · Day 14');
+  assert.equal(foodGatheringRow(history).text, r.headline);
+  assert.equal(foodGatheringRow(history).label, 'Orchard · Day 14');
   history.push({ day: 15 }, { day: 16 }, { day: 17 });
-  assert.equal(context.foodGatheringRow(history), null);
-  assert.ok(source.includes('const gatheringRow = foodGatheringRow(world.history);'));
+  assert.equal(foodGatheringRow(history), null);
 });
 test('actual daemon shares gathered food before timber work, validates accounting and keeps canonical bytes', () => {
   const root = path.join(__dirname, '..'); const canonical = path.join(root, 'experiments/world-state.json');

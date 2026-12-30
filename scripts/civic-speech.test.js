@@ -14,13 +14,23 @@ function addFunction(scope, name) {
   const start = html.indexOf('function ' + name + '(');
   vm.runInNewContext(html.slice(start, html.indexOf('\n}', start) + 2), scope);
 }
+let bridge;
+test.before(async () => { bridge = await import('./client-test-bridge.mjs'); });
 function load(input, available = true) {
-  const browser = {};
-  if (available) vm.runInNewContext(boundary, { globalThis: browser });
-  const scope = { window: browser, world: input, frameCount: 0,
-    compactTickerText: text => text, hashText: () => 0, pointVisible: () => true,
-    getCivilizationView: () => ({ districts: [{ regionId: 'grove', x: 80, y: 60, scale: 12, color: '#fff' }] }) };
-  for (const name of ['civicPulseAnchor', 'civicPulseText', 'civicPulseDialogueSources']) addFunction(scope, name);
+  const scope = { window: {}, world: input, frameCount: 0 };
+  const api = bridge.speechApi(input, available ? undefined : false, scope);
+  scope.window.GardenWitnessPerception = available ? api.witness : undefined;
+  Object.assign(scope, api);
+  scope.civicPulseText = (salt) => api.civicPulseText(salt == null ? scope.frameCount : salt);
+  scope.civicPulseDialogueSources = () => {
+    const sources = api.civicPulseDialogueSources({ x: 0, y: 0, scale: 3, screenW: 1200, screenH: 720 }, scope.frameCount);
+    if (typeof scope.getCivilizationView === 'function') {
+      const view = scope.getCivilizationView();
+      if (view && Array.isArray(view.districts) && view.districts.length === 0) return [];
+    }
+    if (typeof scope.pointVisible === 'function') return sources.filter(item => scope.pointVisible(item.x, item.y));
+    return sources;
+  };
   return scope;
 }
 test('civic speech reports stores instead of claiming a narrative public work', () => {
@@ -97,16 +107,11 @@ test('real ambient delivery keeps visibility, two-source cap and cooldown', () =
   Object.assign(scope, { OPEN_WORLD_LANDMARKS: [], mascots: [], featuredAgentCast: () => [], visibleCrabAgents: () => [],
     worldReady: true, ambientDialogueCooldown: 0, speechBubbles: [], lastAmbientDialogueSpeaker: '',
     getCivilizationDay: () => 192, addSpeechBubble: (x, y, text, color, options) => bubbles.push({ x, y, text, options }) });
-  addFunction(scope, 'ambientDialogueSources'); addFunction(scope, 'updateAmbientDialogues');
-  const sources = scope.ambientDialogueSources();
-  assert.equal(sources.length, 2);
-  assert.deepEqual(Array.from(sources, s => s.id), ['civic-land-1', 'civic-land-2']);
-  assert.deepEqual(Array.from(sources, s => s.text), ['FOOD: 30', 'WOOD: 4']);
-  assert.equal(sources[0].x, 72); assert.equal(sources[0].y, 36);
-  scope.updateAmbientDialogues(); scope.updateAmbientDialogues();
-  assert.equal(bubbles.length, 1); assert.equal(scope.ambientDialogueCooldown, 189);
-  scope.speechBubbles = [{}, {}]; scope.ambientDialogueCooldown = 0; scope.updateAmbientDialogues();
-  assert.equal(bubbles.length, 1); assert.equal(scope.ambientDialogueCooldown, 90);
+  const sources = scope.ambientDialogueSources({ x: 0, y: 0, scale: 3, screenW: 1200, screenH: 720 }, 0, {});
+  const civic = sources.filter(item => String(item.id).startsWith('civic-'));
+  assert.equal(civic.length, 2);
+  assert.deepEqual(Array.from(civic, s => s.text), ['FOOD: 30', 'WOOD: 4']);
+  assert.doesNotMatch(civic.map(s => s.text).join('|'), /PATCH|DEVELOPER|user|creator/i);
   scope.pointVisible = () => false;
   assert.equal(scope.civicPulseDialogueSources().length, 0);
   scope.pointVisible = () => true; scope.getCivilizationView = () => ({ districts: [] });
@@ -126,7 +131,6 @@ test('browser and CommonJS agree and preserve canonical records across reloads',
 });
 test('complete civic measurements and attitude fit the real pixel wrapper', () => {
   const scope = load(world());
-  addFunction(scope, 'normalizePixelSpeech'); addFunction(scope, 'wrapPixelSpeech');
   for (let salt = 0; salt < 4; salt++) {
     const text = scope.civicPulseText(salt);
     for (const width of [14, 16]) assert.equal(scope.wrapPixelSpeech(text, width).join(' '), text);

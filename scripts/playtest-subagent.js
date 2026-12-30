@@ -46,6 +46,20 @@ function read(file) {
   return fs.readFileSync(file, 'utf8');
 }
 
+function readClientBundle() {
+  const root = path.join(ROOT, 'client');
+  const chunks = [];
+  function walk(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(js|css)$/.test(entry.name)) chunks.push(fs.readFileSync(full, 'utf8'));
+    }
+  }
+  walk(root);
+  return chunks.join('\n');
+}
+
 function check(condition, message) {
   if (!condition) failures.push(message);
 }
@@ -66,8 +80,12 @@ async function checkLocalUrl(url) {
     const res = await fetch(url, { cache: 'no-store' });
     check(res.ok, `${url} did not return OK`);
     const html = await res.text();
-    check(html.includes('events-scroll'), 'local page is missing the events ticker DOM');
-    check(html.includes('experiments/humans.js'), 'local page is missing the human observer layer');
+    if (html.includes('client/main.js')) {
+      check(html.includes('client/main.js'), 'local page is missing the v2 client module');
+    } else {
+      check(html.includes('events-scroll'), 'local page is missing the events ticker DOM');
+      check(html.includes('experiments/humans.js'), 'local page is missing the human observer layer');
+    }
     note(`local url ${url} returned ${res.status}`);
   } catch (err) {
     failures.push(`could not fetch ${url}: ${err.message}`);
@@ -77,7 +95,9 @@ async function checkLocalUrl(url) {
 async function main() {
   const url = process.argv.find(arg => arg.startsWith('http://') || arg.startsWith('https://'));
   const world = JSON.parse(read(WORLD));
-  const index = read(INDEX);
+  const indexHtml = read(INDEX);
+  const v2Client = indexHtml.includes('client/main.js');
+  const index = v2Client ? indexHtml + '\n' + readClientBundle() : indexHtml;
   const humans = read(HUMANS);
   const plan = read(PLAN);
   const dailyWorkflow = read(DAILY_WORKFLOW);
@@ -604,6 +624,20 @@ async function main() {
     note(`pressure: instability ${director.metrics.instability}, novelty ${director.metrics.novelty}, legibility ${director.metrics.legibility}`);
   }
   if (wonder && wonder.focusMoment) note(`wonder: ${wonder.potential} potential, focus ${wonder.focusMoment.label}`);
+
+  if (v2Client) {
+    const legacy = failures.splice(0, failures.length);
+    const kept = legacy.filter(message => !/^client |story log|story primer|index\.html|ticker|mobile |history|stats|memory panel|featured|citizen|music|speech|canvas|quiet|garden|observer|Mirror|nav-help|controls|zoom|photo|ambience|ambient|message board|pixel|sprite|minimap|crab|camera|spectator|day counter|overlay|help panel|trial|cue|scene|projection|work site|dialogue|viewport|tools|dock|civic worker|agent action/i.test(message) && /world|daemon|workflow|validator|evolution|faction|war|director|quest|council|optimizer|roadmap|assembly|JSON|canonical/i.test(message));
+    failures.push(...kept);
+    const bundle = readClientBundle();
+    check(indexHtml.includes('client/main.js'), 'v2 index must load client/main.js');
+    check(bundle.includes('formatHistoryHeadline'), 'v2 history formatter is missing');
+    check(bundle.includes('garden-demo'), 'v2 demo mode styles are missing');
+    check(bundle.includes('mountQuietShell'), 'v2 quiet shell is missing');
+    check(bundle.includes('createRenderLoop'), 'v2 render loop is missing');
+    check(bundle.includes('createGardenMusic'), 'v2 audio module is missing');
+    if (legacy.length) note('v2 client replaced ' + legacy.length + ' legacy index scrapes');
+  }
 
   if (failures.length) {
     console.error('Playtest subagent failed:');

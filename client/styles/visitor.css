@@ -1,0 +1,131 @@
+.visitor-ritual {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 14;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: #e0e0e0;
+}
+
+.visitor-ritual * {
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+
+.visitor-ritual .vr-trial {
+  position: absolute;
+  top: 44px;
+  right: 8px;
+  width: min(280px, calc(100vw - 16px));
+  background: rgba(10, 10, 20, 0.94);
+  border: 1px solid #4a3a00;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 11px;
+}
+
+.visitor-ritual h2 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #ffd700;
+  letter-spacing: 0.04em;
+}
+
+.visitor-ritual .vr-masks,
+.visitor-ritual .vr-signs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.visitor-ritual button {
+  min-height: 36px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(248, 113, 113, 0.28);
+  color: #fecaca;
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.visitor-ritual .vr-omen-last,
+.visitor-ritual .vr-receipt,
+.visitor-ritual .vr-tip {
+  margin: 6px 0 0;
+  color: #cbd5e1;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.visitor-ritual .vr-omen-ledger {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  max-height: 92px;
+  overflow: auto;
+}
+
+.visitor-ritual .vr-chat {
+  position: absolute;
+  right: 8px;
+  bottom: 60px;
+  width: min(300px, calc(100vw - 16px));
+  max-height: 360px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(10, 10, 20, 0.94);
+  border: 1px solid #2a4a2a;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+.visitor-ritual .vr-chat-list {
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  overflow: auto;
+  max-height: 220px;
+}
+
+.visitor-ritual .vr-chat-row[data-kind="agent"] {
+  color: #dbeafe;
+}
+
+.visitor-ritual .vr-chat-form {
+  display: grid;
+  grid-template-columns: 70px 1fr auto;
+  gap: 4px;
+  padding: 6px;
+  border-top: 1px solid #2a4a2a;
+}
+
+.visitor-ritual .vr-chat-form input,
+.visitor-ritual .vr-chat-form button {
+  font: inherit;
+  padding: 4px 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  border-radius: 3px;
+  color: #fff;
+}
+
+.visitor-ritual[data-omen="rain"] {
+  box-shadow: inset 0 0 80px rgba(125, 211, 252, 0.18);
+}
+
+.visitor-ritual[data-omen="eclipse"] {
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 640px) {
+  .visitor-ritual .vr-trial {
+    width: calc(100vw - 16px);
+    right: 8px;
+  }
+
+  .visitor-ritual .vr-chat {
+    bottom: 52px;
+    max-height: 260px;
+  }
+}

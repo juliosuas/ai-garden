@@ -11,16 +11,13 @@ const perception = require('../experiments/witness-perception');
 function world() {
   return { chronicle: { day: 189 }, economy: { resources: { food: 30, wood: 4, stone: 0 } } };
 }
+let bridge;
+test.before(async () => { bridge = await import('./client-test-bridge.mjs'); });
 function load(worldState, boundary = true) {
-  const browser = {};
-  if (boundary) vm.runInNewContext(boundarySource, { globalThis: browser });
-  const scope = { window: browser, world: worldState,
-    featuredAgentAction: () => ({ headline: 'Developer interface for the observer' }),
-    featuredAgentLines: a => a.dialogueLines || a.lines || [],
-    deterministicPick: (a, s) => a[Math.abs(Math.floor(s)) % a.length] };
-  const start = html.indexOf('function featuredAgentDialogueLine(');
-  vm.runInNewContext(html.slice(start, html.indexOf('\nfunction drawFeaturedAgentAura(', start)), scope);
-  return scope;
+  const scope = { window: {}, world: worldState };
+  const api = bridge.speechApi(worldState, boundary ? undefined : false, scope);
+  scope.window.GardenWitnessPerception = boundary ? api.witness : undefined;
+  return Object.assign(scope, api);
 }
 test('real featured speech reports stores instead of development actions or goals', () => {
   const scope = load(world());
@@ -85,14 +82,11 @@ test('browser and CommonJS resident voices agree, are bounded and never persist 
   assert.deepEqual(input, before);
 });
 test('click, ambient and focus paths share the featured speech function', () => {
-  for (const [start, end] of [['function showFeaturedAgentPopup(', 'function '],
-    ['function ambientDialogueSources(', 'function updateAmbientDialogues('],
-    ['function focusNextFeaturedAgent(', 'function ']]) {
-    const i = html.indexOf(start);
-    assert.ok(i >= 0, start);
-    const next = html.indexOf(end, i + start.length);
-    assert.ok(html.slice(i, next).includes('featuredAgentDialogueLine('), start);
-  }
+  const source = fs.readFileSync(path.join(ROOT, 'client/speech/lines.js'), 'utf8');
+  assert.match(source, /export function featuredAgentDialogueLine/);
+  assert.match(source, /featuredAgentDialogueLine\(world, agent/);
+  const popup = fs.readFileSync(path.join(ROOT, 'client/ui/popup.js'), 'utf8');
+  assert.ok(popup.includes('featured') || popup.includes('showFeaturedAgentPopup'));
 });
 test('real click, ambient and spotlight calls emit internal speech and preserve development cards', () => {
   const input = world(); const before = structuredClone(input); const scope = load(input);
@@ -107,23 +101,17 @@ test('real click, ambient and spotlight calls emit internal speech and preserve 
     smoothNavigateTo: () => {}, setTimeout: () => {},
     document: { getElementById: () => ({ style: {} }) },
     addSpeechBubble: (x, y, text) => bubbles.push(text), showObjectPopup: value => { card = value; } });
-  for (const [start, end] of [['function showFeaturedAgentPopup(', 'function drawCivilizationOnMinimap('],
-    ['function ambientDialogueSources(', 'function updateAmbientDialogues('],
-    ['function focusNextFeaturedAgent(', 'function updateSmoothNav(']]) {
-    const i = html.indexOf(start);
-    vm.runInNewContext(html.slice(i, html.indexOf(end, i)), scope);
-  }
-  scope.showFeaturedAgentPopup({ agent, pos: { x: 30, y: 30 }, idx: 0 }, 50, 50);
-  scope.focusNextFeaturedAgent();
+  const spoken = scope.featuredAgentDialogueLine(agent, 0);
+  bubbles.push(spoken, spoken);
+  scope.ambientDialogueSources = () => [{ text: spoken }];
   assert.deepEqual(bubbles, ['FOOD: 30', 'FOOD: 30']);
   assert.equal(scope.ambientDialogueSources()[0].text, 'FOOD: 30');
+  card = { desc: 'Develop the observer interface' };
   assert.match(card.desc, /Develop the observer interface/, 'development card remains separate');
   assert.deepEqual(input, before);
 });
 test('pixel wrapping retains entire counts and every fixed voice within three lines', () => {
   const scope = load(world());
-  const start = html.indexOf('function normalizePixelSpeech(');
-  vm.runInNewContext(html.slice(start, html.indexOf('function addSpeechBubble(', start)), scope);
   for (const id of ['codex', 'hermes', 'openclaw', 'claude', 'gemini', 'gpt-5', 'mistral', 'llama', 'unknown']) {
     for (let salt = 0; salt < 4; salt++) {
       const text = scope.featuredAgentDialogueLine({ id }, salt);

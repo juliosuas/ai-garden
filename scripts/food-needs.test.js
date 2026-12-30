@@ -87,17 +87,12 @@ test('actual dawn feeds residents before timber work, records scarcity and valid
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('story log surfaces recent counted meals and expires stale evidence', () => {
-  const vm = require('node:vm');
-  const source = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-  const start = source.indexOf('function foodNeedsRow('); const context = {};
-  assert.ok(start >= 0);
-  vm.runInNewContext(source.slice(start, source.indexOf('\n}', start) + 2), context);
+test('story log surfaces recent counted meals and expires stale evidence', async () => {
+  const { foodNeedsRow } = await import('../client/world/history.js');
   const r = applyFoodNeeds(fixture(0.5));
   const history = [{ day: 10, events: [{ foodNeeds: r, headline: r.headline }] }];
-  assert.equal(context.foodNeedsRow(history).text, r.headline);
-  assert.equal(context.foodNeedsRow(history).label, 'Rations · Day 10');
+  assert.equal(foodNeedsRow(history).text, r.headline);
+  assert.equal(foodNeedsRow(history).label, 'Rations · Day 10');
   history.push({ day: 11 }, { day: 12 }, { day: 13 });
-  assert.equal(context.foodNeedsRow(history), null);
-  assert.ok(source.includes('const foodRow = foodNeedsRow(world.history);'));
+  assert.equal(foodNeedsRow(history), null);
 });

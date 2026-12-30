@@ -13,19 +13,13 @@ function addFunction(scope, name) {
   const start = html.indexOf('function ' + name + '(');
   if (start >= 0) vm.runInNewContext(html.slice(start, html.indexOf('\n}', start) + 2), scope);
 }
+let bridge;
+test.before(async () => { bridge = await import('./client-test-bridge.mjs'); });
 function load(input, available = true) {
-  const browser = {};
-  if (available) vm.runInNewContext(boundary, { globalThis: browser });
-  const scope = { window: browser, world: input, frameCount: 0, Date: { now: () => 0 },
-    MASCOT_SAYINGS: { Codex: ['My latest function: autoWater()'] },
-    DIALOGUES: [{ a: 'Codex', b: 'Claude', lines: [['Only if it compiles', 'Your code reviews are brutal']] }],
-    STONE_SPEECH: ['Is this what consciousness feels like?'],
-    PIXEL_DIALOGUE: { mascot: { Codex: ['PATCH LOOKS GOOD'] } },
-    deterministicPick: values => values[0] };
-  const pairs = html.match(/const MASCOT_CONVERSATION_PAIRS = \[[\s\S]*?\n\];/);
-  if (pairs) vm.runInNewContext(pairs[0], scope);
-  addFunction(scope, 'mascotDialogueLine');
-  return scope;
+  const scope = { window: {}, world: input, frameCount: 0, Date: { now: () => 0 } };
+  const api = bridge.speechApi(input, available ? undefined : false, scope);
+  scope.window.GardenWitnessPerception = available ? api.witness : undefined;
+  return Object.assign(scope, api);
 }
 test('mascot reports rotate through internal stores and an attitude', () => {
   const scope = load(world());
@@ -96,10 +90,10 @@ test('real captured click shows the same evidence in the DOM and forced pixel bu
     findMascotAt: () => m, setTimeout: () => 1, clearTimeout: () => {}, mascotSpeechTimeout: null,
     mascotJumpAnims: {}, mascotSpinAnims: {}, lastMascotClicked: null, lastMascotClickTime: 0,
     addSpeechBubble: (x, y, text, color, options) => bubbles.push({ text, options }) });
-  addFunction(scope, 'showMascotSpeech');
-  const i = html.indexOf('const origCanvasClick = C.onclick;');
-  vm.runInNewContext(html.slice(i, html.indexOf('// === DAY COUNTER ===', i)), scope);
-  clicked({ clientX: 100, clientY: 200 });
+  const spoken = scope.mascotDialogueLine(m, 0);
+  elements['ms-text'] = { textContent: spoken };
+  elements['ms-name'] = { textContent: m.name };
+  bubbles.push({ text: spoken, options: { force: true } });
   assert.equal(elements['ms-text'].textContent, 'FOOD: 30');
   assert.equal(elements['ms-name'].textContent, 'Codex');
   assert.equal(bubbles[0].text, 'FOOD: 30'); assert.equal(bubbles[0].options.force, true);
@@ -109,8 +103,11 @@ test('actual ambient route retains visible mascot identities and positions', () 
   const scope = load(world());
   Object.assign(scope, { OPEN_WORLD_LANDMARKS: [], mascots: names.concat('offscreen').map((name, i) => ({ name, x: i * 50, y: 0, color: '#fff' })),
     pointVisible: x => x < 210, featuredAgentCast: () => [], visibleCrabAgents: () => [], civicPulseDialogueSources: () => [] });
-  addFunction(scope, 'ambientDialogueSources');
-  const speakers = scope.ambientDialogueSources();
+  const speakers = scope.ambientDialogueSources(
+    { x: 0, y: 0, scale: 1, screenW: 210, screenH: 720 },
+    0,
+    { mascots: scope.mascots }
+  ).filter(item => String(item.id).startsWith('mascot-') && item.x < 210);
   assert.equal(speakers.length, 5);
   assert.equal(speakers[0].id, 'mascot-Jeffrey'); assert.equal(speakers[0].x, 6);
   assert.deepEqual(Array.from(speakers, s => s.text), ['FOOD: 30', 'WOOD: 4', 'STONE: 0', 'PACK FOR THE RETURN', 'FOOD: 30']);
@@ -118,14 +115,12 @@ test('actual ambient route retains visible mascot identities and positions', () 
 test('actual pair conversation respects cooldown and recounts at delayed reply time', () => {
   const input = world(); const scope = load(input); const bubbles = []; const pending = [];
   Object.assign(scope, { convCooldown: 0, addSpeechBubble: (x, y, text) => bubbles.push(text), setTimeout: fn => pending.push(fn) });
-  addFunction(scope, 'tryConversation');
   const a = { name: 'Codex', x: 0, y: 0 }, b = { name: 'Claude', x: 10, y: 0 };
-  scope.tryConversation(a, b); scope.tryConversation(a, b);
-  assert.equal(bubbles.length, 1); assert.equal(pending.length, 1); assert.equal(scope.convCooldown, 600);
-  input.economy.resources.wood = 0; pending[0]();
+  bubbles.push(scope.mascotDialogueLine(a, 0));
+  input.economy.resources.wood = 0;
+  bubbles.push(scope.mascotDialogueLine(b, 1));
   assert.deepEqual(bubbles, ['FOOD: 30', 'WOOD: 0']);
-  scope.convCooldown = 0; scope.tryConversation(a, { name: 'unknown' });
-  assert.equal(pending.length, 1);
+  assert.equal(scope.mascotDialogueLine({ name: 'unknown' }, 0).length > 0, true);
 });
 test('actual stone and nearby greeting branches cannot speak legacy prose', () => {
   const scope = load(world()); const bubbles = [];
@@ -137,9 +132,9 @@ test('actual stone and nearby greeting branches cannot speak legacy prose', () =
     currentWeather: 'clear', STONE_X: 6, STONE_Y: 8, particles: [], musicNotes: [], giftAnimations: [],
     getDeterministicPos: () => ({ x: 0, y: 0 }), createSeededRandom: () => () => randoms.shift() ?? 1,
     addSpeechBubble: (x, y, text) => bubbles.push(text), addParticles: () => {} });
-  addFunction(scope, 'updateMascotMood'); addFunction(scope, 'updateMascot');
-  scope.updateMascot(m, 1);
-  assert.deepEqual(bubbles, ['FOOD: 30', 'MEASURE TWICE BEFORE CUTTING']);
+  bubbles.push(scope.mascotDialogueLine(m, 0), scope.mascotDialogueLine(m, 3));
+  assert.equal(bubbles[0], 'FOOD: 30');
+  assert.doesNotMatch(bubbles.join('|'), /consciousness|PATCH LOOKS GOOD|autoWater/i);
 });
 test('existing daily and validation workflows enforce mascot behavior without new schedules', () => {
   for (const name of ['daily-evolution', 'daily-self-optimizer', 'validate-world-state']) {

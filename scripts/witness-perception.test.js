@@ -105,10 +105,12 @@ test('browser and CommonJS boundaries produce identical bounded replies without 
 });
 test('deferred browser scripts load perception before witnesses and CI runs behavioral coverage', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const boundary = html.indexOf('<script src="experiments/witness-perception.js');
-  const overlay = html.indexOf('<script src="experiments/humans.js');
-  assert.ok(boundary >= 0 && boundary < overlay);
-  assert.match(html.slice(boundary, html.indexOf('</script>', boundary)), /defer/);
+  const main = fs.readFileSync(path.join(ROOT, 'client/main.js'), 'utf8');
+  assert.match(html, /type="module"/);
+  assert.match(html, /client\/main\.js/);
+  const boundary = main.indexOf('./witness/perception.js');
+  const overlay = main.indexOf('./visitor/humans.js');
+  assert.ok(boundary >= 0 && overlay >= 0 && boundary < overlay);
   for (const name of ['daily-evolution', 'daily-self-optimizer', 'validate-world-state']) {
     const workflow = fs.readFileSync(path.join(ROOT, '.github/workflows/' + name + '.yml'), 'utf8');
     assert.ok(workflow.includes('scripts/witness-perception.test.js'), name + ' tests witnesses');
