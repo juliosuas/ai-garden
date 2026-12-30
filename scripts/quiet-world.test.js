@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const source = fs.readFileSync(require('node:path').join(__dirname, '../index.html'), 'utf8');
+const source = fs.readFileSync(require('node:path').join(__dirname, '../js/garden/runtime.js'), 'utf8');
 function loadFunction(name, context) {
   const start = source.indexOf('function ' + name + '(');
   assert.ok(start >= 0, name + ' exists');

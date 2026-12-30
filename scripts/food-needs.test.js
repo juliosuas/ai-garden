@@ -89,7 +89,7 @@ test('actual dawn feeds residents before timber work, records scarcity and valid
 
 test('story log surfaces recent counted meals and expires stale evidence', () => {
   const vm = require('node:vm');
-  const source = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '../js/garden/runtime.js'), 'utf8');
   const start = source.indexOf('function foodNeedsRow('); const context = {};
   assert.ok(start >= 0);
   vm.runInNewContext(source.slice(start, source.indexOf('\n}', start) + 2), context);

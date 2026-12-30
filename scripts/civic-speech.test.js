@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const ROOT = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(ROOT, 'js/garden/runtime.js'), 'utf8');
 const boundary = fs.readFileSync(path.join(ROOT, 'experiments/witness-perception.js'), 'utf8');
 function world() {
   return { chronicle: { day: 192 }, economy: { resources: { food: 30, wood: 4, stone: 0 } } };

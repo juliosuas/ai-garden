@@ -134,7 +134,7 @@ test('outside prose and maintenance metadata never enter orchard decisions or ev
   assert.doesNotMatch(JSON.stringify(w.foodGathering), /observer|human|developer|automation|user|creator/i);
 });
 test('the story log shows recent seasonal costs and expires old gathering evidence', () => {
-  const source = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '../js/garden/runtime.js'), 'utf8');
   const start = source.indexOf('function foodGatheringRow('); assert.ok(start >= 0);
   const context = {}; vm.runInNewContext(source.slice(start, source.indexOf('\n}', start) + 2), context);
   const r = applyFoodGathering(fixture());

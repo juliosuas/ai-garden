@@ -165,7 +165,7 @@ test('the real daemon stops new works at zero supplies without spending the rese
 });
 
 test('the story log shows one recent construction result and lets stale results expire', () => {
-  const source = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '../js/garden/runtime.js'), 'utf8');
   const start = source.indexOf('function constructionRow(');
   assert.ok(start >= 0);
   const context = {};

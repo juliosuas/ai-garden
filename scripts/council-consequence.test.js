@@ -141,7 +141,7 @@ test('successive councils cannot grow the repair reserve beyond 24 wood', () => 
 });
 
 test('the story log surfaces one recent internal reserve outcome with its world day', () => {
-  const source = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '../js/garden/runtime.js'), 'utf8');
   const start = source.indexOf('function councilReserveRow(');
   assert.ok(start >= 0);
   const context = {};
