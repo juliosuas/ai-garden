@@ -33,7 +33,8 @@ test('daily daemon still writes only the canonical world file and README live bl
   assert.match(daemon, /<!-- live:start -->/);
   assert.match(readme, /<!-- live:start -->/);
   assert.match(readme, /<!-- live:end -->/);
-  assert.match(workflow, /git add experiments\/world-state\.json README\.md/);
+  const staged = [...workflow.matchAll(/^\s*git add (.+)$/gm)].map(match => match[1].trim());
+  assert.deepEqual(staged, ['experiments/world-state.json README.md']);
 });
 
 test('manifest version cannot run ahead of the world file', () => {
