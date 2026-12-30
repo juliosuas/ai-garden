@@ -1,0 +1,34 @@
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #1a1a2e;
+}
+
+canvas,
+#game,
+#minimap,
+.garden-canvas {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#game,
+canvas.garden-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#game:active,
+canvas.garden-canvas:active {
+  cursor: grabbing;
+}
+
+#minimap {
+  background: #1a3a1a;
+  cursor: pointer;
+}
