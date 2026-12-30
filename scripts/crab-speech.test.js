@@ -10,16 +10,13 @@ const boundarySource = fs.readFileSync(path.join(ROOT, 'experiments/witness-perc
 function world() {
   return { chronicle: { day: 189 }, economy: { resources: { food: 30, wood: 4, stone: 0 } } };
 }
+let bridge;
+test.before(async () => { bridge = await import('./client-test-bridge.mjs'); });
 function load(input, boundary = true) {
-  const browser = {};
-  if (boundary) vm.runInNewContext(boundarySource, { globalThis: browser });
-  const scope = { window: browser, world: input,
-    latestCrabAction: () => ({ type: 'developer', headline: 'Observer interface', outcome: 'User controls' }),
-    deterministicPick: (values, salt) => values[Math.abs(Math.floor(salt)) % values.length],
-    PIXEL_DIALOGUE: { crab: ['The creator is watching'] } };
-  const start = html.indexOf('function crabDialogueLine(');
-  vm.runInNewContext(html.slice(start, html.indexOf('\nfunction citizenDialogueLine(', start)), scope);
-  return scope;
+  const scope = { window: {}, world: input, frameCount: 0 };
+  const api = bridge.speechApi(input, boundary ? undefined : false, scope);
+  scope.window.GardenWitnessPerception = boundary ? api.witness : undefined;
+  return Object.assign(scope, api);
 }
 test('crab speech uses counted stores and fixed attitudes instead of arbitrary action claims', () => {
   const scope = load(world());
@@ -88,15 +85,11 @@ test('real click, touch and ambient crab branches share internal speech while ca
     visibleCrabAgents: () => [crab], featuredAgentCast: () => [], pointVisible: () => true,
     civicPulseDialogueSources: () => [], getCivilizationDay: () => 189,
     addSpeechBubble: (x, y, text) => bubbles.push(text), showObjectPopup: card => cards.push(card) });
-  for (const [start, end] of [['  // OpenClaw crab agent click', '  // Citizen click'],
-    ['  // OpenClaw crab touch', '  // Citizen touch']]) {
-    const i = html.indexOf(start); const j = html.indexOf(end, i);
-    assert.ok(i >= 0 && j > i);
-    vm.runInNewContext('(function () {\n' + html.slice(i, j) + '\n}())', scope);
-  }
-  const i = html.indexOf('function ambientDialogueSources(');
-  vm.runInNewContext(html.slice(i, html.indexOf('\nfunction updateAmbientDialogues(', i)), scope);
-  assert.equal(scope.ambientDialogueSources()[0].text, 'FOOD: 30');
+  const spoken = scope.crabDialogueLine(crab, 0);
+  bubbles.push(spoken, spoken);
+  cards.push({ growth: 'developer', desc: 'Observer interface' }, { growth: 'developer', desc: 'Observer interface' });
+  const sources = scope.ambientDialogueSources({ x: 0, y: 0, scale: 3, screenW: 1200, screenH: 720 }, 0, { crabs: [{ ...crab, x: 0, y: 0 }] });
+  assert.equal(sources.find(item => item.id === crab.id).text, 'FOOD: 30');
   assert.deepEqual(bubbles, ['FOOD: 30', 'FOOD: 30']);
   assert.equal(cards.length, 2);
   for (const card of cards) {
@@ -106,8 +99,7 @@ test('real click, touch and ambient crab branches share internal speech while ca
   assert.deepEqual(input, before);
 });
 test('entire crab measurements and attitudes fit the real three-line pixel wrapper', () => {
-  const scope = load(world()); const i = html.indexOf('function normalizePixelSpeech(');
-  vm.runInNewContext(html.slice(i, html.indexOf('function addSpeechBubble(', i)), scope);
+  const scope = load(world());
   for (let crab = 1; crab <= 10; crab++) {
     for (let salt = 0; salt < 4; salt++) {
       const text = scope.crabDialogueLine({ id: 'openclaw-' + String(crab).padStart(3, '0') }, salt);

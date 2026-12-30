@@ -140,21 +140,16 @@ test('successive councils cannot grow the repair reserve beyond 24 wood', () => 
   assert.equal(world.economy.repairReserveWood, 24);
 });
 
-test('the story log surfaces one recent internal reserve outcome with its world day', () => {
-  const source = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-  const start = source.indexOf('function councilReserveRow(');
-  assert.ok(start >= 0);
-  const context = {};
-  vm.runInNewContext(source.slice(start, source.indexOf('\n}', start) + 2), context);
-  assert.equal(context.councilReserveRow([]), null);
+test('the story log surfaces one recent internal reserve outcome with its world day', async () => {
+  const { councilReserveRow } = await import('../client/world/history.js');
+  assert.equal(councilReserveRow([]), null);
   const event = { kind: 'council-consequence', headline: 'Available wood 30 → 18; reserved wood 0 → 12.' };
   const history = [{ day: 1 }, { day: 2, events: [event] }, { day: 3 }];
-  const row = context.councilReserveRow(history);
+  const row = councilReserveRow(history);
   assert.equal(row.label, 'Repair reserve · Day 2');
   assert.equal(row.text, event.headline);
   history.push({ day: 4 }, { day: 5 });
-  assert.equal(context.councilReserveRow(history), null);
-  assert.match(source, /const reserveRow = councilReserveRow\(world.history\);/);
+  assert.equal(councilReserveRow(history), null);
 });
 
 test('the real daemon resolves the previous vote once and publishes its resource receipt', () => {

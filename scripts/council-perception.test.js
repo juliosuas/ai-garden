@@ -186,8 +186,10 @@ test('browser council completes a cycle with the same bounded evidence as the da
 
 test('browser loads the perception boundary before the council', () => {
   const html = fs.readFileSync(require.resolve('../index.html'), 'utf8');
-  const perceptionIndex = html.indexOf('src="experiments/council-perception.js');
-  const theatreIndex = html.indexOf('src="experiments/agent-theatre.js');
+  const main = fs.readFileSync(require.resolve('../client/main.js'), 'utf8');
+  assert.match(html, /client\/main\.js/);
+  const perceptionIndex = main.indexOf('./council/perception.js');
+  const theatreIndex = main.indexOf('./council/session.js');
   assert.ok(perceptionIndex >= 0 && theatreIndex >= 0 && perceptionIndex < theatreIndex);
 });
 

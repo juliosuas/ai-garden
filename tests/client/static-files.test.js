@@ -14,5 +14,6 @@ test('static deployment files index.html and experiments/world-state.json exist'
   assert.ok(fs.statSync(indexPath).size > 0);
   assert.ok(fs.statSync(worldPath).size > 0);
   const html = fs.readFileSync(indexPath, 'utf8');
-  assert.match(html, /<html lang="en">/);
+  assert.match(html, /client\/main\.js/);
+  assert.match(html, /type="module"/);
 });

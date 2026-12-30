@@ -15,12 +15,9 @@ function daemonHeadlineRow() {
   return row;
 }
 
-test('history display must not depend on a missing text field', () => {
-  if (indexHtml.includes('client/main.js')) {
-    assert.equal(indexHtml.includes('e.text'), false);
-    return;
-  }
-  assert.match(indexHtml, /function renderHistory\(\)[\s\S]*e\.text/);
+test('v2 client does not render history by concatenating a missing text field', () => {
+  assert.equal(indexHtml.includes('e.text'), false);
+  assert.match(indexHtml, /client\/main\.js/);
 });
 
 test('required v2 history formatting uses headline and never renders undefined', () => {

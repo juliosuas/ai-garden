@@ -114,16 +114,13 @@ test('external identities, omens and development metadata cannot alter gathering
   assert.deepEqual(other.woodlandStock, world.woodlandStock);
   assert.doesNotMatch(JSON.stringify(world.timberHarvest), /observer|visitor|human|developer|automation/i);
 });
-test('the story log shows one recent gathering receipt and expires old results', () => {
-  const source = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-  const start = source.indexOf('function timberHarvestRow(');
-  const context = {};
-  vm.runInNewContext(source.slice(start, source.indexOf('\n}', start) + 2), context);
+test('the story log shows one recent gathering receipt and expires old results', async () => {
+  const { timberHarvestRow } = await import('../client/world/history.js');
   const world = fixture(); const receipt = applyTimberHarvest(world);
   const history = [{ day: 10, events: [{ timberHarvest: receipt, headline: receipt.headline }] }];
-  assert.equal(context.timberHarvestRow(history).text, receipt.headline);
+  assert.equal(timberHarvestRow(history).text, receipt.headline);
   history.push({ day: 11 }, { day: 12 }, { day: 13 });
-  assert.equal(context.timberHarvestRow(history), null);
+  assert.equal(timberHarvestRow(history), null);
 });
 test('the actual daemon gathers before funded works and publishes conserved receipts', () => {
   const root = path.join(__dirname, '..');
