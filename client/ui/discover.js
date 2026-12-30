@@ -1,4 +1,5 @@
 import { createDiscoverPopup, readable, showFeaturedAgentPopup } from './popup.js';
+import { citizenDialogueLine, crabDialogueLine, mascotDialogueLine } from '../speech/lines.js';
 
 export const OPEN_WORLD_LANDMARKS = [
   { id: 'mosslight-fen', name: 'MOSSLIGHT FEN', x: 190, y: 690 },
@@ -148,7 +149,7 @@ export function createDiscoverController(deps) {
     if (popup && typeof popup.show === 'function') popup.show(card, screenX, screenY);
 
     if (state.demo) return;
-    requestCharacterSpeech(hit, card, deps.speech);
+    requestCharacterSpeech(hit, card, deps.speech, world, deps.perception);
   }
 
   return { exploreNext, reveal, tourStops, startDemoCamera, stopTour, writeCaption, capitalLabel };
@@ -164,7 +165,7 @@ export function districtLabel(district) {
 }
 
 function cardForHit(hit, world) {
-  const entity = hit.entity || hit.record || {};
+  const entity = hit.entity || hit.record || hit.citizen || hit.mascot || hit.crab || hit.structure || hit.plant || hit.threat || hit.agent || {};
   if (hit.kind === 'mascot') {
     return {
       name: readable(entity.name) || 'Mascot',
@@ -239,12 +240,16 @@ function cardForHit(hit, world) {
   return null;
 }
 
-function requestCharacterSpeech(hit, card, speech) {
+function requestCharacterSpeech(hit, card, speech, world, perception) {
   if (!speech || typeof speech.addSpeechBubble !== 'function') return;
   if (hit.kind !== 'mascot' && hit.kind !== 'citizen' && hit.kind !== 'crab') return;
-  const pos = hit.pos || { x: hit.worldX, y: hit.worldY };
+  const pos = hit.pos || { x: hit.x ?? hit.worldX, y: hit.y ?? hit.worldY };
   if (!pos || !Number.isFinite(pos.x) || !Number.isFinite(pos.y)) return;
-  const line = readable(hit.line) || readable(card.name);
+  let line = readable(hit.line);
+  if (!line && hit.kind === 'citizen') line = citizenDialogueLine(world, hit.citizen, 1, perception);
+  if (!line && hit.kind === 'mascot') line = mascotDialogueLine(world, hit.mascot, 1, perception);
+  if (!line && hit.kind === 'crab') line = crabDialogueLine(world, hit.crab, 1, perception);
+  if (!line) line = readable(card.name);
   speech.addSpeechBubble(pos.x, pos.y - 10, line, card.color, {
     force: true,
     speakerId: hit.kind + '-' + (readable(card.name) || 'speaker'),
