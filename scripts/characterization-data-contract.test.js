@@ -40,6 +40,7 @@ test('manifest version cannot run ahead of the world file', () => {
   const world = JSON.parse(read('experiments/world-state.json'));
   const manifest = JSON.parse(read('agent-manifest.json'));
   assert.ok(Number(manifest.current_version) <= Number(world.version));
+  assert.equal(manifest.app_version, '2.0.0');
 });
 
 test('validator and playtest still accept the current tree', () => {
