@@ -1,6 +1,7 @@
-import { drawPixelText } from './pixel-text.js';
 import { createSpeechLayer } from './speech.js';
-import { LANDMARKS, drawVisibleTiles, fillWorldRect, screenFromWorld } from './tiles.js';
+import { drawOpenWorldLandmarks, drawVisibleTiles } from './tiles.js';
+import { gardenStage } from '../world/structure-defs.js';
+import { tickMascots } from './actors.js';
 import {
   drawAgentMarks,
   drawCivilizationProjection,
@@ -18,30 +19,35 @@ function sessionState(session) {
   return session;
 }
 
-function drawLandmarks(ctx, camera, session) {
-  for (const mark of LANDMARKS) {
-    const viewW = camera.screenW / camera.scale;
-    const viewH = camera.screenH / camera.scale;
-    if (mark.x < camera.x - 80 || mark.x > camera.x + viewW + 80) continue;
-    if (mark.y < camera.y - 80 || mark.y > camera.y + viewH + 80) continue;
-    ctx.globalAlpha = 0.28;
-    fillWorldRect(ctx, camera, mark.x - 13, mark.y - 8, 26, 16, mark.color);
-    ctx.globalAlpha = 1;
-    fillWorldRect(ctx, camera, mark.x - 6, mark.y - 4, 12, 8, 'rgba(10,12,18,0.76)');
-    if (session.worldLabelsVisible && camera.scale >= 3) {
-      const p = screenFromWorld(camera, mark.x + 12, mark.y - 9);
-      drawPixelText(ctx, mark.name.slice(0, 12), p.x, p.y, '#f8fafc', false, session);
-    }
-  }
+function getRealTimeDayPhase(now) {
+  const date = now || new Date();
+  const localH = (date.getUTCHours() - 6 + 24) % 24;
+  const t = localH + date.getUTCMinutes() / 60;
+  if (t >= 6 && t < 8) return { phase: 'dawn', progress: (t - 6) / 2 };
+  if (t >= 8 && t < 17) return { phase: 'day', progress: (t - 8) / 9 };
+  if (t >= 17 && t < 19) return { phase: 'dusk', progress: (t - 17) / 2 };
+  if (t >= 19 && t < 21) return { phase: 'evening', progress: (t - 19) / 2 };
+  return { phase: 'night', progress: t >= 21 ? (t - 21) / 9 : (t + 3) / 9 };
 }
 
-function dayNightTint(now) {
-  const hour = (now || new Date()).getHours() + (now || new Date()).getMinutes() / 60;
-  if (hour >= 6 && hour < 8) return 'rgba(255,180,60,0.10)';
-  if (hour >= 8 && hour < 17) return 'rgba(255,240,200,0.03)';
-  if (hour >= 17 && hour < 19) return 'rgba(255,100,50,0.14)';
-  if (hour >= 19 && hour < 21) return 'rgba(40,40,120,0.18)';
-  return 'rgba(10,10,40,0.30)';
+function getDayNightOverlay(now) {
+  const info = getRealTimeDayPhase(now);
+  if (info.phase === 'dawn') {
+    const dawnA = 0.15 - info.progress * 0.1;
+    return {
+      color: 'rgba(255,180,60,' + Math.max(0, dawnA) + ')',
+      overlay: 'rgba(10,10,40,' + (0.2 - info.progress * 0.2) + ')',
+    };
+  }
+  if (info.phase === 'day') return { color: 'rgba(255,240,200,0.03)', overlay: null };
+  if (info.phase === 'dusk') {
+    return {
+      color: 'rgba(255,100,50,' + (info.progress * 0.18) + ')',
+      overlay: 'rgba(10,10,40,' + (info.progress * 0.15) + ')',
+    };
+  }
+  if (info.phase === 'evening') return { color: 'rgba(40,40,120,' + (0.15 + info.progress * 0.1) + ')', overlay: null };
+  return { color: 'rgba(10,10,40,0.3)', overlay: 'rgba(20,20,60,0.08)' };
 }
 
 /**
@@ -85,17 +91,30 @@ export function createRenderLoop(deps) {
     ctx.fillRect(0, 0, cam.screenW, cam.screenH);
 
     drawVisibleTiles(ctx, cam, world, view, frameCount);
-    drawLandmarks(ctx, cam, view);
-    drawCivilizationProjection(ctx, cam, world, view);
+    drawOpenWorldLandmarks(ctx, cam, view, frameCount);
+    drawCivilizationProjection(ctx, cam, world, view, frameCount);
     drawTerritories(ctx, cam, world);
-    drawStructures(ctx, cam, world);
+    drawStructures(ctx, cam, world, frameCount);
     drawAgentMarks(ctx, cam, world);
     drawPlants(ctx, cam, world, view, frameCount);
     drawActors(ctx, cam, world, view, frameCount);
     drawParticles(ctx, cam, view, frameCount);
     speech.draw(ctx, cam);
-    ctx.fillStyle = dayNightTint();
-    ctx.fillRect(0, 0, cam.screenW, cam.screenH);
+    if (gardenStage(world.plants ? world.plants.length : 0) >= 5) {
+      ctx.globalAlpha = Math.sin(frameCount * 0.01) * 0.02 + 0.04;
+      ctx.fillStyle = '#ffd700';
+      ctx.fillRect(0, 0, cam.screenW, cam.screenH);
+      ctx.globalAlpha = 1;
+    }
+    const night = getDayNightOverlay();
+    if (night.color) {
+      ctx.fillStyle = night.color;
+      ctx.fillRect(0, 0, cam.screenW, cam.screenH);
+    }
+    if (night.overlay) {
+      ctx.fillStyle = night.overlay;
+      ctx.fillRect(0, 0, cam.screenW, cam.screenH);
+    }
     drawWeather(ctx, cam, view, frameCount);
     if (minimap && typeof minimap.draw === 'function') minimap.draw();
   }
@@ -103,6 +122,7 @@ export function createRenderLoop(deps) {
   function update(dt) {
     if (hidden()) return;
     camera.tick();
+    tickMascots();
     speech.update();
     frameCount += 1;
     void dt;

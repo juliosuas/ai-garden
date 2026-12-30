@@ -1,4 +1,5 @@
 import { TILE, TILES_H, TILES_W, tileKindAt, tileMinimapColor } from './tiles.js';
+import { mascotPoint } from './actors.js';
 
 function canvasPoint(canvas, mx, my) {
   let x = Number(mx) || 0;
@@ -53,14 +54,6 @@ function featuredList(world) {
   if (raw && Array.isArray(raw.agents)) return raw.agents;
   if (raw && Array.isArray(raw.cast)) return raw.cast;
   return [];
-}
-
-function mascotPoint(mascot) {
-  if (!mascot) return null;
-  if (Number.isFinite(mascot.x) && Number.isFinite(mascot.y)) return { x: mascot.x, y: mascot.y };
-  const pos = mascot.mascot && mascot.mascot.position;
-  if (pos && Number.isFinite(pos.x) && Number.isFinite(pos.y)) return { x: pos.x, y: pos.y };
-  return null;
 }
 
 /**
