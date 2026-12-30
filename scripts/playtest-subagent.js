@@ -14,7 +14,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const WORLD = path.join(ROOT, 'experiments', 'world-state.json');
-const INDEX = path.join(ROOT, 'index.html');
+const { readLivingClient } = require('./living-client');
 const HUMANS = path.join(ROOT, 'experiments', 'humans.js');
 const PLAN = path.join(ROOT, 'PLAN.md');
 const DAILY_WORKFLOW = path.join(ROOT, '.github', 'workflows', 'daily-evolution.yml');
@@ -77,7 +77,7 @@ async function checkLocalUrl(url) {
 async function main() {
   const url = process.argv.find(arg => arg.startsWith('http://') || arg.startsWith('https://'));
   const world = JSON.parse(read(WORLD));
-  const index = read(INDEX);
+  const index = readLivingClient();
   const humans = read(HUMANS);
   const plan = read(PLAN);
   const dailyWorkflow = read(DAILY_WORKFLOW);

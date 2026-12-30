@@ -115,7 +115,7 @@ test('external identities, omens and development metadata cannot alter gathering
   assert.doesNotMatch(JSON.stringify(world.timberHarvest), /observer|visitor|human|developer|automation/i);
 });
 test('the story log shows one recent gathering receipt and expires old results', () => {
-  const source = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
+  const source = fs.readFileSync(path.join(__dirname, '../js/garden/runtime.js'), 'utf8');
   const start = source.indexOf('function timberHarvestRow(');
   const context = {};
   vm.runInNewContext(source.slice(start, source.indexOf('\n}', start) + 2), context);

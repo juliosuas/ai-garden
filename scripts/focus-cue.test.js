@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const ROOT = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(ROOT, 'js/garden/runtime.js'), 'utf8');
 function load(input) {
   const nodes = Object.fromEntries(['follow-indicator', 'follow-name'].map(id => [id, { style: {}, textContent: '' }]));
   const timers = new Map(); let nextTimer = 0; let fallback = 0;

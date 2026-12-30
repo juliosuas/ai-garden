@@ -7,6 +7,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const index = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const runtime = fs.readFileSync(path.join(ROOT, 'js', 'garden', 'runtime.js'), 'utf8');
 const quietJs = fs.readFileSync(path.join(ROOT, 'experiments', 'quiet-world.js'), 'utf8');
 const quietCss = fs.readFileSync(path.join(ROOT, 'experiments', 'quiet-world.css'), 'utf8');
 
@@ -16,8 +17,11 @@ test('the living page boots the quiet world shell and demo flag', () => {
   assert.match(index, /garden-demo/);
   assert.match(index, /experiments\/quiet-world\.js/);
   assert.match(index, /experiments\/quiet-world\.css/);
-  assert.match(index, /experiments\/world-state\.json/);
+  assert.match(index, /js\/garden\/runtime\.js/);
+  assert.match(index, /css\/garden\.css/);
+  assert.match(runtime, /experiments\/world-state\.json/);
   assert.match(index, /id="game"/);
+  assert.doesNotMatch(index, /const WORLD_W = 2304/);
 });
 
 test('quiet world keeps the visitor chrome and recording mode copy', () => {
