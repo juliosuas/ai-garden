@@ -37,5 +37,7 @@ test('quiet world keeps the visitor chrome and recording mode copy', () => {
 
 test('quiet overview reads chronicle event headlines, not visitor text', () => {
   assert.match(quietJs, /day\.events \|\| \[\]/);
-  assert.match(quietJs, /event\.headline/);
+  assert.match(quietJs, /filter\(event => event && typeof event\.headline === 'string'\)/);
+  assert.match(quietJs, /item\.textContent = event\.headline/);
+  assert.doesNotMatch(quietJs, /item\.textContent = event\.text/);
 });

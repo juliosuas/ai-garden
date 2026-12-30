@@ -4504,11 +4504,18 @@ function syncInfoPanelControls() {
   document.getElementById('memory-toggle').setAttribute('aria-expanded', String(memoryVisible));
 }
 
+function historyLine(entry) {
+  if (!entry) return '';
+  if (typeof entry.text === 'string' && entry.text) return entry.text;
+  if (typeof entry.headline === 'string' && entry.headline) return entry.headline;
+  return '';
+}
+
 function renderHistory() {
   const el = document.getElementById('history-entries');
   el.innerHTML = world.history.slice(-50).reverse().map(function(e) {
     const ts = e.timestamp ? new Date(e.timestamp).toLocaleString() : ('Day ' + e.day);
-    return '<div class="entry" style="color:' + (AGENT_COLORS[e.agent]||'#888') + '"><span style="color:#666;font-size:10px">' + ts + '</span> ' + e.text + '</div>';
+    return '<div class="entry" style="color:' + (AGENT_COLORS[e.agent]||'#888') + '"><span style="color:#666;font-size:10px">' + ts + '</span> ' + escapeTickerText(historyLine(e)) + '</div>';
   }).join('');
 }
 
