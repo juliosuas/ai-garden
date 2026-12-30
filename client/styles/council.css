@@ -1,0 +1,51 @@
+.council-session {
+  color: #e8fff0;
+  font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  border: 1px solid rgba(113, 247, 159, 0.46);
+  border-radius: 8px;
+  background: rgba(7, 17, 13, 0.94);
+  padding: 10px 12px;
+}
+
+.council-session .cs-phase {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid #71f79f;
+  border-radius: 999px;
+  color: #71f79f;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.council-session .cs-question {
+  margin: 8px 0 6px;
+  color: #fff7d6;
+  font-weight: 700;
+}
+
+.council-session .cs-transcript {
+  margin: 0;
+  min-height: 48px;
+  padding: 8px;
+  border-left: 2px solid #7dd3fc;
+  background: rgba(2, 8, 23, 0.58);
+  color: #c9dbe4;
+}
+
+[data-council-phase="VOTE"] .cs-phase,
+[data-council-phase="ACT"] .cs-phase {
+  border-color: #ffd166;
+  color: #ffd166;
+}
+
+@media (max-width: 640px) {
+  .council-session {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .council-session {
+    transition: none;
+  }
+}
