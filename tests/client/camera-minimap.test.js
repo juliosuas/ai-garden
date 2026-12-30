@@ -21,6 +21,10 @@ function fakeCanvas(width, height, cssWidth, cssHeight) {
     moveTo() {},
     lineTo() {},
     stroke() {},
+    save() {},
+    restore() {},
+    translate() {},
+    scale() {},
   };
   return {
     width,

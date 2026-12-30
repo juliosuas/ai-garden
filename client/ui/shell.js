@@ -94,7 +94,8 @@ export function mountQuietShell(deps) {
     session,
     captionEl,
     popup,
-    speech: deps.speech
+    speech: deps.speech,
+    perception: deps.perception
   });
 
   const dayEl = shell.querySelector('.garden-day');

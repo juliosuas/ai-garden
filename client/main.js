@@ -79,6 +79,7 @@ export async function startGardenApp() {
     i18n: en,
     minimapCanvas,
     speech: loop.speech,
+    perception: witnessPerception,
     popupHost: document.body,
   });
 

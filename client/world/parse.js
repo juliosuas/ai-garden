@@ -3,6 +3,8 @@
  * After this module returns, callers trust WorldSnapshot and HistoryEntry.
  */
 
+import { villageStructures } from './structure-defs.js';
+
 function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
@@ -111,7 +113,9 @@ function parseStructuresBuilt(value) {
   });
 }
 
-function rebuildStructures(structuresBuilt, rawStructures) {
+function rebuildStructures(structuresBuilt, rawStructures, plantCount) {
+  const village = villageStructures(structuresBuilt, plantCount);
+  if (village.length > 0) return village;
   const existing = parseObjectList(rawStructures);
   if (existing.length > 0) return existing;
   return structuresBuilt.map((item) => (typeof item === 'string' ? { id: item } : copyJson(item)));
@@ -179,7 +183,7 @@ export function parseWorldSnapshot(raw, options) {
     history: asArray(source.history).map(parseHistoryEntry),
     plants: parseObjectList(source.plants),
     structuresBuilt,
-    structures: rebuildStructures(structuresBuilt, source.structures),
+    structures: rebuildStructures(structuresBuilt, source.structures, asArray(source.plants).length),
     citizens: parseObjectList(source.citizens),
     mascots: parseObjectList(source.mascots),
     factions: parseObjectList(source.factions),
