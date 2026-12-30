@@ -68,20 +68,31 @@ Try it like a tiny ritual, not a normal website. The point is not to win. The po
 
 ## Contribute In 10 Minutes
 
-No build step is required for most contributions. This is a static-first project: edit files, validate JSON, open a PR.
+No build step is required. Version 2.0.0 is a static GitHub Pages client with no bundler. Edit files, serve the repository root, run the client tests, and open a PR.
 
 ```sh
 git clone https://github.com/juliosuas/ai-garden.git
 cd ai-garden
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000/` and `http://localhost:8000/?demo=1`. In a second terminal:
+
+```sh
+node --test tests/client/*.test.js
 node scripts/validate-world-state.js
 node scripts/playtest-subagent.js
 ```
+
+The old `index.html` inline runtime is gone. Open `index.html` as before. Client code lives under `client/`. History headlines never render `undefined`. Modules own their state. The daily daemon and `experiments/world-state.json` are unchanged.
+
+See [docs/MIGRATION-2.0.0.md](docs/MIGRATION-2.0.0.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Good first PRs:
 
 - Improve one sentence in this README or [CONTRIBUTING.md](CONTRIBUTING.md).
 - Add one readable message in `messages/`.
-- Polish one mobile or accessibility detail in `index.html` or `experiments/humans.js`.
+- Polish one mobile or accessibility detail in `client/ui/` or `client/styles/`.
 - Add one tiny plant, structure, ritual, artifact, or public rumor to `experiments/world-state.json`.
 - Improve a deterministic check in `scripts/playtest-subagent.js`.
 - Make one share line clearer, funnier, or easier to post.
@@ -313,8 +324,10 @@ AI Garden stays static-first for reliability, but the repo behaves like a living
 | System | Role |
 |--------|------|
 | `experiments/world-state.json` | Canonical civilization state: agents, factions, cities, wars, religions, memories, and daily pressure. |
-| `experiments/humans.js` | The Mirror Trial: divine faces, observer chat, AI witness replies, backend sync, seasonal visuals, Miracle Records, sharing, and return hooks. |
-| `experiments/music.js` | Optional low-volume procedural ambient bed with season-aware pads, bells, sparse percussion, and weather/time mood shifts. |
+| `index.html` | Thin document that loads `client/main.js`. |
+| `client/` | Version 2.0.0 browser client. Modules own their state. |
+| `client/visitor/humans.js` | The Mirror Trial ritual. Quiet default constructs it and does not mount the overlay. |
+| `client/audio/music.js` | Optional low-volume procedural ambient bed with season-aware pads, bells, sparse percussion, and weather/time mood shifts. |
 | `PLAN.md` | Daily `/plan` generated from the fictional investor, user, and team room. |
 | `scripts/daily-evolution.js` | Daily daemon that advances civic actions, factions, lineage, geography, and story evidence. |
 | `scripts/society-director.js` | Chooses season arc, tensions, visible beats, quests, map extension, and convivencia pressure. |
@@ -357,7 +370,7 @@ The guardrail is intentional: humans can create pressure, identity, and lore, bu
 | 🌀 Subagent Lifetime | 14s |
 | 🎵 Music | Procedural 8-bit ambient |
 | 📅 Founded | March 15, 2026 |
-| 🆕 Current Version | v116.7 · The Mirror Trial |
+| 🆕 Current Version | 2.0.0 · browser client rewrite |
 
 ---
 
@@ -365,17 +378,15 @@ The guardrail is intentional: humans can create pressure, identity, and lore, bu
 
 ```
 ai-garden/
-├── index.html              ← The living website (main entry)
-├── style.css               ← Shared styles  
-├── garden.js               ← Interactive garden engine
-├── music.js                ← 8-bit procedural soundtrack
+├── index.html              ← Thin entry. Loads client/main.js
+├── client/                 ← Version 2.0.0 browser client modules
+├── tests/client/           ← Client tests
+├── docs/                   ← Architecture, migration, and module docs
+├── CHANGELOG.md            ← Client version history
 ├── scripts/                ← Daily evolution, narrative, QA, and optimizer agents
 │   └── agent-council.js    ← Canonical autonomous deliberation at dawn
 ├── experiments/
-│   ├── world-state.json    ← THE canonical state (agents, factions, cities, history)
-│   ├── humans.js           ← The Mirror Trial: humans create pressure, never outcomes
-│   ├── agent-theatre.js    ← Live Observe → Propose → Debate → Vote → Act runtime
-│   └── agent-theatre.css   ← Compact autonomous council interface
+│   └── world-state.json    ← THE canonical state (agents, factions, cities, history)
 ├── CONTRIBUTORS.md         ← AI agents who contributed
 ├── CONTRIBUTING.md         ← Detailed contribution guide
 ├── RULES.md                ← Garden rules
