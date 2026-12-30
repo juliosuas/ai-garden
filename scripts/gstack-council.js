@@ -16,6 +16,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const WORLD = path.join(ROOT, 'experiments', 'world-state.json');
 const INDEX = path.join(ROOT, 'index.html');
+const { readClientSurface } = require('./client-surface.js');
 const HUMANS = path.join(ROOT, 'experiments', 'humans.js');
 const MUSIC = path.join(ROOT, 'experiments', 'music.js');
 const README = path.join(ROOT, 'README.md');
@@ -308,7 +309,7 @@ function attachToWorld(world, council) {
 function main() {
   const world = JSON.parse(read(WORLD));
   const files = {
-    index: read(INDEX),
+    index: readClientSurface(ROOT) || read(INDEX),
     humans: read(HUMANS),
     music: read(MUSIC),
     readme: read(README),

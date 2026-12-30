@@ -19,6 +19,7 @@ const PLAN = path.join(ROOT, 'PLAN.md');
 const HUMANS = path.join(ROOT, 'experiments', 'humans.js');
 const MUSIC = path.join(ROOT, 'experiments', 'music.js');
 const INDEX = path.join(ROOT, 'index.html');
+const { readClientSurface } = require('./client-surface.js');
 const PLAYTEST = path.join(ROOT, 'scripts', 'playtest-subagent.js');
 const SELF_OPTIMIZER = path.join(ROOT, 'scripts', 'self-optimizer.js');
 const GSTACK_COUNCIL = path.join(ROOT, 'scripts', 'gstack-council.js');
@@ -60,7 +61,7 @@ function buildPulse() {
   const plan = read(PLAN);
   const humans = read(HUMANS);
   const music = read(MUSIC);
-  const index = read(INDEX);
+  const index = readClientSurface(ROOT) || read(INDEX);
   const playtest = read(PLAYTEST);
   const selfOptimizer = read(SELF_OPTIMIZER);
   const gstackCouncilScript = read(GSTACK_COUNCIL);
