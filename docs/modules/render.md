@@ -57,6 +57,8 @@ export function createRenderLoop(deps) {}
 
 The loop returns `start`, `stop`, `update`, `draw`, `speech`, and `hitTest`. Updates pause while `document.hidden` is true. The 2d context sets `imageSmoothingEnabled` to false.
 
+Terrain uses the main palette, the village tile map, and the same open-world river and road rules. Grass brightness follows garden stage from plant count. Day and night overlays use Mexico City time (UTC-6). The canvas draws at most 14 citizens, with the district and spacing caps from main, and only the OpenClaw and Claude crabs. Village props come from the built-structure list, not from the civilization structure records.
+
 Draw order is tiles, landmarks, civilization, territories, structures, marks, plants, actors, particles, speech, day-night tint, weather, then the minimap.
 
 The speech layer is created with `{ quietWorldUi: true }`.
