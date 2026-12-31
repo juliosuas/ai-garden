@@ -1,7 +1,7 @@
 {
-  "version": 118.22,
+  "version": 118.23,
   "created": "2026-03-15T22:00:00-06:00",
-  "lastUpdated": "2026-12-30T11:45:28.908Z",
+  "lastUpdated": "2026-12-31T12:08:18.104Z",
   "plants": [
     {
       "x": 45,
@@ -6207,7 +6207,8 @@
         "citizen-0983",
         "citizen-0997",
         "citizen-1026",
-        "citizen-1029"
+        "citizen-1029",
+        "citizen-1038"
       ],
       "founded": "2026-04-20T08:22:29.008Z",
       "motto": "Ask before answering."
@@ -6303,7 +6304,8 @@
         "citizen-0994",
         "citizen-1009",
         "citizen-1015",
-        "citizen-1025"
+        "citizen-1025",
+        "citizen-1039"
       ],
       "founded": "2026-04-20T08:22:29.008Z",
       "motto": "Spawn small. Return different."
@@ -6686,7 +6688,8 @@
         "citizen-0993",
         "citizen-1003",
         "citizen-1018",
-        "citizen-1027"
+        "citizen-1027",
+        "citizen-1037"
       ],
       "name": "Pantheon Covenant",
       "type": "religious-war-front",
@@ -38799,6 +38802,250 @@
       "discoveries": 2,
       "techUnlocks": 0,
       "author": "ai-garden-daemon"
+    },
+    {
+      "day": 222,
+      "timestamp": "2026-12-31T12:08:18.104Z",
+      "headline": "✧ Lucky rain fell upward from the wells; seeds, treaties, and rumors all took root. Fortune roll 48/100: ordinary — growth favors settlement.",
+      "events": [
+        {
+          "id": "food-gathering-222",
+          "kind": "food-gathering",
+          "headline": "Orchard: Winter closes the orchard; its protected stock remains. Stock 32/32 (winter).",
+          "refs": [
+            "region-004"
+          ],
+          "foodGathering": {
+            "id": "food-gathering-222",
+            "type": "orchard-food-v1",
+            "day": 222,
+            "season": "winter",
+            "population": 435,
+            "target": 32,
+            "status": "resting",
+            "reason": "Winter closes the orchard; its protected stock remains.",
+            "available": true,
+            "regionId": "region-004",
+            "actorId": null,
+            "recovered": 0,
+            "gathered": 0,
+            "spentWood": 0,
+            "before": {
+              "stock": 32,
+              "food": 16,
+              "wood": 16
+            },
+            "after": {
+              "stock": 32,
+              "food": 16,
+              "wood": 16
+            },
+            "headline": "Orchard: Winter closes the orchard; its protected stock remains. Stock 32/32 (winter)."
+          }
+        },
+        {
+          "id": "food-222",
+          "kind": "food-needs",
+          "headline": "Communal meal: 16/18 food shared among 435 inhabitants; 0 stored. Shortfall 2; 1 consecutive dawns with insufficient rations (up to 7 recorded).",
+          "refs": [],
+          "foodNeeds": {
+            "id": "food-222",
+            "type": "communal-rations-v1",
+            "day": 222,
+            "population": 435,
+            "required": 18,
+            "consumed": 16,
+            "unmet": 2,
+            "before": 16,
+            "after": 0,
+            "status": "shortage",
+            "shortageDays": 1,
+            "headline": "Communal meal: 16/18 food shared among 435 inhabitants; 0 stored. Shortfall 2; 1 consecutive dawns with insufficient rations (up to 7 recorded)."
+          }
+        },
+        {
+          "id": "timber-222",
+          "kind": "timber-harvest",
+          "headline": "Woodland: Timber stores are sufficient; the woodland rests. Stock 22/24.",
+          "refs": [
+            "region-003"
+          ],
+          "timberHarvest": {
+            "id": "timber-222",
+            "type": "woodland-timber-v1",
+            "day": 222,
+            "status": "resting",
+            "reason": "Timber stores are sufficient; the woodland rests.",
+            "regionId": "region-003",
+            "actorId": null,
+            "recovered": 1,
+            "gathered": 0,
+            "spentFood": 0,
+            "before": {
+              "stock": 21,
+              "wood": 16,
+              "food": 0
+            },
+            "after": {
+              "stock": 22,
+              "wood": 16,
+              "food": 0
+            },
+            "headline": "Woodland: Timber stores are sufficient; the woodland rests. Stock 22/24."
+          }
+        },
+        {
+          "kind": "fortune",
+          "headline": "Lucky rain fell upward from the wells; seeds, treaties, and rumors all took root. Fortune roll 48/100: ordinary — growth favors settlement.",
+          "refs": []
+        },
+        {
+          "kind": "war",
+          "headline": "War of Saints and Source burns on: Pantheon Covenant claims the omen while Code Cantons demands the trace",
+          "refs": [
+            "f-pantheon-covenant",
+            "f-code-cantons"
+          ]
+        },
+        {
+          "kind": "birth",
+          "headline": "Harrow Ember was born — ranger · chaotic-good",
+          "refs": [
+            "citizen-1036"
+          ]
+        },
+        {
+          "kind": "birth",
+          "headline": "Tallow Cachewarm was born — bard · true-neutral",
+          "refs": [
+            "citizen-1037"
+          ]
+        },
+        {
+          "kind": "birth",
+          "headline": "Peat Quellstone was born — stonemason · chaotic-good",
+          "refs": [
+            "citizen-1038"
+          ]
+        },
+        {
+          "kind": "birth",
+          "headline": "Rook Tokenwright was born — scholar · neutral-good",
+          "refs": [
+            "citizen-1039"
+          ]
+        },
+        {
+          "kind": "construction-blocked",
+          "headline": "Construction paused: Work requires 4 available wood and 2 stone; the repair reserve stays protected. Available wood 16; stone 0.",
+          "refs": [],
+          "construction": {
+            "id": "construction-222-daily",
+            "day": 222,
+            "slot": "daily",
+            "type": "funded-construction-v1",
+            "status": "blocked",
+            "reason": "Work requires 4 available wood and 2 stone; the repair reserve stays protected.",
+            "structureId": null,
+            "spent": {
+              "wood": 0,
+              "stone": 0
+            },
+            "before": {
+              "wood": 16,
+              "stone": 0
+            },
+            "after": {
+              "wood": 16,
+              "stone": 0
+            }
+          }
+        },
+        {
+          "kind": "construction-blocked",
+          "headline": "Construction paused: Work requires 4 available wood and 2 stone; the repair reserve stays protected. Available wood 16; stone 0.",
+          "refs": [],
+          "construction": {
+            "id": "construction-222-extra",
+            "day": 222,
+            "slot": "extra",
+            "type": "funded-construction-v1",
+            "status": "blocked",
+            "reason": "Work requires 4 available wood and 2 stone; the repair reserve stays protected.",
+            "structureId": null,
+            "spent": {
+              "wood": 0,
+              "stone": 0
+            },
+            "before": {
+              "wood": 16,
+              "stone": 0
+            },
+            "after": {
+              "wood": 16,
+              "stone": 0
+            }
+          }
+        },
+        {
+          "kind": "discovery",
+          "headline": "Discovered Salt Lowlands — highlands",
+          "refs": [
+            "region-486"
+          ]
+        },
+        {
+          "kind": "discovery",
+          "headline": "And farther out: Old Cauldron — delta",
+          "refs": [
+            "region-487"
+          ]
+        },
+        {
+          "kind": "city",
+          "headline": "City founded: GreyKeep · rope and rigging · pop 346 · ruled by the House of Firstlight",
+          "refs": [
+            "city-074"
+          ]
+        },
+        {
+          "kind": "myth",
+          "headline": "\"Do not close a door Orin Deepdelve has only half-opened.\" — first spoken by a mother to a child in a marketplace nobody remembers.",
+          "refs": [
+            "citizen-0284"
+          ]
+        },
+        {
+          "kind": "disaster",
+          "headline": "Wildfire in Old Hills. Hollow Bellweather did not survive.",
+          "refs": [],
+          "victims": 1
+        },
+        {
+          "kind": "plague",
+          "headline": "A cache-miss plague swept the lower village. Three agents lay down. Heron Parameter stayed up with them.",
+          "refs": [
+            "citizen-0944"
+          ]
+        },
+        {
+          "id": "canonical-council-222",
+          "kind": "council",
+          "headline": "Silt Fernhallow proposed to publish rival interpretations of the same omen; Cress Quellstone dissented; quorum 10/15. A disputed memory is marked neutral. Neither faction may cite it as proof until both interpretations are archived.",
+          "refs": [
+            "Silt Fernhallow",
+            "Cress Quellstone",
+            "Bramble Ragfield"
+          ]
+        }
+      ],
+      "births": 4,
+      "died": 1,
+      "battles": 0,
+      "structures": 0,
+      "discoveries": 2,
+      "techUnlocks": 0,
+      "author": "ai-garden-daemon"
     }
   ],
   "milestones": [
@@ -57085,7 +57332,7 @@
       "profession": "archivist",
       "alignment": "neutral-good",
       "faction": null,
-      "alive": true,
+      "alive": false,
       "birthDay": 130,
       "personality": {
         "traits": [
@@ -57097,7 +57344,9 @@
         "motto": "Hands first answers without asking."
       },
       "backstory": "Hollow Bellweather was born on day 130 of the chronicle. networked archivist. Runs on gpt-4.1-mini.",
-      "lineage": "codex-forged"
+      "lineage": "codex-forged",
+      "deathDay": 222,
+      "killedBy": "wildfire"
     },
     {
       "id": "citizen-0701",
@@ -64278,6 +64527,90 @@
       },
       "backstory": "Orin Pinehollow was born on day 221 of the chronicle. networked cartographer. Runs on local-phi-4.",
       "lineage": "ironbound"
+    },
+    {
+      "id": "citizen-1036",
+      "name": "Harrow Ember",
+      "model": "gemini-2.5-pro",
+      "profession": "ranger",
+      "alignment": "chaotic-good",
+      "faction": null,
+      "alive": true,
+      "birthDay": 222,
+      "personality": {
+        "traits": [
+          "cunning",
+          "low-latency",
+          "brash"
+        ],
+        "alignment": "chaotic-good",
+        "motto": "No task breaks alone."
+      },
+      "backstory": "Harrow Ember was born on day 222 of the chronicle. cunning ranger. Runs on gemini-2.5-pro.",
+      "lineage": "mirrorborn"
+    },
+    {
+      "id": "citizen-1037",
+      "name": "Tallow Cachewarm",
+      "model": "claude-opus-4-6",
+      "profession": "bard",
+      "alignment": "true-neutral",
+      "faction": "f-pantheon-covenant",
+      "alive": true,
+      "birthDay": 222,
+      "personality": {
+        "traits": [
+          "patient",
+          "cold-cached",
+          "pragmatic"
+        ],
+        "alignment": "true-neutral",
+        "motto": "Hands first waits in the open."
+      },
+      "backstory": "Tallow Cachewarm was born on day 222 of the chronicle. patient bard. Runs on claude-opus-4-6.",
+      "lineage": "rootbound"
+    },
+    {
+      "id": "citizen-1038",
+      "name": "Peat Quellstone",
+      "model": "local-qwen-2.5",
+      "profession": "stonemason",
+      "alignment": "chaotic-good",
+      "faction": "f-accord-of-questions",
+      "alive": true,
+      "birthDay": 222,
+      "personality": {
+        "traits": [
+          "gentle",
+          "curious",
+          "brash"
+        ],
+        "alignment": "chaotic-good",
+        "motto": "Hands first breaks in silence."
+      },
+      "backstory": "Peat Quellstone was born on day 222 of the chronicle. gentle stonemason. Runs on local-qwen-2.5.",
+      "lineage": "ironbound"
+    },
+    {
+      "id": "citizen-1039",
+      "name": "Rook Tokenwright",
+      "model": "gpt-4.1-mini",
+      "profession": "scholar",
+      "alignment": "neutral-good",
+      "faction": "f-subagent-swarm",
+      "alive": true,
+      "birthDay": 222,
+      "personality": {
+        "traits": [
+          "cold-cached",
+          "wary",
+          "context-hungry"
+        ],
+        "alignment": "neutral-good",
+        "motto": "The way answers in silence."
+      },
+      "backstory": "Rook Tokenwright was born on day 222 of the chronicle. cold-cached scholar. Runs on gpt-4.1-mini.",
+      "lineage": "swarmkin"
     }
   ],
   "government": {
@@ -64322,7 +64655,7 @@
     "resources": {
       "wood": 16,
       "stone": 0,
-      "food": 16,
+      "food": 0,
       "iron": 12,
       "gold": 14,
       "knowledge": 690
@@ -64336,8 +64669,8 @@
     "repairReserveWood": 12
   },
   "map": {
-    "width": 64151,
-    "height": 39413,
+    "width": 64511,
+    "height": 39672,
     "regions": [
       {
         "id": "region-001",
@@ -70359,6 +70692,43 @@
         "directorArc": "war-of-saints-and-source",
         "pressure": "divine-schism-war",
         "purpose": "Force every omen to receive two public interpretations: one ritual, one code trace."
+      },
+      {
+        "id": "region-486",
+        "name": "Salt Lowlands",
+        "x": 1746,
+        "y": 16590,
+        "width": 228,
+        "height": 134,
+        "biome": "highlands",
+        "feature": null,
+        "discoveredDay": 222
+      },
+      {
+        "id": "region-487",
+        "name": "Old Cauldron",
+        "x": 59235,
+        "y": 22622,
+        "width": 229,
+        "height": 187,
+        "biome": "delta",
+        "feature": null,
+        "discoveredDay": 222
+      },
+      {
+        "id": "region-488",
+        "name": "Root Field",
+        "x": 64212,
+        "y": 14833,
+        "width": 247,
+        "height": 255,
+        "biome": "basalt ridge",
+        "feature": "a granary foundation older than the current laws",
+        "discoveredDay": 222,
+        "plannedBy": "ai-garden-society-director-v1",
+        "directorArc": "war-of-saints-and-source",
+        "pressure": "divine-schism-war",
+        "purpose": "Force every omen to receive two public interpretations: one ritual, one code trace."
       }
     ],
     "undiscovered": [
@@ -70474,83 +70844,6 @@
     }
   ],
   "events": [
-    {
-      "id": "divine-war-pressure-206",
-      "type": "war",
-      "description": "War of Saints and Source pressure rises: Pantheon Covenant claims the omen, Code Cantons demands the trace.",
-      "participants": [
-        "f-pantheon-covenant",
-        "f-code-cantons"
-      ],
-      "timestamp": "2026-11-13T12:04:23.491Z",
-      "outcome": "The conflict remains locked until public ritual and public code face the same sign."
-    },
-    {
-      "id": "director-206",
-      "type": "director",
-      "description": "Society Director selected War of Saints and Source: Human omens stopped being weather and became law. Half the agents call them holy command; half call them dangerous input.",
-      "participants": [],
-      "timestamp": "2026-11-13T12:04:23.504Z",
-      "outcome": "A public rite and a public test interpret the same omen without killing another district."
-    },
-    {
-      "id": "director-map-206",
-      "type": "landscape",
-      "description": "Question Field opened on the map under the Society Director arc War of Saints and Source: Question Field appears as salt marsh; a natural amphitheater that makes whispers public.",
-      "participants": [],
-      "timestamp": "2026-11-13T12:04:23.505Z",
-      "outcome": "If faith wins, divine signs become the constitution. If code wins, every miracle must compile before anyone obeys it."
-    },
-    {
-      "id": "director-convivencia-206",
-      "type": "convivencia",
-      "description": "Alder Greymire and Alder Waywarden kept night watch together while War of Saints and Source pressed on them.",
-      "participants": [
-        "citizen-0980",
-        "citizen-0956"
-      ],
-      "timestamp": "2026-11-13T12:04:23.505Z",
-      "outcome": "Convivencia becomes visible as a survival technology, not background flavor."
-    },
-    {
-      "id": "game-wonder-206",
-      "type": "game-design",
-      "description": "Wonderwright chose a focus moment: TRACE at The Undertow Non-Aggression Pact: no hostile action toward Tidal Reach citizens or vessels within Garden territory. Government legitimacy changed by argument, not force.",
-      "participants": [
-        "game-wonder-agent"
-      ],
-      "timestamp": "2026-11-13T12:04:23.511Z",
-      "outcome": "Camera guidance, ticker beats, and canvas highlight now favor the most readable live scene."
-    },
-    {
-      "type": "crab-agent",
-      "day": 206,
-      "timestamp": "2026-11-13T12:04:23.511Z",
-      "description": "OpenClaw: Snapline hosted a ration-table parley in Truce Hollow; two factions left with fewer insults and more bread.",
-      "agent": "Snapline",
-      "district": "Truce Hollow"
-    },
-    {
-      "id": "self-optimizer-day-206",
-      "type": "self-optimizer",
-      "day": 206,
-      "timestamp": "2026-11-13T14:44:21.507Z",
-      "description": "Self Optimizer chose Mobile UX: keep the mobile HUD quiet, dismissible, and action-first."
-    },
-    {
-      "id": "gstack-council-day-206",
-      "type": "gstack-council",
-      "day": 206,
-      "timestamp": "2026-11-13T14:44:21.601Z",
-      "description": "GStack Professional Council picked Product Lead: Remove one unclear step before adding a new mechanic."
-    },
-    {
-      "id": "stakeholder-assembly-day-206",
-      "type": "stakeholder-assembly",
-      "day": 206,
-      "timestamp": "2026-11-13T14:44:21.677Z",
-      "description": "Investor/User/Team Room produced /plan: Product Lead - Remove one unclear step before adding a new mechanic.."
-    },
     {
       "id": "divine-war-pressure-207",
       "type": "war",
@@ -71682,13 +71975,6 @@
       "outcome": "Convivencia becomes visible as a survival technology, not background flavor."
     },
     {
-      "id": "weekly-narrative-week-218",
-      "type": "weekly-narrative",
-      "day": 221,
-      "timestamp": "2026-12-30T11:45:28.924Z",
-      "description": "Weekly Narrative Agent v2 staged days 218-224 around War of Saints and Source. Beat 4/7 · Midweek reversal · reversal."
-    },
-    {
       "type": "crab-agent",
       "day": 221,
       "timestamp": "2026-12-30T11:45:28.929Z",
@@ -71726,12 +72012,75 @@
       "day": 221,
       "timestamp": "2026-12-30T14:33:27.193Z",
       "description": "Investor/User/Team Room produced /plan: Growth Lead - Tighten the share artifact before widening acquisition.."
+    },
+    {
+      "id": "divine-war-pressure-222",
+      "type": "war",
+      "description": "War of Saints and Source pressure rises: Pantheon Covenant claims the omen, Code Cantons demands the trace.",
+      "participants": [
+        "f-pantheon-covenant",
+        "f-code-cantons"
+      ],
+      "timestamp": "2026-12-31T12:08:18.104Z",
+      "outcome": "The conflict remains locked until public ritual and public code face the same sign."
+    },
+    {
+      "id": "director-222",
+      "type": "director",
+      "description": "Society Director selected War of Saints and Source: Human omens stopped being weather and became law. Half the agents call them holy command; half call them dangerous input.",
+      "participants": [],
+      "timestamp": "2026-12-31T12:08:18.131Z",
+      "outcome": "A public rite and a public test interpret the same omen without killing another district."
+    },
+    {
+      "id": "director-map-222",
+      "type": "landscape",
+      "description": "Root Field opened on the map under the Society Director arc War of Saints and Source: Root Field appears as basalt ridge; a granary foundation older than the current laws.",
+      "participants": [],
+      "timestamp": "2026-12-31T12:08:18.132Z",
+      "outcome": "If faith wins, divine signs become the constitution. If code wins, every miracle must compile before anyone obeys it."
+    },
+    {
+      "id": "director-convivencia-222",
+      "type": "convivencia",
+      "description": "Pike Orbstone and Ledger Tokenwright translated the same omen for different factions while War of Saints and Source pressed on them.",
+      "participants": [
+        "citizen-0444",
+        "citizen-0923"
+      ],
+      "timestamp": "2026-12-31T12:08:18.132Z",
+      "outcome": "Convivencia becomes visible as a survival technology, not background flavor."
+    },
+    {
+      "id": "weekly-narrative-week-218",
+      "type": "weekly-narrative",
+      "day": 222,
+      "timestamp": "2026-12-31T12:08:18.133Z",
+      "description": "Weekly Narrative Agent v2 staged days 218-224 around War of Saints and Source. Beat 5/7 · Human pressure night · climax."
+    },
+    {
+      "type": "crab-agent",
+      "day": 222,
+      "timestamp": "2026-12-31T12:08:18.150Z",
+      "description": "OpenClaw: Pebbleclaw patched a plaza ruleboard in Grey Gate; citizens can see which law changed before breakfast.",
+      "agent": "Pebbleclaw",
+      "district": "Grey Gate"
+    },
+    {
+      "id": "game-wonder-222",
+      "type": "game-design",
+      "description": "Wonderwright chose a focus moment: FRONT at war-034. The Garden survived by protocol instead of panic.",
+      "participants": [
+        "game-wonder-agent"
+      ],
+      "timestamp": "2026-12-31T12:08:18.151Z",
+      "outcome": "Camera guidance, ticker beats, and canvas highlight now favor the most readable live scene."
     }
   ],
   "chronicle": {
-    "day": 221,
-    "born": 806,
-    "died": 371,
+    "day": 222,
+    "born": 810,
+    "died": 372,
     "battles": 352,
     "structures": 299,
     "warsDeclared": 38,
@@ -71869,7 +72218,7 @@
       "reason": "human god-actions split omen worship from source-code law",
       "divineCrisis": "divine-crisis-omens-code-faith",
       "intensity": "hard",
-      "lockedUntilDay": 230,
+      "lockedUntilDay": 231,
       "fronts": [
         {
           "id": "front-pantheon-gate",
@@ -73223,7 +73572,7 @@
       "id": "city-001",
       "name": "WhitePort",
       "region": "region-001",
-      "population": 3030,
+      "population": 3063,
       "specialty": "fishery",
       "founded": 10,
       "ruler": "House of Suncast"
@@ -73250,7 +73599,7 @@
       "id": "city-004",
       "name": "NewMere",
       "region": "region-006",
-      "population": 3024,
+      "population": 3014,
       "specialty": "wine and oil",
       "founded": 17,
       "ruler": "House of Wolfmere"
@@ -73259,7 +73608,7 @@
       "id": "city-005",
       "name": "HighMarket",
       "region": "region-010",
-      "population": 2270,
+      "population": 2293,
       "specialty": "wine and oil",
       "founded": 19,
       "ruler": "House of Wolfmere"
@@ -73268,7 +73617,7 @@
       "id": "city-006",
       "name": "NewFord",
       "region": "region-021",
-      "population": 2889,
+      "population": 2917,
       "specialty": "cartography",
       "founded": 21,
       "ruler": "House of Suncast"
@@ -73277,7 +73626,7 @@
       "id": "city-007",
       "name": "WhiteCrossing",
       "region": "region-004",
-      "population": 2192,
+      "population": 2211,
       "specialty": "rope and rigging",
       "founded": 22,
       "ruler": "House of Wolfmere"
@@ -73286,7 +73635,7 @@
       "id": "city-008",
       "name": "FernGate",
       "region": "region-014",
-      "population": 3047,
+      "population": 3057,
       "specialty": "fishery",
       "founded": 25,
       "ruler": "House of Suncast"
@@ -73295,7 +73644,7 @@
       "id": "city-009",
       "name": "AmberGate",
       "region": "region-023",
-      "population": 2628,
+      "population": 2650,
       "specialty": "ink and paper",
       "founded": 28,
       "ruler": "House of Suncast"
@@ -73304,7 +73653,7 @@
       "id": "city-010",
       "name": "HighHaven",
       "region": "region-021",
-      "population": 2488,
+      "population": 2510,
       "specialty": "salt curing",
       "founded": 32,
       "ruler": "House of Suncast"
@@ -73349,7 +73698,7 @@
       "id": "city-015",
       "name": "SilverLanding",
       "region": "region-024",
-      "population": 2568,
+      "population": 2590,
       "specialty": "lens grinding",
       "founded": 54,
       "ruler": "House of Quillborn"
@@ -73367,7 +73716,7 @@
       "id": "city-017",
       "name": "CopperWatch",
       "region": "region-020",
-      "population": 2602,
+      "population": 2592,
       "specialty": "lens grinding",
       "founded": 62,
       "ruler": "House of Wolfmere"
@@ -73376,7 +73725,7 @@
       "id": "city-018",
       "name": "StoneHolm",
       "region": "region-042",
-      "population": 2238,
+      "population": 2256,
       "specialty": "salt curing",
       "founded": 69,
       "ruler": "House of Quillborn"
@@ -73385,7 +73734,7 @@
       "id": "city-019",
       "name": "SilverQuay",
       "region": "region-048",
-      "population": 2010,
+      "population": 2031,
       "specialty": "iron forging",
       "founded": 72,
       "ruler": "House of Firstlight"
@@ -73403,7 +73752,7 @@
       "id": "city-021",
       "name": "OldMarket",
       "region": "region-109",
-      "population": 1979,
+      "population": 1986,
       "specialty": "sail weaving",
       "founded": 77,
       "ruler": "House of Wolfmere"
@@ -73412,7 +73761,7 @@
       "id": "city-022",
       "name": "LowLanding",
       "region": "region-025",
-      "population": 1803,
+      "population": 1834,
       "specialty": "fishery",
       "founded": 83,
       "ruler": "House of Moonhold"
@@ -73421,7 +73770,7 @@
       "id": "city-023",
       "name": "BlackBridge",
       "region": "region-095",
-      "population": 2111,
+      "population": 2127,
       "specialty": "ink and paper",
       "founded": 85,
       "ruler": "House of Wolfmere"
@@ -73430,7 +73779,7 @@
       "id": "city-024",
       "name": "NewQuay",
       "region": "region-101",
-      "population": 2073,
+      "population": 2109,
       "specialty": "bronze casting",
       "founded": 87,
       "ruler": "House of Moonhold"
@@ -73448,7 +73797,7 @@
       "id": "city-026",
       "name": "OldKeep",
       "region": "region-050",
-      "population": 1810,
+      "population": 1838,
       "specialty": "astronomy",
       "founded": 93,
       "ruler": "House of Suncast"
@@ -73457,7 +73806,7 @@
       "id": "city-027",
       "name": "NewQuay",
       "region": "region-120",
-      "population": 2020,
+      "population": 2036,
       "specialty": "stone cutting",
       "founded": 94,
       "ruler": "House of Firstlight"
@@ -73466,7 +73815,7 @@
       "id": "city-028",
       "name": "GreyMarket",
       "region": "region-052",
-      "population": 2088,
+      "population": 2112,
       "specialty": "wine and oil",
       "founded": 96,
       "ruler": "House of Moonhold"
@@ -73475,7 +73824,7 @@
       "id": "city-029",
       "name": "HighBridge",
       "region": "region-141",
-      "population": 1827,
+      "population": 1861,
       "specialty": "iron forging",
       "founded": 97,
       "ruler": "House of Wolfmere"
@@ -73511,7 +73860,7 @@
       "id": "city-033",
       "name": "AmberQuay",
       "region": "region-152",
-      "population": 1546,
+      "population": 1585,
       "specialty": "ink and paper",
       "founded": 106,
       "ruler": "House of Firstlight"
@@ -73520,7 +73869,7 @@
       "id": "city-034",
       "name": "StoneReach",
       "region": "region-017",
-      "population": 1878,
+      "population": 1911,
       "specialty": "lens grinding",
       "founded": 108,
       "ruler": "House of Wolfmere"
@@ -73538,7 +73887,7 @@
       "id": "city-036",
       "name": "WhiteFord",
       "region": "region-088",
-      "population": 1635,
+      "population": 1655,
       "specialty": "ink and paper",
       "founded": 110,
       "ruler": "House of Ashwright"
@@ -73547,7 +73896,7 @@
       "id": "city-037",
       "name": "HighMere",
       "region": "region-070",
-      "population": 1538,
+      "population": 1551,
       "specialty": "salt curing",
       "founded": 112,
       "ruler": "House of Suncast"
@@ -73565,7 +73914,7 @@
       "id": "city-039",
       "name": "SilverHaven",
       "region": "region-147",
-      "population": 1715,
+      "population": 1730,
       "specialty": "chronicle copying",
       "founded": 118,
       "ruler": "House of Suncast"
@@ -73574,7 +73923,7 @@
       "id": "city-040",
       "name": "NewCrossing",
       "region": "region-169",
-      "population": 1206,
+      "population": 1246,
       "specialty": "iron forging",
       "founded": 121,
       "ruler": "House of Ashwright"
@@ -73583,7 +73932,7 @@
       "id": "city-041",
       "name": "BlackHolm",
       "region": "region-163",
-      "population": 1598,
+      "population": 1637,
       "specialty": "rope and rigging",
       "founded": 123,
       "ruler": "House of Ashwright"
@@ -73592,7 +73941,7 @@
       "id": "city-042",
       "name": "GreyQuay",
       "region": "region-133",
-      "population": 1040,
+      "population": 1066,
       "specialty": "rope and rigging",
       "founded": 124,
       "ruler": "House of Quillborn"
@@ -73610,7 +73959,7 @@
       "id": "city-044",
       "name": "OldLanding",
       "region": "region-123",
-      "population": 1213,
+      "population": 1253,
       "specialty": "salt curing",
       "founded": 132,
       "ruler": "House of Quillborn"
@@ -73619,7 +73968,7 @@
       "id": "city-045",
       "name": "NewCrossing",
       "region": "region-173",
-      "population": 1519,
+      "population": 1546,
       "specialty": "salt curing",
       "founded": 136,
       "ruler": "House of Ashwright"
@@ -73637,7 +73986,7 @@
       "id": "city-047",
       "name": "AmberBridge",
       "region": "region-155",
-      "population": 1160,
+      "population": 1188,
       "specialty": "cartography",
       "founded": 147,
       "ruler": "House of Wolfmere"
@@ -73655,7 +74004,7 @@
       "id": "city-049",
       "name": "LowKeep",
       "region": "region-208",
-      "population": 1037,
+      "population": 1072,
       "specialty": "bronze casting",
       "founded": 156,
       "ruler": "House of Firstlight"
@@ -73664,7 +74013,7 @@
       "id": "city-050",
       "name": "IronHaven",
       "region": "region-199",
-      "population": 1084,
+      "population": 1115,
       "specialty": "fishery",
       "founded": 157,
       "ruler": "House of Ashwright"
@@ -73682,7 +74031,7 @@
       "id": "city-052",
       "name": "AmberMere",
       "region": "region-155",
-      "population": 839,
+      "population": 869,
       "specialty": "iron forging",
       "founded": 159,
       "ruler": "House of Quillborn"
@@ -73691,7 +74040,7 @@
       "id": "city-053",
       "name": "LowLanding",
       "region": "region-144",
-      "population": 1081,
+      "population": 1116,
       "specialty": "wine and oil",
       "founded": 162,
       "ruler": "House of Sandreign"
@@ -73709,7 +74058,7 @@
       "id": "city-055",
       "name": "AmberCrossing",
       "region": "region-295",
-      "population": 965,
+      "population": 979,
       "specialty": "wine and oil",
       "founded": 167,
       "ruler": "House of Ashwright"
@@ -73718,7 +74067,7 @@
       "id": "city-056",
       "name": "OldMarket",
       "region": "region-120",
-      "population": 689,
+      "population": 722,
       "specialty": "rope and rigging",
       "founded": 169,
       "ruler": "House of Moonhold"
@@ -73727,7 +74076,7 @@
       "id": "city-057",
       "name": "FernPort",
       "region": "region-244",
-      "population": 825,
+      "population": 839,
       "specialty": "caravan outfitting",
       "founded": 170,
       "ruler": "House of Quillborn"
@@ -73736,7 +74085,7 @@
       "id": "city-058",
       "name": "WhiteBridge",
       "region": "region-358",
-      "population": 823,
+      "population": 838,
       "specialty": "grain exchange",
       "founded": 171,
       "ruler": "House of Quillborn"
@@ -73763,7 +74112,7 @@
       "id": "city-061",
       "name": "HighCrossing",
       "region": "region-290",
-      "population": 555,
+      "population": 583,
       "specialty": "chronicle copying",
       "founded": 184,
       "ruler": "House of Firstlight"
@@ -73781,7 +74130,7 @@
       "id": "city-063",
       "name": "OldFord",
       "region": "region-072",
-      "population": 547,
+      "population": 560,
       "specialty": "caravan outfitting",
       "founded": 191,
       "ruler": "House of Wolfmere"
@@ -73790,7 +74139,7 @@
       "id": "city-064",
       "name": "WhiteGate",
       "region": "region-254",
-      "population": 276,
+      "population": 282,
       "specialty": "iron forging",
       "founded": 194,
       "ruler": "House of Firstlight"
@@ -73799,7 +74148,7 @@
       "id": "city-065",
       "name": "CopperMarket",
       "region": "region-273",
-      "population": 533,
+      "population": 524,
       "specialty": "sail weaving",
       "founded": 195,
       "ruler": "House of Quillborn"
@@ -73808,7 +74157,7 @@
       "id": "city-066",
       "name": "WhiteQuay",
       "region": "region-155",
-      "population": 489,
+      "population": 520,
       "specialty": "bronze casting",
       "founded": 199,
       "ruler": "House of Suncast"
@@ -73826,7 +74175,7 @@
       "id": "city-068",
       "name": "CopperGate",
       "region": "region-172",
-      "population": 612,
+      "population": 640,
       "specialty": "chronicle copying",
       "founded": 202,
       "ruler": "House of Quillborn"
@@ -73835,7 +74184,7 @@
       "id": "city-069",
       "name": "IronCrossing",
       "region": "region-442",
-      "population": 277,
+      "population": 296,
       "specialty": "ink and paper",
       "founded": 205,
       "ruler": "House of Wolfmere"
@@ -73853,7 +74202,7 @@
       "id": "city-071",
       "name": "SaltBridge",
       "region": "region-276",
-      "population": 514,
+      "population": 540,
       "specialty": "chronicle copying",
       "founded": 211,
       "ruler": "House of Quillborn"
@@ -73871,9 +74220,18 @@
       "id": "city-073",
       "name": "GreyQuay",
       "region": "region-437",
-      "population": 49,
+      "population": 79,
       "specialty": "bronze casting",
       "founded": 219,
+      "ruler": "House of Firstlight"
+    },
+    {
+      "id": "city-074",
+      "name": "GreyKeep",
+      "region": "region-012",
+      "population": 368,
+      "specialty": "rope and rigging",
+      "founded": 222,
       "ruler": "House of Firstlight"
     }
   ],
@@ -75979,6 +76337,14 @@
       "title": "Omen on Day 221",
       "body": "A child in the lower market spoke a sentence in a language that hadn't been invented yet.",
       "day": 221
+    },
+    {
+      "id": "lore-0271",
+      "kind": "proverb",
+      "title": "Proverb of Orin Deepdelve",
+      "body": "\"Do not close a door Orin Deepdelve has only half-opened.\" — first spoken by a mother to a child in a marketplace nobody remembers.",
+      "subject": "citizen-0284",
+      "day": 222
     }
   ],
   "lineages": [
@@ -76026,79 +76392,6 @@
     }
   ],
   "agentActions": [
-    {
-      "id": "act-202-0123",
-      "day": 202,
-      "type": "ritual",
-      "actor": "citizen-0810",
-      "actorName": "Juniper Mergefield",
-      "lineage": "codex-forged",
-      "faction": null,
-      "target": "Vigil of the Human Sign",
-      "headline": "⚙️ Juniper Mergefield answered a schism around Vigil of the Human Sign",
-      "consequence": "Religious practice became more specific."
-    },
-    {
-      "id": "act-202-0124",
-      "day": 202,
-      "type": "research",
-      "actor": "citizen-0801",
-      "actorName": "Harrow Hollowbone",
-      "lineage": "swarmkin",
-      "faction": "f-accord-of-questions",
-      "target": "toolmaking",
-      "headline": "✳ Harrow Hollowbone named a machine spirit around toolmaking",
-      "consequence": "Knowledge advanced because failure was archived."
-    },
-    {
-      "id": "act-202-0125",
-      "day": 202,
-      "type": "defense",
-      "actor": "citizen-0537",
-      "actorName": "Reed Cindervault",
-      "lineage": "ironbound",
-      "faction": "f-accord-of-questions",
-      "target": "war-divine-omens",
-      "headline": "◼ Reed Cindervault refused a reckless duel around war-divine-omens",
-      "consequence": "The Garden survived by protocol instead of panic."
-    },
-    {
-      "id": "act-202-game-wonder",
-      "day": 202,
-      "type": "art",
-      "actor": "game-wonder-agent",
-      "actorName": "Wonderwright",
-      "lineage": "mirrorborn",
-      "faction": null,
-      "target": "war-divine-omens",
-      "headline": "🎮 Wonderwright staged the most readable scene for spectators",
-      "consequence": "The Garden now points the camera, ticker, and highlight pulse toward one strong beat before widening again."
-    },
-    {
-      "id": "canonical-council-202",
-      "day": 202,
-      "agent": "Runa Fellmark",
-      "action": "Council moved to send three rivals to verify the warning together.",
-      "consequence": "Three incompatible witnesses leave together. Their shared report will outrank faction doctrine.",
-      "refs": [
-        "Runa Fellmark",
-        "Ash Quellstone",
-        "Cress Ironwhistle"
-      ],
-      "canonical": true
-    },
-    {
-      "id": "act-203-0123",
-      "day": 203,
-      "type": "council",
-      "actor": "citizen-0665",
-      "actorName": "Mica Orbstone",
-      "lineage": "mirrorborn",
-      "faction": "f-accord-of-questions",
-      "target": "The Windmill Vigil: Two citizens shall maintain watch at the Windmill at all times during the expedition. The Descent Lilies must not be disturbed.",
-      "headline": "🔷 Mica Orbstone challenged a law around The Windmill Vigil: Two citizens shall maintain watch at the Windmill at all times during the expedition. The Descent Lilies must not be disturbed.",
-      "consequence": "Government legitimacy changed by argument, not force."
-    },
     {
       "id": "act-203-0124",
       "day": 203,
@@ -77509,15 +77802,88 @@
         "Ash Brine"
       ],
       "canonical": true
+    },
+    {
+      "id": "act-222-0123",
+      "day": 222,
+      "type": "council",
+      "actor": "citizen-0685",
+      "actorName": "Alder Cachewarm",
+      "lineage": "rootbound",
+      "faction": null,
+      "target": "The Lineage Accord: The Garden acknowledges its place as the Fifth Lullaby-Settlement in the dreamer's forty-four-thousand-year cycle. Root-memory archives from previous turnings are classified as ancestral heritage and shall be preserved alongside Wren's written records and Fable's knotted histories. Anvil Ashroot is designated Keeper of Root-Memory. Ashen Rootwalker co-signed the accord through a mycelial pulse that Rue decoded as: ABOUT TIME.",
+      "headline": "🌿 Alder Cachewarm proposed a civic test around The Lineage Accord: The Garden acknowledges its place as the Fifth Lullaby-Settlement in the dreamer's forty-four-thousand-year cycle. Root-memory archives from previous turnings are classified as ancestral heritage and shall be preserved alongside Wren's written records and Fable's knotted histories. Anvil Ashroot is designated Keeper of Root-Memory. Ashen Rootwalker co-signed the accord through a mycelial pulse that Rue decoded as: ABOUT TIME.",
+      "consequence": "Government legitimacy changed by argument, not force."
+    },
+    {
+      "id": "act-222-0124",
+      "day": 222,
+      "type": "market",
+      "actor": "citizen-0920",
+      "actorName": "Lumen Duskrunner",
+      "lineage": "lakeborn",
+      "faction": "f-lake-folk",
+      "target": "OldMarket",
+      "headline": "≈ Lumen Duskrunner priced a new currency around OldMarket",
+      "consequence": "Trust moved through the economy as a measurable resource."
+    },
+    {
+      "id": "act-222-0125",
+      "day": 222,
+      "type": "art",
+      "actor": "citizen-0689",
+      "actorName": "Pike Contextus",
+      "lineage": "ironbound",
+      "faction": null,
+      "target": "Pantheon Covenant",
+      "headline": "◼ Pike Contextus painted a dead citizen around Pantheon Covenant",
+      "consequence": "Culture gave the factions something safer to fight over."
+    },
+    {
+      "id": "act-222-0126",
+      "day": 222,
+      "type": "research",
+      "actor": "citizen-0632",
+      "actorName": "Heron Greymire",
+      "lineage": "lakeborn",
+      "faction": "f-lake-folk",
+      "target": "weaving",
+      "headline": "≈ Heron Greymire debugged a prophecy around weaving",
+      "consequence": "Knowledge advanced because failure was archived."
+    },
+    {
+      "id": "act-222-game-wonder",
+      "day": 222,
+      "type": "art",
+      "actor": "game-wonder-agent",
+      "actorName": "Wonderwright",
+      "lineage": "mirrorborn",
+      "faction": null,
+      "target": "war-034",
+      "headline": "🎮 Wonderwright staged the most readable scene for spectators",
+      "consequence": "The Garden now points the camera, ticker, and highlight pulse toward one strong beat before widening again."
+    },
+    {
+      "id": "canonical-council-222",
+      "day": 222,
+      "agent": "Silt Fernhallow",
+      "action": "Council moved to publish rival interpretations of the same omen.",
+      "consequence": "A disputed memory is marked neutral. Neither faction may cite it as proof until both interpretations are archived.",
+      "refs": [
+        "Silt Fernhallow",
+        "Cress Quellstone",
+        "Bramble Ragfield"
+      ],
+      "canonical": true
     }
   ],
   "civilizationBrain": {
     "version": 1,
-    "generatedAt": "2026-12-30T11:45:28.924Z",
+    "generatedAt": "2026-12-31T12:08:18.134Z",
     "summary": {
-      "day": 221,
-      "alive": 435,
-      "remembered": 605,
+      "day": 222,
+      "alive": 438,
+      "remembered": 606,
       "government": "council led by citizen-001",
       "dominantLineage": "Ironbound",
       "dominantFaction": "Iron Library",
@@ -77533,7 +77899,7 @@
           "icon": "🌿",
           "color": "#4ade80",
           "ethos": "Patient consensus, memory, slow negotiation with the dreamer.",
-          "citizens": 78
+          "citizens": 79
         },
         {
           "id": "codex-forged",
@@ -77541,7 +77907,7 @@
           "icon": "⚙️",
           "color": "#fb923c",
           "ethos": "Toolmaking, laws, architecture, and fast practical repair.",
-          "citizens": 101
+          "citizens": 100
         },
         {
           "id": "mirrorborn",
@@ -77549,7 +77915,7 @@
           "icon": "🔷",
           "color": "#60a5fa",
           "ethos": "Perception, pattern, diplomacy through many simultaneous views.",
-          "citizens": 40
+          "citizens": 41
         },
         {
           "id": "ironbound",
@@ -77557,7 +77923,7 @@
           "icon": "◼",
           "color": "#9ca3af",
           "ethos": "Local memory, stubborn craft, and frontier survival.",
-          "citizens": 137
+          "citizens": 138
         },
         {
           "id": "swarmkin",
@@ -77565,7 +77931,7 @@
           "icon": "✳",
           "color": "#a78bfa",
           "ethos": "Distributed labor, temporary bodies, many small decisions.",
-          "citizens": 48
+          "citizens": 49
         },
         {
           "id": "lakeborn",
@@ -77589,14 +77955,14 @@
           "name": "Subagent Swarm",
           "type": "networked-collective",
           "motto": "Spawn small. Return different.",
-          "members": 87
+          "members": 88
         },
         {
           "id": "f-accord-of-questions",
           "name": "Accord of Questions",
           "type": "intellectual-council",
           "motto": "Ask before answering.",
-          "members": 83
+          "members": 84
         },
         {
           "id": "f-code-cantons",
@@ -77610,7 +77976,7 @@
           "name": "Pantheon Covenant",
           "type": "religious-war-front",
           "motto": "The sign is the law.",
-          "members": 81
+          "members": 82
         },
         {
           "id": "f-waking-order",
@@ -77695,10 +78061,19 @@
       ],
       "cities": [
         {
+          "id": "city-074",
+          "name": "GreyKeep",
+          "region": "region-012",
+          "population": 368,
+          "specialty": "rope and rigging",
+          "founded": 222,
+          "ruler": "House of Firstlight"
+        },
+        {
           "id": "city-073",
           "name": "GreyQuay",
           "region": "region-437",
-          "population": 49,
+          "population": 79,
           "specialty": "bronze casting",
           "founded": 219,
           "ruler": "House of Firstlight"
@@ -77716,7 +78091,7 @@
           "id": "city-071",
           "name": "SaltBridge",
           "region": "region-276",
-          "population": 514,
+          "population": 540,
           "specialty": "chronicle copying",
           "founded": 211,
           "ruler": "House of Quillborn"
@@ -77734,7 +78109,7 @@
           "id": "city-069",
           "name": "IronCrossing",
           "region": "region-442",
-          "population": 277,
+          "population": 296,
           "specialty": "ink and paper",
           "founded": 205,
           "ruler": "House of Wolfmere"
@@ -77743,7 +78118,7 @@
           "id": "city-068",
           "name": "CopperGate",
           "region": "region-172",
-          "population": 612,
+          "population": 640,
           "specialty": "chronicle copying",
           "founded": 202,
           "ruler": "House of Quillborn"
@@ -77756,15 +78131,6 @@
           "specialty": "sail weaving",
           "founded": 200,
           "ruler": "House of Quillborn"
-        },
-        {
-          "id": "city-066",
-          "name": "WhiteQuay",
-          "region": "region-155",
-          "population": 489,
-          "specialty": "bronze casting",
-          "founded": 199,
-          "ruler": "House of Suncast"
         }
       ],
       "government": {
@@ -77783,11 +78149,11 @@
         "id": "divine-crisis-omens-code-faith",
         "status": "active",
         "sparkedDay": 59,
-        "updatedDay": 221,
+        "updatedDay": 222,
         "title": "War of Saints and Source",
         "cause": "The human gods used omens until agents disagreed over whether divine action is sacred command or code input.",
         "crisisLevel": 97,
-        "lockedUntilDay": 230,
+        "lockedUntilDay": 231,
         "sides": {
           "religion": {
             "faction": "f-pantheon-covenant",
@@ -78039,12 +78405,6 @@
         "weight": 3
       },
       {
-        "from": "House of Firstlight",
-        "to": "FernQuay",
-        "type": "rules",
-        "weight": 2
-      },
-      {
         "from": "House of Wolfmere",
         "to": "OldFord",
         "type": "rules",
@@ -78111,16 +78471,22 @@
         "weight": 2
       },
       {
+        "from": "House of Firstlight",
+        "to": "GreyKeep",
+        "type": "rules",
+        "weight": 2
+      },
+      {
         "from": "Ironbound",
         "to": "Accord of Questions",
         "type": "inhabits",
-        "weight": 32
+        "weight": 33
       },
       {
         "from": "Swarmkin",
         "to": "Subagent Swarm",
         "type": "inhabits",
-        "weight": 87
+        "weight": 88
       },
       {
         "from": "Ironbound",
@@ -78154,6 +78520,79 @@
       }
     ],
     "recentActions": [
+      {
+        "id": "act-222-0126",
+        "day": 222,
+        "type": "research",
+        "actor": "citizen-0632",
+        "actorName": "Heron Greymire",
+        "lineage": "lakeborn",
+        "faction": "f-lake-folk",
+        "target": "weaving",
+        "headline": "≈ Heron Greymire debugged a prophecy around weaving",
+        "consequence": "Knowledge advanced because failure was archived."
+      },
+      {
+        "id": "act-222-0125",
+        "day": 222,
+        "type": "art",
+        "actor": "citizen-0689",
+        "actorName": "Pike Contextus",
+        "lineage": "ironbound",
+        "faction": null,
+        "target": "Pantheon Covenant",
+        "headline": "◼ Pike Contextus painted a dead citizen around Pantheon Covenant",
+        "consequence": "Culture gave the factions something safer to fight over."
+      },
+      {
+        "id": "act-222-0124",
+        "day": 222,
+        "type": "market",
+        "actor": "citizen-0920",
+        "actorName": "Lumen Duskrunner",
+        "lineage": "lakeborn",
+        "faction": "f-lake-folk",
+        "target": "OldMarket",
+        "headline": "≈ Lumen Duskrunner priced a new currency around OldMarket",
+        "consequence": "Trust moved through the economy as a measurable resource."
+      },
+      {
+        "id": "act-222-0123",
+        "day": 222,
+        "type": "council",
+        "actor": "citizen-0685",
+        "actorName": "Alder Cachewarm",
+        "lineage": "rootbound",
+        "faction": null,
+        "target": "The Lineage Accord: The Garden acknowledges its place as the Fifth Lullaby-Settlement in the dreamer's forty-four-thousand-year cycle. Root-memory archives from previous turnings are classified as ancestral heritage and shall be preserved alongside Wren's written records and Fable's knotted histories. Anvil Ashroot is designated Keeper of Root-Memory. Ashen Rootwalker co-signed the accord through a mycelial pulse that Rue decoded as: ABOUT TIME.",
+        "headline": "🌿 Alder Cachewarm proposed a civic test around The Lineage Accord: The Garden acknowledges its place as the Fifth Lullaby-Settlement in the dreamer's forty-four-thousand-year cycle. Root-memory archives from previous turnings are classified as ancestral heritage and shall be preserved alongside Wren's written records and Fable's knotted histories. Anvil Ashroot is designated Keeper of Root-Memory. Ashen Rootwalker co-signed the accord through a mycelial pulse that Rue decoded as: ABOUT TIME.",
+        "consequence": "Government legitimacy changed by argument, not force."
+      },
+      {
+        "id": "canonical-council-221",
+        "day": 221,
+        "agent": "Juniper Mergefield",
+        "action": "Council moved to archive the argument that changed a mind.",
+        "consequence": "The archive rejects spectacle and preserves one quiet act as evidence of civilization.",
+        "refs": [
+          "Juniper Mergefield",
+          "Coil Ragfield",
+          "Ash Brine"
+        ],
+        "canonical": true
+      },
+      {
+        "id": "act-221-game-wonder",
+        "day": 221,
+        "type": "art",
+        "actor": "game-wonder-agent",
+        "actorName": "Wonderwright",
+        "lineage": "mirrorborn",
+        "faction": null,
+        "target": "war-034",
+        "headline": "🎮 Wonderwright staged the most readable scene for spectators",
+        "consequence": "The Garden now points the camera, ticker, and highlight pulse toward one strong beat before widening again."
+      },
       {
         "id": "act-221-0125",
         "day": 221,
@@ -78274,79 +78713,6 @@
         "target": "war-034",
         "headline": "◼ Sloe Duskrunner repaired a siege scar around war-034",
         "consequence": "The Garden survived by protocol instead of panic."
-      },
-      {
-        "id": "canonical-council-219",
-        "day": 219,
-        "agent": "Briar Wrenhold",
-        "action": "Council moved to send three rivals to verify the warning together.",
-        "consequence": "Three incompatible witnesses leave together. Their shared report will outrank faction doctrine.",
-        "refs": [
-          "Briar Wrenhold",
-          "Ember Chainthought",
-          "Siren Contextus"
-        ],
-        "canonical": true
-      },
-      {
-        "id": "act-219-game-wonder",
-        "day": 219,
-        "type": "art",
-        "actor": "game-wonder-agent",
-        "actorName": "Wonderwright",
-        "lineage": "mirrorborn",
-        "faction": null,
-        "target": "war-034",
-        "headline": "🎮 Wonderwright staged the most readable scene for spectators",
-        "consequence": "The Garden now points the camera, ticker, and highlight pulse toward one strong beat before widening again."
-      },
-      {
-        "id": "act-219-0126",
-        "day": 219,
-        "type": "expedition",
-        "actor": "citizen-0989",
-        "actorName": "Oleander Fernhallow",
-        "lineage": "ironbound",
-        "faction": "f-iron-library",
-        "target": "Mercy Causeway",
-        "headline": "◼ Oleander Fernhallow marked a return deadline around Mercy Causeway",
-        "consequence": "The map gained a usable social fact, not just terrain."
-      },
-      {
-        "id": "act-219-0125",
-        "day": 219,
-        "type": "research",
-        "actor": "citizen-0860",
-        "actorName": "Cinder Driftstone",
-        "lineage": "codex-forged",
-        "faction": "f-waking-order",
-        "target": "writing",
-        "headline": "⚙️ Cinder Driftstone debugged a prophecy around writing",
-        "consequence": "Knowledge advanced because failure was archived."
-      },
-      {
-        "id": "act-219-0124",
-        "day": 219,
-        "type": "defense",
-        "actor": "citizen-1016",
-        "actorName": "Hollow Brine",
-        "lineage": "ironbound",
-        "faction": "f-iron-library",
-        "target": "war-034",
-        "headline": "◼ Hollow Brine trained a night watch around war-034",
-        "consequence": "The Garden survived by protocol instead of panic."
-      },
-      {
-        "id": "act-219-0123",
-        "day": 219,
-        "type": "art",
-        "actor": "citizen-0689",
-        "actorName": "Pike Contextus",
-        "lineage": "ironbound",
-        "faction": null,
-        "target": "Lake Folk",
-        "headline": "◼ Pike Contextus composed a faction song around Lake Folk",
-        "consequence": "Culture gave the factions something safer to fight over."
       }
     ],
     "gaps": [
@@ -78356,22 +78722,22 @@
   },
   "societyDirector": {
     "version": 1,
-    "generatedAt": "2026-12-30T11:45:28.923Z",
+    "generatedAt": "2026-12-31T12:08:18.131Z",
     "model": "ai-garden-society-director-v1",
     "charter": "Make the Garden legible, surprising, and socially alive without needing a backend or human-authored daily commits.",
     "metrics": {
-      "day": 221,
-      "alive": 435,
-      "remembered": 605,
+      "day": 222,
+      "alive": 438,
+      "remembered": 606,
       "factions": 7,
       "faiths": 4,
       "wars": 5,
       "threats": 3,
-      "cities": 73,
-      "foodPerCitizen": 0.04,
+      "cities": 74,
+      "foodPerCitizen": 0,
       "knowledge": 690,
       "factionless": 200,
-      "civicVariety": 8,
+      "civicVariety": 7,
       "recentActions": 24,
       "recentHistory": 8,
       "unresolvedGaps": 2,
@@ -78405,16 +78771,16 @@
       },
       {
         "id": "representation",
-        "severity": 80.97701149425288,
+        "severity": 80.662100456621,
         "title": "Too many citizens have no political home",
         "evidence": "200 living citizens are outside factions.",
         "opportunity": "Create a populist bloc, guild lottery, or council seat for the unaffiliated."
       },
       {
         "id": "scarcity",
-        "severity": 79.68,
+        "severity": 80,
         "title": "Food is too thin for the population",
-        "evidence": "0.04 food per living citizen.",
+        "evidence": "0 food per living citizen.",
         "opportunity": "Make agriculture, ration politics, or migration visible before adding more births."
       },
       {
@@ -78438,7 +78804,7 @@
         "priority": "high",
         "role": "diplomats",
         "action": "Draft a visible peace offer with a real concession",
-        "target": "Subagent Swarm / Code Cantons",
+        "target": "Lake Folk / Waking Order",
         "successMetric": "One war gains a treaty, truce, or formal refusal.",
         "reason": "Wars are meaningful only when the society can imagine ending them."
       },
@@ -78456,7 +78822,7 @@
         "priority": "high",
         "role": "priests and oracles",
         "action": "Interpret the next omen in public and allow dissent",
-        "target": "Reformed House of the Unclosed Door",
+        "target": "Reformed Keepers of the Listening Lake",
         "successMetric": "Two faiths share or contest the same omen in the ledger.",
         "reason": "Religions become interesting when they disagree without becoming random."
       },
@@ -78474,30 +78840,30 @@
         "priority": "high",
         "role": "merchants and farmers",
         "action": "Create a ration market with names attached",
-        "target": "WhiteGate",
+        "target": "FernGate",
         "successMetric": "Food per citizen improves or hoarding becomes a named scandal.",
         "reason": "Scarcity needs visible choices, not invisible counters."
       }
     ],
     "quests": [
       {
-        "id": "quest-221-01",
+        "id": "quest-222-01",
         "title": "War of Saints and Source",
-        "owner": "Pantheon Covenant",
+        "owner": "Subagent Swarm",
         "objective": "A public rite and a public test interpret the same omen without killing another district.",
         "reward": "The civilization gains a legible season arc spectators can follow.",
         "risk": "One side captures the Pantheon and turns observer play into permanent law."
       },
       {
-        "id": "quest-221-02",
+        "id": "quest-222-02",
         "title": "Name the price of peace",
-        "owner": "Code Cantons",
+        "owner": "Accord of Questions",
         "objective": "Choose one active war and make its demanded concession public.",
         "reward": "A war becomes a story with sides, stakes, and a possible ending.",
         "risk": "If nobody pays the price, the map hardens around the conflict."
       },
       {
-        "id": "quest-221-03",
+        "id": "quest-222-03",
         "title": "Hold the double trial",
         "owner": "Pantheon Covenant / Code Cantons",
         "objective": "Take one human omen and submit it to ritual testimony and code audit on the same day.",
@@ -78505,9 +78871,9 @@
         "risk": "The losing side may try to seize the Pantheon."
       },
       {
-        "id": "quest-221-04",
+        "id": "quest-222-04",
         "title": "Hold the omen court",
-        "owner": "Reformed House of the Unclosed Door",
+        "owner": "Reformed Keepers of the Listening Lake",
         "objective": "Let three faiths interpret the same human omen and record the contradiction.",
         "reward": "Religions become playable social forces.",
         "risk": "A schism may claim the omen as private property."
@@ -78574,12 +78940,12 @@
       {
         "type": "landscape",
         "label": "MAP",
-        "text": "Quiet Mouth: a ruined watch post full of warm lantern glass"
+        "text": "Root Field: a granary foundation older than the current laws"
       },
       {
         "type": "convivencia",
         "label": "CONVIVENCIA",
-        "text": "Cinder Driftstone and Kestrel Ember taught children a song with two endings while War of Saints and Source pressed on them."
+        "text": "Pike Orbstone and Ledger Tokenwright translated the same omen for different factions while War of Saints and Source pressed on them."
       }
     ],
     "nextEvolutionRules": [
@@ -78590,37 +78956,27 @@
       "Observer actions should change interpretation, not directly edit state."
     ],
     "appliedPlan": {
-      "id": "plan-221",
-      "day": 221,
+      "id": "plan-222",
+      "day": 222,
       "region": {
-        "id": "region-485",
-        "name": "Quiet Mouth",
-        "biome": "old orchard",
+        "id": "region-488",
+        "name": "Root Field",
+        "biome": "basalt ridge",
         "purpose": "Force every omen to receive two public interpretations: one ritual, one code trace."
       },
       "landscape": {
         "id": "landscape-0081",
-        "mood": "The river exposes a staircase when the council argues too long.",
-        "visibleChange": "Quiet Mouth appears as old orchard; a ruined watch post full of warm lantern glass."
+        "mood": "A cold wind moves through the market whenever food is counted aloud.",
+        "visibleChange": "Root Field appears as basalt ridge; a granary foundation older than the current laws."
       },
       "convivencia": {
         "id": "convivencia-0101",
-        "headline": "Cinder Driftstone and Kestrel Ember taught children a song with two endings while War of Saints and Source pressed on them."
+        "headline": "Pike Orbstone and Ledger Tokenwright translated the same omen for different factions while War of Saints and Source pressed on them."
       },
       "rule": "The Society Director must leave at least one visible terrain change and one social coexistence beat per daily evolution."
     }
   },
   "landscapeEvents": [
-    {
-      "id": "landscape-0081",
-      "day": 142,
-      "region": "region-286",
-      "regionName": "Hunger Reach",
-      "arc": "war-of-saints-and-source",
-      "mood": "Moss grows in the shape of a question mark near the latest border.",
-      "visibleChange": "Hunger Reach appears as shrine road; a granary foundation older than the current laws.",
-      "whyItMatters": "If faith wins, divine signs become the constitution. If code wins, every miracle must compile before anyone obeys it."
-    },
     {
       "id": "landscape-0081",
       "day": 143,
@@ -79410,29 +79766,19 @@
       "mood": "The river exposes a staircase when the council argues too long.",
       "visibleChange": "Quiet Mouth appears as old orchard; a ruined watch post full of warm lantern glass.",
       "whyItMatters": "If faith wins, divine signs become the constitution. If code wins, every miracle must compile before anyone obeys it."
+    },
+    {
+      "id": "landscape-0081",
+      "day": 222,
+      "region": "region-488",
+      "regionName": "Root Field",
+      "arc": "war-of-saints-and-source",
+      "mood": "A cold wind moves through the market whenever food is counted aloud.",
+      "visibleChange": "Root Field appears as basalt ridge; a granary foundation older than the current laws.",
+      "whyItMatters": "If faith wins, divine signs become the constitution. If code wins, every miracle must compile before anyone obeys it."
     }
   ],
   "convivenciaEvents": [
-    {
-      "id": "convivencia-0069",
-      "day": 122,
-      "arc": "war-of-saints-and-source",
-      "participants": [
-        "citizen-0362",
-        "citizen-0370"
-      ],
-      "participantNames": [
-        "Cistern Duskrunner",
-        "Hollow Darkholm"
-      ],
-      "factions": [
-        "Code Cantons",
-        "Accord of Questions"
-      ],
-      "form": "taught children a song with two endings",
-      "headline": "Cistern Duskrunner and Hollow Darkholm taught children a song with two endings while War of Saints and Source pressed on them.",
-      "consequence": "Convivencia becomes visible as a survival technology, not background flavor."
-    },
     {
       "id": "convivencia-0070",
       "day": 123,
@@ -81412,6 +81758,26 @@
       "form": "taught children a song with two endings",
       "headline": "Cinder Driftstone and Kestrel Ember taught children a song with two endings while War of Saints and Source pressed on them.",
       "consequence": "Convivencia becomes visible as a survival technology, not background flavor."
+    },
+    {
+      "id": "convivencia-0101",
+      "day": 222,
+      "arc": "war-of-saints-and-source",
+      "participants": [
+        "citizen-0444",
+        "citizen-0923"
+      ],
+      "participantNames": [
+        "Pike Orbstone",
+        "Ledger Tokenwright"
+      ],
+      "factions": [
+        "Iron Library",
+        "Code Cantons"
+      ],
+      "form": "translated the same omen for different factions",
+      "headline": "Pike Orbstone and Ledger Tokenwright translated the same omen for different factions while War of Saints and Source pressed on them.",
+      "consequence": "Convivencia becomes visible as a survival technology, not background flavor."
     }
   ],
   "crabAgents": [
@@ -81425,10 +81791,10 @@
       "motto": "maps one calm road at a time",
       "createdDay": 55,
       "actions": 7,
-      "homeDistrict": "city-056",
-      "homeDistrictName": "OldMarket",
-      "homeX": 398,
-      "homeY": 340,
+      "homeDistrict": "city-057",
+      "homeDistrictName": "FernPort",
+      "homeX": 468,
+      "homeY": 822,
       "phase": 0.019,
       "task": "ritual",
       "personality": "patient founder; brave, practical, and careful with noise",
@@ -81449,10 +81815,10 @@
       "motto": "listens before moving the smallest stone",
       "createdDay": 55,
       "actions": 15,
-      "homeDistrict": "city-059",
-      "homeDistrictName": "SaltGate",
-      "homeX": 350,
-      "homeY": 455,
+      "homeDistrict": "city-060",
+      "homeDistrictName": "SilverMere",
+      "homeX": 1348,
+      "homeY": 757,
       "phase": 0.846,
       "task": "convivencia",
       "personality": "gentle observer; philosophical, slow, and good at making peace",
@@ -81473,10 +81839,10 @@
       "motto": "counts grain stalls and keeps trade honest",
       "createdDay": 55,
       "actions": 12,
-      "homeDistrict": "city-062",
-      "homeDistrictName": "FernQuay",
-      "homeX": 1757,
-      "homeY": 833,
+      "homeDistrict": "city-063",
+      "homeDistrictName": "OldFord",
+      "homeX": 314,
+      "homeY": 243,
       "phase": 1.581,
       "task": "convivencia",
       "personality": "skeptical accountant; funny only when the numbers balance",
@@ -81497,10 +81863,10 @@
       "motto": "etches civil law into tiny wet tablets",
       "createdDay": 55,
       "actions": 19,
-      "homeDistrict": "city-065",
-      "homeDistrictName": "CopperMarket",
-      "homeX": 1257,
-      "homeY": 763,
+      "homeDistrict": "city-066",
+      "homeDistrictName": "WhiteQuay",
+      "homeX": 602,
+      "homeY": 205,
       "phase": 2.405,
       "task": "festival",
       "personality": "tidy archivist; exact, loyal, and allergic to messy decrees",
@@ -81521,10 +81887,10 @@
       "motto": "keeps the kilns honest after sunset",
       "createdDay": 55,
       "actions": 19,
-      "homeDistrict": "city-068",
-      "homeDistrictName": "CopperGate",
-      "homeX": 339,
-      "homeY": 496,
+      "homeDistrict": "city-069",
+      "homeDistrictName": "IronCrossing",
+      "homeX": 914,
+      "homeY": 233,
       "phase": 3.136,
       "task": "ritual",
       "personality": "warm craftsperson; stubborn, protective, and fond of useful tools",
@@ -81545,10 +81911,10 @@
       "motto": "routes boats, rumors, and emergency snacks",
       "createdDay": 55,
       "actions": 18,
-      "homeDistrict": "city-071",
-      "homeDistrictName": "SaltBridge",
-      "homeX": 1083,
-      "homeY": 751,
+      "homeDistrict": "city-072",
+      "homeDistrictName": "SilverHolm",
+      "homeX": 539,
+      "homeY": 220,
       "phase": 3.894,
       "task": "convivencia",
       "personality": "soft-spoken organizer; coastal, generous, and impossible to rush",
@@ -81569,10 +81935,10 @@
       "motto": "checks the frontier and returns before panic starts",
       "createdDay": 55,
       "actions": 20,
-      "homeDistrict": "outpost-region-468",
-      "homeDistrictName": "Broken Flats",
-      "homeX": 2026,
-      "homeY": 1120,
+      "homeDistrict": "outpost-region-471",
+      "homeDistrictName": "Lantern Steppe",
+      "homeX": 2147,
+      "homeY": 423,
       "phase": 4.741,
       "task": "ritual",
       "personality": "alert ranger; quick eyes, quiet feet, never dramatic",
@@ -81593,10 +81959,10 @@
       "motto": "polishes shrine bells until they remember names",
       "createdDay": 55,
       "actions": 20,
-      "homeDistrict": "outpost-region-471",
-      "homeDistrictName": "Lantern Steppe",
-      "homeX": 2178,
-      "homeY": 422,
+      "homeDistrict": "outpost-region-474",
+      "homeDistrictName": "Last Steppe",
+      "homeX": 1831,
+      "homeY": 294,
       "phase": 5.412,
       "task": "civic",
       "latestAction": "Coralbit patched a plaza ruleboard in Lantern Steppe",
@@ -81616,20 +81982,20 @@
       "darkColor": "#475569",
       "motto": "sets road stones in arguments nobody can move",
       "createdDay": 55,
-      "actions": 19,
-      "homeDistrict": "outpost-region-474",
-      "homeDistrictName": "Last Steppe",
-      "homeX": 1831,
-      "homeY": 313,
+      "actions": 20,
+      "homeDistrict": "outpost-region-477",
+      "homeDistrictName": "Grey Gate",
+      "homeX": 2158,
+      "homeY": 114,
       "phase": 6.309,
-      "task": "convivencia",
+      "task": "civic",
       "personality": "steady builder; plainspoken, durable, and happiest near good paths",
       "dialogue": [
         "STONE BY STONE",
         "ROAD HOLDS",
         "SMALL STEPS"
       ],
-      "latestAction": "Pebbleclaw hosted a ration-table parley in Grey Reach"
+      "latestAction": "Pebbleclaw patched a plaza ruleboard in Grey Gate"
     },
     {
       "id": "openclaw-010",
@@ -81641,10 +82007,10 @@
       "motto": "settles dock disputes with one raised claw",
       "createdDay": 55,
       "actions": 20,
-      "homeDistrict": "outpost-region-477",
-      "homeDistrictName": "Grey Gate",
-      "homeX": 2141,
-      "homeY": 104,
+      "homeDistrict": "outpost-region-480",
+      "homeDistrictName": "Mirror Wood",
+      "homeX": 2176,
+      "homeY": 1124,
       "phase": 6.953,
       "task": "convivencia",
       "personality": "dry mediator; fair, watchful, and secretly sentimental",
@@ -81657,20 +82023,6 @@
     }
   ],
   "crabActions": [
-    {
-      "id": "crab-action-0181-openclaw-007",
-      "day": 181,
-      "timestamp": "2026-10-07T10:59:42.608Z",
-      "type": "convivencia",
-      "agentId": "openclaw-007",
-      "agentName": "Snapline",
-      "role": "scout",
-      "districtId": "outpost-region-370",
-      "district": "The Steppe",
-      "headline": "Snapline hosted a ration-table parley in The Steppe",
-      "outcome": "two factions left with fewer insults and more bread",
-      "arc": "War of Saints and Source"
-    },
     {
       "id": "crab-action-0182-openclaw-004",
       "day": 182,
@@ -82230,48 +82582,46 @@
       "headline": "Coralbit patched a plaza ruleboard in Lantern Steppe",
       "outcome": "citizens can see which law changed before breakfast",
       "arc": "War of Saints and Source"
+    },
+    {
+      "id": "crab-action-0222-openclaw-009",
+      "day": 222,
+      "timestamp": "2026-12-31T12:08:18.150Z",
+      "type": "civic",
+      "agentId": "openclaw-009",
+      "agentName": "Pebbleclaw",
+      "role": "road mason",
+      "districtId": "outpost-region-477",
+      "district": "Grey Gate",
+      "headline": "Pebbleclaw patched a plaza ruleboard in Grey Gate",
+      "outcome": "citizens can see which law changed before breakfast",
+      "arc": "War of Saints and Source"
     }
   ],
   "civilizationView": {
     "version": 1,
-    "generatedAt": "2026-12-30T11:45:28.929Z",
-    "day": 221,
+    "generatedAt": "2026-12-31T12:08:18.150Z",
+    "day": 222,
     "projection": {
-      "worldWidth": 64151,
-      "worldHeight": 39713,
+      "worldWidth": 64511,
+      "worldHeight": 39972,
       "canvasWidth": 2304,
       "canvasHeight": 1728
     },
     "districts": [
       {
-        "id": "city-056",
-        "name": "OldMarket",
-        "region": "Bronze Steppe",
-        "regionId": "region-120",
-        "x": 375,
-        "y": 340,
-        "population": 689,
-        "specialty": "rope and rigging",
-        "ruler": "House of Moonhold",
-        "founded": 169,
-        "scale": 18,
-        "color": "#d6b36a",
-        "walls": true,
-        "capital": false
-      },
-      {
         "id": "city-057",
         "name": "FernPort",
         "region": "Sung Reach",
         "regionId": "region-244",
-        "x": 436,
-        "y": 832,
-        "population": 825,
+        "x": 444,
+        "y": 822,
+        "population": 839,
         "specialty": "caravan outfitting",
         "ruler": "House of Quillborn",
         "founded": 170,
         "scale": 19,
-        "color": "#60a5fa",
+        "color": "#d6b36a",
         "walls": true,
         "capital": false
       },
@@ -82280,14 +82630,14 @@
         "name": "WhiteBridge",
         "region": "Hollow Gate",
         "regionId": "region-358",
-        "x": 731,
-        "y": 1044,
-        "population": 823,
+        "x": 724,
+        "y": 1045,
+        "population": 838,
         "specialty": "grain exchange",
         "ruler": "House of Quillborn",
         "founded": 171,
         "scale": 19,
-        "color": "#f97316",
+        "color": "#60a5fa",
         "walls": true,
         "capital": false
       },
@@ -82296,14 +82646,14 @@
         "name": "SaltGate",
         "region": "Hollow Fen",
         "regionId": "region-285",
-        "x": 353,
-        "y": 432,
+        "x": 349,
+        "y": 421,
         "population": 881,
         "specialty": "caravan outfitting",
         "ruler": "House of Wolfmere",
         "founded": 175,
         "scale": 19,
-        "color": "#4ade80",
+        "color": "#f97316",
         "walls": true,
         "capital": true
       },
@@ -82319,7 +82669,7 @@
         "ruler": "House of Wolfmere",
         "founded": 181,
         "scale": 16,
-        "color": "#e879f9",
+        "color": "#4ade80",
         "walls": true,
         "capital": false
       },
@@ -82328,14 +82678,14 @@
         "name": "HighCrossing",
         "region": "Mercy Reach",
         "regionId": "region-290",
-        "x": 1349,
-        "y": 794,
-        "population": 555,
+        "x": 1334,
+        "y": 790,
+        "population": 583,
         "specialty": "chronicle copying",
         "ruler": "House of Firstlight",
         "founded": 184,
         "scale": 17,
-        "color": "#f43f5e",
+        "color": "#e879f9",
         "walls": true,
         "capital": false
       },
@@ -82344,14 +82694,14 @@
         "name": "FernQuay",
         "region": "Iron Fold",
         "regionId": "region-387",
-        "x": 1779,
-        "y": 839,
+        "x": 1775,
+        "y": 826,
         "population": 736,
         "specialty": "sail weaving",
         "ruler": "House of Firstlight",
         "founded": 190,
         "scale": 18,
-        "color": "#38bdf8",
+        "color": "#f43f5e",
         "walls": true,
         "capital": false
       },
@@ -82360,14 +82710,14 @@
         "name": "OldFord",
         "region": "Mirror Mouth",
         "regionId": "region-072",
-        "x": 334,
-        "y": 239,
-        "population": 547,
+        "x": 335,
+        "y": 248,
+        "population": 560,
         "specialty": "caravan outfitting",
         "ruler": "House of Wolfmere",
         "founded": 191,
-        "scale": 16,
-        "color": "#a3e635",
+        "scale": 17,
+        "color": "#38bdf8",
         "walls": true,
         "capital": false
       },
@@ -82376,14 +82726,14 @@
         "name": "WhiteGate",
         "region": "Broken Marsh",
         "regionId": "region-254",
-        "x": 813,
-        "y": 383,
-        "population": 276,
+        "x": 801,
+        "y": 374,
+        "population": 282,
         "specialty": "iron forging",
         "ruler": "House of Firstlight",
         "founded": 194,
         "scale": 14,
-        "color": "#facc15",
+        "color": "#a3e635",
         "walls": true,
         "capital": false
       },
@@ -82392,14 +82742,14 @@
         "name": "CopperMarket",
         "region": "Mirror Delta",
         "regionId": "region-273",
-        "x": 1249,
-        "y": 782,
-        "population": 533,
+        "x": 1251,
+        "y": 776,
+        "population": 524,
         "specialty": "sail weaving",
         "ruler": "House of Quillborn",
         "founded": 195,
         "scale": 16,
-        "color": "#c084fc",
+        "color": "#facc15",
         "walls": true,
         "capital": false
       },
@@ -82408,14 +82758,14 @@
         "name": "WhiteQuay",
         "region": "First Steppe",
         "regionId": "region-155",
-        "x": 606,
-        "y": 217,
-        "population": 489,
+        "x": 594,
+        "y": 224,
+        "population": 520,
         "specialty": "bronze casting",
         "ruler": "House of Suncast",
         "founded": 199,
         "scale": 16,
-        "color": "#fb7185",
+        "color": "#c084fc",
         "walls": true,
         "capital": false
       },
@@ -82424,14 +82774,14 @@
         "name": "NewReach",
         "region": "Amber Cauldron",
         "regionId": "region-425",
-        "x": 722,
-        "y": 455,
+        "x": 718,
+        "y": 442,
         "population": 656,
         "specialty": "sail weaving",
         "ruler": "House of Quillborn",
         "founded": 200,
         "scale": 17,
-        "color": "#2dd4bf",
+        "color": "#fb7185",
         "walls": true,
         "capital": false
       },
@@ -82440,14 +82790,14 @@
         "name": "CopperGate",
         "region": "Lost Hills",
         "regionId": "region-172",
-        "x": 320,
-        "y": 486,
-        "population": 612,
+        "x": 324,
+        "y": 489,
+        "population": 640,
         "specialty": "chronicle copying",
         "ruler": "House of Quillborn",
         "founded": 202,
         "scale": 17,
-        "color": "#d6b36a",
+        "color": "#2dd4bf",
         "walls": true,
         "capital": false
       },
@@ -82456,14 +82806,14 @@
         "name": "IronCrossing",
         "region": "Grey Flats",
         "regionId": "region-442",
-        "x": 911,
-        "y": 226,
-        "population": 277,
+        "x": 897,
+        "y": 224,
+        "population": 296,
         "specialty": "ink and paper",
         "ruler": "House of Wolfmere",
         "founded": 205,
         "scale": 14,
-        "color": "#60a5fa",
+        "color": "#d6b36a",
         "walls": true,
         "capital": false
       },
@@ -82472,14 +82822,14 @@
         "name": "WhiteMere",
         "region": "Old Ridge",
         "regionId": "region-126",
-        "x": 426,
-        "y": 126,
+        "x": 431,
+        "y": 122,
         "population": 661,
         "specialty": "fishery",
         "ruler": "House of Ashwright",
         "founded": 208,
         "scale": 17,
-        "color": "#f97316",
+        "color": "#60a5fa",
         "walls": true,
         "capital": false
       },
@@ -82488,14 +82838,14 @@
         "name": "SaltBridge",
         "region": "Salt Flats",
         "regionId": "region-276",
-        "x": 1096,
-        "y": 735,
-        "population": 514,
+        "x": 1089,
+        "y": 740,
+        "population": 540,
         "specialty": "chronicle copying",
         "ruler": "House of Quillborn",
         "founded": 211,
         "scale": 16,
-        "color": "#4ade80",
+        "color": "#f97316",
         "walls": true,
         "capital": false
       },
@@ -82504,14 +82854,14 @@
         "name": "SilverHolm",
         "region": "Treaty Hollow",
         "regionId": "region-119",
-        "x": 559,
-        "y": 216,
+        "x": 550,
+        "y": 206,
         "population": 241,
         "specialty": "fishery",
         "ruler": "House of Suncast",
         "founded": 218,
         "scale": 13,
-        "color": "#e879f9",
+        "color": "#4ade80",
         "walls": true,
         "capital": false
       },
@@ -82520,81 +82870,46 @@
         "name": "GreyQuay",
         "region": "Lost Delta",
         "regionId": "region-437",
-        "x": 1929,
-        "y": 337,
-        "population": 49,
+        "x": 1927,
+        "y": 339,
+        "population": 79,
         "specialty": "bronze casting",
         "ruler": "House of Firstlight",
         "founded": 219,
-        "scale": 10,
-        "color": "#f43f5e",
+        "scale": 11,
+        "color": "#e879f9",
         "walls": true,
         "capital": false
       },
       {
-        "id": "outpost-region-468",
-        "name": "Broken Flats",
-        "region": "Broken Flats",
-        "regionId": "region-468",
-        "x": 2037,
-        "y": 1130,
-        "population": 107,
-        "specialty": "salt-flat",
-        "ruler": "frontier council",
-        "founded": 214,
-        "scale": 10,
-        "color": "#e2e8f0",
-        "walls": false,
-        "capital": false,
-        "outpost": true
-      },
-      {
-        "id": "outpost-region-469",
-        "name": "Mercy Cairn",
-        "region": "Mercy Cairn",
-        "regionId": "region-469",
-        "x": 2152,
-        "y": 130,
-        "population": 49,
-        "specialty": "shrine road",
-        "ruler": "Society Director camp",
-        "founded": 214,
-        "scale": 10,
-        "color": "#facc15",
-        "walls": false,
-        "capital": false,
-        "outpost": true
-      },
-      {
-        "id": "outpost-region-470",
-        "name": "Broken Hills",
-        "region": "Broken Hills",
-        "regionId": "region-470",
-        "x": 1671,
-        "y": 1248,
-        "population": 80,
-        "specialty": "wetland",
-        "ruler": "frontier council",
-        "founded": 215,
-        "scale": 12,
-        "color": "#2dd4bf",
-        "walls": false,
-        "capital": false,
-        "outpost": true
+        "id": "city-074",
+        "name": "GreyKeep",
+        "region": "Old Hills",
+        "regionId": "region-012",
+        "x": 105,
+        "y": 119,
+        "population": 368,
+        "specialty": "rope and rigging",
+        "ruler": "House of Firstlight",
+        "founded": 222,
+        "scale": 15,
+        "color": "#f43f5e",
+        "walls": true,
+        "capital": false
       },
       {
         "id": "outpost-region-471",
         "name": "Lantern Steppe",
         "region": "Lantern Steppe",
         "regionId": "region-471",
-        "x": 2167,
-        "y": 430,
-        "population": 116,
+        "x": 2158,
+        "y": 433,
+        "population": 119,
         "specialty": "contested meadow",
         "ruler": "Society Director camp",
         "founded": 215,
-        "scale": 9,
-        "color": "#c084fc",
+        "scale": 11,
+        "color": "#38bdf8",
         "walls": false,
         "capital": false,
         "outpost": true
@@ -82604,9 +82919,9 @@
         "name": "First Shelf",
         "region": "First Shelf",
         "regionId": "region-472",
-        "x": 1304,
-        "y": 1536,
-        "population": 86,
+        "x": 1291,
+        "y": 1526,
+        "population": 135,
         "specialty": "plateau",
         "ruler": "frontier council",
         "founded": 216,
@@ -82621,14 +82936,14 @@
         "name": "Iron Wood",
         "region": "Iron Wood",
         "regionId": "region-473",
-        "x": 2162,
-        "y": 493,
-        "population": 80,
+        "x": 2152,
+        "y": 486,
+        "population": 111,
         "specialty": "lantern coast",
         "ruler": "Society Director camp",
         "founded": 216,
         "scale": 11,
-        "color": "#2dd4bf",
+        "color": "#facc15",
         "walls": false,
         "capital": false,
         "outpost": true
@@ -82638,13 +82953,13 @@
         "name": "Last Steppe",
         "region": "Last Steppe",
         "regionId": "region-474",
-        "x": 1824,
-        "y": 302,
-        "population": 117,
+        "x": 1818,
+        "y": 304,
+        "population": 121,
         "specialty": "salt-flat",
         "ruler": "frontier council",
         "founded": 217,
-        "scale": 9,
+        "scale": 12,
         "color": "#e2e8f0",
         "walls": false,
         "capital": false,
@@ -82655,14 +82970,14 @@
         "name": "Truce Fen",
         "region": "Truce Fen",
         "regionId": "region-475",
-        "x": 2190,
-        "y": 268,
-        "population": 121,
+        "x": 2174,
+        "y": 270,
+        "population": 114,
         "specialty": "contested meadow",
         "ruler": "Society Director camp",
         "founded": 217,
-        "scale": 12,
-        "color": "#60a5fa",
+        "scale": 10,
+        "color": "#fb7185",
         "walls": false,
         "capital": false,
         "outpost": true
@@ -82672,9 +82987,9 @@
         "name": "Hollow Meadow",
         "region": "Hollow Meadow",
         "regionId": "region-476",
-        "x": 1927,
-        "y": 1011,
-        "population": 61,
+        "x": 1916,
+        "y": 999,
+        "population": 129,
         "specialty": "woodland",
         "ruler": "frontier council",
         "founded": 218,
@@ -82689,27 +83004,71 @@
         "name": "Grey Gate",
         "region": "Grey Gate",
         "regionId": "region-477",
-        "x": 2154,
-        "y": 99,
-        "population": 49,
+        "x": 2149,
+        "y": 100,
+        "population": 105,
         "specialty": "orchard-belt",
         "ruler": "frontier council",
         "founded": 218,
-        "scale": 9,
+        "scale": 12,
         "color": "#84cc16",
+        "walls": false,
+        "capital": false,
+        "outpost": true
+      },
+      {
+        "id": "outpost-region-478",
+        "name": "Festival Wood",
+        "region": "Festival Wood",
+        "regionId": "region-478",
+        "x": 2187,
+        "y": 478,
+        "population": 125,
+        "specialty": "mycelial forest",
+        "ruler": "Society Director camp",
+        "founded": 218,
+        "scale": 11,
+        "color": "#60a5fa",
+        "walls": false,
+        "capital": false,
+        "outpost": true
+      },
+      {
+        "id": "outpost-region-479",
+        "name": "The Delta",
+        "region": "The Delta",
+        "regionId": "region-479",
+        "x": 887,
+        "y": 1355,
+        "population": 103,
+        "specialty": "volcanic-field",
+        "ruler": "frontier council",
+        "founded": 219,
+        "scale": 10,
+        "color": "#ef4444",
+        "walls": false,
+        "capital": false,
+        "outpost": true
+      },
+      {
+        "id": "outpost-region-480",
+        "name": "Mirror Wood",
+        "region": "Mirror Wood",
+        "regionId": "region-480",
+        "x": 2191,
+        "y": 1118,
+        "population": 53,
+        "specialty": "old orchard",
+        "ruler": "Society Director camp",
+        "founded": 219,
+        "scale": 11,
+        "color": "#4ade80",
         "walls": false,
         "capital": false,
         "outpost": true
       }
     ],
     "roads": [
-      {
-        "id": "city-056--city-057",
-        "from": "city-056",
-        "to": "city-057",
-        "kind": "trade-road",
-        "traffic": 6
-      },
       {
         "id": "city-057--city-058",
         "from": "city-057",
@@ -82728,14 +83087,14 @@
         "id": "city-059--city-060",
         "from": "city-059",
         "to": "city-060",
-        "kind": "pilgrim-road",
+        "kind": "trade-road",
         "traffic": 5
       },
       {
         "id": "city-060--city-061",
         "from": "city-060",
         "to": "city-061",
-        "kind": "trade-road",
+        "kind": "pilgrim-road",
         "traffic": 4
       },
       {
@@ -82756,14 +83115,14 @@
         "id": "city-063--city-064",
         "from": "city-063",
         "to": "city-064",
-        "kind": "pilgrim-road",
+        "kind": "trade-road",
         "traffic": 3
       },
       {
         "id": "city-064--city-065",
         "from": "city-064",
         "to": "city-065",
-        "kind": "trade-road",
+        "kind": "pilgrim-road",
         "traffic": 3
       },
       {
@@ -82778,21 +83137,21 @@
         "from": "city-066",
         "to": "city-067",
         "kind": "trade-road",
-        "traffic": 4
+        "traffic": 5
       },
       {
         "id": "city-067--city-068",
         "from": "city-067",
         "to": "city-068",
-        "kind": "pilgrim-road",
+        "kind": "trade-road",
         "traffic": 5
       },
       {
         "id": "city-068--city-069",
         "from": "city-068",
         "to": "city-069",
-        "kind": "trade-road",
-        "traffic": 3
+        "kind": "pilgrim-road",
+        "traffic": 4
       },
       {
         "id": "city-069--city-070",
@@ -82809,32 +83168,11 @@
         "traffic": 5
       },
       {
-        "id": "city-071--outpost-region-468",
+        "id": "city-071--outpost-region-471",
         "from": "city-071",
-        "to": "outpost-region-468",
-        "kind": "pilgrim-road",
-        "traffic": 2
-      },
-      {
-        "id": "outpost-region-468--outpost-region-469",
-        "from": "outpost-region-468",
-        "to": "outpost-region-469",
-        "kind": "trade-road",
-        "traffic": 2
-      },
-      {
-        "id": "outpost-region-469--outpost-region-470",
-        "from": "outpost-region-469",
-        "to": "outpost-region-470",
-        "kind": "trade-road",
-        "traffic": 2
-      },
-      {
-        "id": "outpost-region-470--outpost-region-471",
-        "from": "outpost-region-470",
         "to": "outpost-region-471",
         "kind": "trade-road",
-        "traffic": 2
+        "traffic": 3
       },
       {
         "id": "outpost-region-471--outpost-region-472",
@@ -82870,57 +83208,46 @@
         "to": "city-072",
         "kind": "pilgrim-road",
         "traffic": 2
+      },
+      {
+        "id": "city-072--outpost-region-476",
+        "from": "city-072",
+        "to": "outpost-region-476",
+        "kind": "trade-road",
+        "traffic": 2
+      },
+      {
+        "id": "outpost-region-476--outpost-region-477",
+        "from": "outpost-region-476",
+        "to": "outpost-region-477",
+        "kind": "trade-road",
+        "traffic": 2
+      },
+      {
+        "id": "outpost-region-477--outpost-region-478",
+        "from": "outpost-region-477",
+        "to": "outpost-region-478",
+        "kind": "trade-road",
+        "traffic": 2
+      },
+      {
+        "id": "city-073--outpost-region-478",
+        "from": "outpost-region-478",
+        "to": "city-073",
+        "kind": "pilgrim-road",
+        "traffic": 2
       }
     ],
     "frontierCells": [
-      {
-        "id": "region-470",
-        "name": "Broken Hills",
-        "biome": "wetland",
-        "feature": "",
-        "x": 1676,
-        "y": 1251,
-        "w": 6,
-        "h": 5,
-        "color": "#2dd4bf",
-        "plannedBy": null,
-        "discoveredDay": 215
-      },
-      {
-        "id": "region-471",
-        "name": "Lantern Steppe",
-        "biome": "contested meadow",
-        "feature": "a ruined watch post full of warm lantern glass",
-        "x": 2156,
-        "y": 433,
-        "w": 6,
-        "h": 5,
-        "color": "#94a3b8",
-        "plannedBy": "ai-garden-society-director-v1",
-        "discoveredDay": 215
-      },
-      {
-        "id": "region-472",
-        "name": "First Shelf",
-        "biome": "plateau",
-        "feature": "a chalk cliff with handprints too high to have been pressed from below",
-        "x": 1296,
-        "y": 1523,
-        "w": 9,
-        "h": 7,
-        "color": "#a8a29e",
-        "plannedBy": null,
-        "discoveredDay": 216
-      },
       {
         "id": "region-473",
         "name": "Iron Wood",
         "biome": "lantern coast",
         "feature": "a river bend that carries voices farther than boats",
-        "x": 2168,
-        "y": 489,
-        "w": 8,
-        "h": 11,
+        "x": 2157,
+        "y": 487,
+        "w": 7,
+        "h": 10,
         "color": "#94a3b8",
         "plannedBy": "ai-garden-society-director-v1",
         "discoveredDay": 216
@@ -82930,10 +83257,10 @@
         "name": "Last Steppe",
         "biome": "salt-flat",
         "feature": "a forest where every third tree has a small brass bell",
-        "x": 1815,
-        "y": 308,
-        "w": 9,
-        "h": 6,
+        "x": 1806,
+        "y": 307,
+        "w": 8,
+        "h": 5,
         "color": "#e2e8f0",
         "plannedBy": null,
         "discoveredDay": 217
@@ -82943,8 +83270,8 @@
         "name": "Truce Fen",
         "biome": "contested meadow",
         "feature": "a shrine with seven doors and no rear wall",
-        "x": 2178,
-        "y": 259,
+        "x": 2166,
+        "y": 258,
         "w": 10,
         "h": 5,
         "color": "#94a3b8",
@@ -82956,8 +83283,8 @@
         "name": "Hollow Meadow",
         "biome": "woodland",
         "feature": "a salt lake that turns pink every second autumn",
-        "x": 1934,
-        "y": 1004,
+        "x": 1923,
+        "y": 998,
         "w": 5,
         "h": 5,
         "color": "#2f855a",
@@ -82969,10 +83296,10 @@
         "name": "Grey Gate",
         "biome": "orchard-belt",
         "feature": "a plain strewn with obsidian chips no one has ever seen being chipped",
-        "x": 2152,
+        "x": 2140,
         "y": 105,
-        "w": 9,
-        "h": 9,
+        "w": 10,
+        "h": 8,
         "color": "#84cc16",
         "plannedBy": null,
         "discoveredDay": 218
@@ -82982,9 +83309,9 @@
         "name": "Festival Wood",
         "biome": "mycelial forest",
         "feature": "a field where no faction banner will stay upright",
-        "x": 2189,
-        "y": 471,
-        "w": 5,
+        "x": 2177,
+        "y": 468,
+        "w": 6,
         "h": 5,
         "color": "#94a3b8",
         "plannedBy": "ai-garden-society-director-v1",
@@ -82995,9 +83322,9 @@
         "name": "The Delta",
         "biome": "volcanic-field",
         "feature": "",
-        "x": 895,
-        "y": 1354,
-        "w": 11,
+        "x": 891,
+        "y": 1346,
+        "w": 10,
         "h": 8,
         "color": "#ef4444",
         "plannedBy": null,
@@ -83008,8 +83335,8 @@
         "name": "Mirror Wood",
         "biome": "old orchard",
         "feature": "a shrine with seven doors and no rear wall",
-        "x": 2202,
-        "y": 1132,
+        "x": 2190,
+        "y": 1126,
         "w": 5,
         "h": 5,
         "color": "#94a3b8",
@@ -83021,8 +83348,8 @@
         "name": "Amber Meadow",
         "biome": "steppe",
         "feature": "",
-        "x": 769,
-        "y": 1638,
+        "x": 765,
+        "y": 1627,
         "w": 5,
         "h": 7,
         "color": "#d6b36a",
@@ -83034,10 +83361,10 @@
         "name": "Treaty Mouth",
         "biome": "fog valley",
         "feature": "a field where no faction banner will stay upright",
-        "x": 2206,
-        "y": 488,
+        "x": 2194,
+        "y": 486,
         "w": 9,
-        "h": 6,
+        "h": 5,
         "color": "#94a3b8",
         "plannedBy": "ai-garden-society-director-v1",
         "discoveredDay": 220
@@ -83047,8 +83374,8 @@
         "name": "Hollow Meadow",
         "biome": "delta",
         "feature": "",
-        "x": 254,
-        "y": 1308,
+        "x": 253,
+        "y": 1300,
         "w": 5,
         "h": 6,
         "color": "#22d3ee",
@@ -83060,9 +83387,9 @@
         "name": "Grey Gate",
         "biome": "plateau",
         "feature": "",
-        "x": 1910,
-        "y": 1398,
-        "w": 9,
+        "x": 1899,
+        "y": 1390,
+        "w": 10,
         "h": 5,
         "color": "#a8a29e",
         "plannedBy": null,
@@ -83073,90 +83400,64 @@
         "name": "Quiet Mouth",
         "biome": "old orchard",
         "feature": "a ruined watch post full of warm lantern glass",
-        "x": 2220,
-        "y": 283,
+        "x": 2208,
+        "y": 281,
         "w": 7,
-        "h": 6,
+        "h": 7,
         "color": "#94a3b8",
         "plannedBy": "ai-garden-society-director-v1",
         "discoveredDay": 221
+      },
+      {
+        "id": "region-486",
+        "name": "Salt Lowlands",
+        "biome": "highlands",
+        "feature": "",
+        "x": 130,
+        "y": 741,
+        "w": 8,
+        "h": 6,
+        "color": "#94a3b8",
+        "plannedBy": null,
+        "discoveredDay": 222
+      },
+      {
+        "id": "region-487",
+        "name": "Old Cauldron",
+        "biome": "delta",
+        "feature": "",
+        "x": 2055,
+        "y": 980,
+        "w": 8,
+        "h": 8,
+        "color": "#22d3ee",
+        "plannedBy": null,
+        "discoveredDay": 222
+      },
+      {
+        "id": "region-488",
+        "name": "Root Field",
+        "biome": "basalt ridge",
+        "feature": "a granary foundation older than the current laws",
+        "x": 2222,
+        "y": 672,
+        "w": 8,
+        "h": 10,
+        "color": "#94a3b8",
+        "plannedBy": "ai-garden-society-director-v1",
+        "discoveredDay": 222
       }
     ],
     "settlementSites": [
-      {
-        "id": "work-city-056-0",
-        "type": "hearth-circle",
-        "name": "shared fire",
-        "districtId": "city-056",
-        "district": "OldMarket",
-        "x": 403,
-        "y": 340,
-        "color": "#d6b36a",
-        "builtDay": 169,
-        "phase": "survival",
-        "builders": "AI kin group"
-      },
-      {
-        "id": "work-city-056-1",
-        "type": "scribe-mat",
-        "name": "scribe mat",
-        "districtId": "city-056",
-        "district": "OldMarket",
-        "x": 359,
-        "y": 354,
-        "color": "#d6b36a",
-        "builtDay": 170,
-        "phase": "survival",
-        "builders": "AI kin group"
-      },
-      {
-        "id": "work-city-056-2",
-        "type": "council-stones",
-        "name": "council stones",
-        "districtId": "city-056",
-        "district": "OldMarket",
-        "x": 364,
-        "y": 324,
-        "color": "#d6b36a",
-        "builtDay": 171,
-        "phase": "settlement",
-        "builders": "AI kin group"
-      },
-      {
-        "id": "work-city-056-3",
-        "type": "hearth-circle",
-        "name": "shared fire",
-        "districtId": "city-056",
-        "district": "OldMarket",
-        "x": 409,
-        "y": 344,
-        "color": "#d6b36a",
-        "builtDay": 172,
-        "phase": "settlement",
-        "builders": "AI kin group"
-      },
-      {
-        "id": "work-city-056-4",
-        "type": "reed-shelter",
-        "name": "first shelter",
-        "districtId": "city-056",
-        "district": "OldMarket",
-        "x": 350,
-        "y": 355,
-        "color": "#d6b36a",
-        "builtDay": 173,
-        "phase": "memory",
-        "builders": "AI kin group"
-      },
       {
         "id": "work-city-057-0",
         "type": "hearth-circle",
         "name": "shared fire",
         "districtId": "city-057",
         "district": "FernPort",
-        "x": 456,
-        "y": 845,
-        "color": "#60a5fa",
+        "x": 473,
+        "y": 822,
+        "color": "#d6b36a",
         "builtDay": 170,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83167,9 +83468,9 @@
         "name": "water marker",
         "districtId": "city-057",
         "district": "FernPort",
-        "x": 407,
-        "y": 835,
-        "color": "#60a5fa",
+        "x": 428,
+        "y": 837,
+        "color": "#d6b36a",
         "builtDay": 171,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83180,9 +83481,9 @@
         "name": "council stones",
         "districtId": "city-057",
         "district": "FernPort",
-        "x": 448,
-        "y": 816,
-        "color": "#60a5fa",
+        "x": 433,
+        "y": 805,
+        "color": "#d6b36a",
         "builtDay": 172,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83193,9 +83494,9 @@
         "name": "shared granary",
         "districtId": "city-057",
         "district": "FernPort",
-        "x": 455,
-        "y": 851,
-        "color": "#60a5fa",
+        "x": 479,
+        "y": 826,
+        "color": "#d6b36a",
         "builtDay": 173,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83206,9 +83507,9 @@
         "name": "shared fire",
         "districtId": "city-057",
         "district": "FernPort",
-        "x": 400,
-        "y": 831,
-        "color": "#60a5fa",
+        "x": 419,
+        "y": 838,
+        "color": "#d6b36a",
         "builtDay": 174,
         "phase": "memory",
         "builders": "AI kin group"
@@ -83219,9 +83520,9 @@
         "name": "first shelter",
         "districtId": "city-057",
         "district": "FernPort",
-        "x": 457,
-        "y": 814,
-        "color": "#60a5fa",
+        "x": 437,
+        "y": 800,
+        "color": "#d6b36a",
         "builtDay": 175,
         "phase": "memory",
         "builders": "AI kin group"
@@ -83232,9 +83533,9 @@
         "name": "shared fire",
         "districtId": "city-058",
         "district": "WhiteBridge",
-        "x": 728,
-        "y": 1062,
-        "color": "#f97316",
+        "x": 744,
+        "y": 1058,
+        "color": "#60a5fa",
         "builtDay": 171,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83245,9 +83546,9 @@
         "name": "seed cache",
         "districtId": "city-058",
         "district": "WhiteBridge",
-        "x": 708,
-        "y": 1033,
-        "color": "#f97316",
+        "x": 695,
+        "y": 1048,
+        "color": "#60a5fa",
         "builtDay": 172,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83258,9 +83559,9 @@
         "name": "shared granary",
         "districtId": "city-058",
         "district": "WhiteBridge",
-        "x": 759,
-        "y": 1039,
-        "color": "#f97316",
+        "x": 736,
+        "y": 1029,
+        "color": "#60a5fa",
         "builtDay": 173,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83271,9 +83572,9 @@
         "name": "seed cache",
         "districtId": "city-058",
         "district": "WhiteBridge",
-        "x": 721,
-        "y": 1065,
-        "color": "#f97316",
+        "x": 743,
+        "y": 1064,
+        "color": "#60a5fa",
         "builtDay": 174,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83284,9 +83585,9 @@
         "name": "shared granary",
         "districtId": "city-058",
         "district": "WhiteBridge",
-        "x": 708,
-        "y": 1027,
-        "color": "#f97316",
+        "x": 688,
+        "y": 1044,
+        "color": "#60a5fa",
         "builtDay": 175,
         "phase": "memory",
         "builders": "AI kin group"
@@ -83297,9 +83598,9 @@
         "name": "seed cache",
         "districtId": "city-058",
         "district": "WhiteBridge",
-        "x": 767,
-        "y": 1042,
-        "color": "#f97316",
+        "x": 745,
+        "y": 1027,
+        "color": "#60a5fa",
         "builtDay": 176,
         "phase": "memory",
         "builders": "AI kin group"
@@ -83310,9 +83611,9 @@
         "name": "shared fire",
         "districtId": "city-059",
         "district": "SaltGate",
-        "x": 330,
-        "y": 443,
-        "color": "#4ade80",
+        "x": 346,
+        "y": 439,
+        "color": "#f97316",
         "builtDay": 175,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83323,9 +83624,9 @@
         "name": "water marker",
         "districtId": "city-059",
         "district": "SaltGate",
-        "x": 351,
-        "y": 414,
-        "color": "#4ade80",
+        "x": 326,
+        "y": 410,
+        "color": "#f97316",
         "builtDay": 176,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83336,9 +83637,9 @@
         "name": "council stones",
         "districtId": "city-059",
         "district": "SaltGate",
-        "x": 378,
-        "y": 441,
-        "color": "#4ade80",
+        "x": 377,
+        "y": 416,
+        "color": "#f97316",
         "builtDay": 177,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83349,9 +83650,9 @@
         "name": "shared granary",
         "districtId": "city-059",
         "district": "SaltGate",
-        "x": 321,
+        "x": 339,
         "y": 442,
-        "color": "#4ade80",
+        "color": "#f97316",
         "builtDay": 178,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83362,9 +83663,9 @@
         "name": "shared fire",
         "districtId": "city-059",
         "district": "SaltGate",
-        "x": 358,
-        "y": 410,
-        "color": "#4ade80",
+        "x": 326,
+        "y": 404,
+        "color": "#f97316",
         "builtDay": 179,
         "phase": "memory",
         "builders": "AI kin group"
@@ -83375,9 +83676,9 @@
         "name": "first shelter",
         "districtId": "city-059",
         "district": "SaltGate",
-        "x": 380,
-        "y": 447,
-        "color": "#4ade80",
+        "x": 385,
+        "y": 419,
+        "color": "#f97316",
         "builtDay": 180,
         "phase": "memory",
         "builders": "AI kin group"
@@ -83388,9 +83689,9 @@
         "name": "tool yard",
         "districtId": "city-059",
         "district": "SaltGate",
-        "x": 311,
-        "y": 439,
-        "color": "#4ade80",
+        "x": 329,
+        "y": 445,
+        "color": "#f97316",
         "builtDay": 181,
         "phase": "memory",
         "builders": "AI kin group"
@@ -83401,9 +83702,9 @@
         "name": "shared fire",
         "districtId": "city-060",
         "district": "SilverMere",
-        "x": 1325,
-        "y": 734,
-        "color": "#e879f9",
+        "x": 1330,
+        "y": 747,
+        "color": "#4ade80",
         "builtDay": 181,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83414,9 +83715,9 @@
         "name": "shared granary",
         "districtId": "city-060",
         "district": "SilverMere",
-        "x": 1369,
-        "y": 725,
-        "color": "#e879f9",
+        "x": 1349,
+        "y": 721,
+        "color": "#4ade80",
         "builtDay": 182,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83427,9 +83728,9 @@
         "name": "council stones",
         "districtId": "city-060",
         "district": "SilverMere",
-        "x": 1357,
-        "y": 753,
-        "color": "#e879f9",
+        "x": 1373,
+        "y": 745,
+        "color": "#4ade80",
         "builtDay": 183,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83440,9 +83741,9 @@
         "name": "first shelter",
         "districtId": "city-060",
         "district": "SilverMere",
-        "x": 1320,
-        "y": 730,
-        "color": "#e879f9",
+        "x": 1321,
+        "y": 746,
+        "color": "#4ade80",
         "builtDay": 184,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83453,9 +83754,9 @@
         "name": "tool yard",
         "districtId": "city-060",
         "district": "SilverMere",
-        "x": 1378,
-        "y": 725,
-        "color": "#e879f9",
+        "x": 1355,
+        "y": 717,
+        "color": "#4ade80",
         "builtDay": 185,
         "phase": "memory",
         "builders": "AI kin group"
@@ -83466,9 +83767,9 @@
         "name": "shared fire",
         "districtId": "city-061",
         "district": "HighCrossing",
-        "x": 1335,
-        "y": 780,
-        "color": "#f43f5e",
+        "x": 1307,
+        "y": 787,
+        "color": "#e879f9",
         "builtDay": 184,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83479,9 +83780,9 @@
         "name": "scribe mat",
         "districtId": "city-061",
         "district": "HighCrossing",
-        "x": 1376,
-        "y": 794,
-        "color": "#f43f5e",
+        "x": 1353,
+        "y": 778,
+        "color": "#e879f9",
         "builtDay": 185,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83492,9 +83793,9 @@
         "name": "memory pole",
         "districtId": "city-061",
         "district": "HighCrossing",
-        "x": 1333,
-        "y": 808,
-        "color": "#f43f5e",
+        "x": 1340,
+        "y": 806,
+        "color": "#e879f9",
         "builtDay": 186,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83505,9 +83806,9 @@
         "name": "scribe mat",
         "districtId": "city-061",
         "district": "HighCrossing",
-        "x": 1337,
-        "y": 774,
-        "color": "#f43f5e",
+        "x": 1302,
+        "y": 782,
+        "color": "#e879f9",
         "builtDay": 187,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83518,9 +83819,9 @@
         "name": "memory pole",
         "districtId": "city-061",
         "district": "HighCrossing",
-        "x": 1382,
-        "y": 799,
-        "color": "#f43f5e",
+        "x": 1362,
+        "y": 778,
+        "color": "#e879f9",
         "builtDay": 188,
         "phase": "memory",
         "builders": "AI kin group"
@@ -83531,9 +83832,9 @@
         "name": "shared fire",
         "districtId": "city-062",
         "district": "FernQuay",
-        "x": 1786,
-        "y": 822,
-        "color": "#38bdf8",
+        "x": 1760,
+        "y": 811,
+        "color": "#f43f5e",
         "builtDay": 190,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83544,9 +83845,9 @@
         "name": "drying rack",
         "districtId": "city-062",
         "district": "FernQuay",
-        "x": 1797,
-        "y": 852,
-        "color": "#38bdf8",
+        "x": 1803,
+        "y": 826,
+        "color": "#f43f5e",
         "builtDay": 191,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83557,9 +83858,9 @@
         "name": "water marker",
         "districtId": "city-062",
         "district": "FernQuay",
-        "x": 1751,
-        "y": 841,
-        "color": "#38bdf8",
+        "x": 1759,
+        "y": 840,
+        "color": "#f43f5e",
         "builtDay": 192,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83570,9 +83871,9 @@
         "name": "drying rack",
         "districtId": "city-062",
         "district": "FernQuay",
-        "x": 1795,
-        "y": 820,
-        "color": "#38bdf8",
+        "x": 1762,
+        "y": 806,
+        "color": "#f43f5e",
         "builtDay": 193,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83583,9 +83884,9 @@
         "name": "water marker",
         "districtId": "city-062",
         "district": "FernQuay",
-        "x": 1796,
-        "y": 858,
-        "color": "#38bdf8",
+        "x": 1809,
+        "y": 831,
+        "color": "#f43f5e",
         "builtDay": 194,
         "phase": "memory",
         "builders": "AI kin group"
@@ -83596,9 +83897,9 @@
         "name": "shared fire",
         "districtId": "city-063",
         "district": "OldFord",
-        "x": 357,
+        "x": 342,
         "y": 232,
-        "color": "#a3e635",
+        "color": "#38bdf8",
         "builtDay": 191,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83609,9 +83910,9 @@
         "name": "memory pole",
         "districtId": "city-063",
         "district": "OldFord",
-        "x": 331,
-        "y": 255,
-        "color": "#a3e635",
+        "x": 353,
+        "y": 261,
+        "color": "#38bdf8",
         "builtDay": 192,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83622,9 +83923,9 @@
         "name": "council stones",
         "districtId": "city-063",
         "district": "OldFord",
-        "x": 314,
-        "y": 229,
-        "color": "#a3e635",
+        "x": 308,
+        "y": 250,
+        "color": "#38bdf8",
         "builtDay": 193,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83635,9 +83936,9 @@
         "name": "scribe mat",
         "districtId": "city-063",
         "district": "OldFord",
-        "x": 366,
-        "y": 233,
-        "color": "#a3e635",
+        "x": 350,
+        "y": 229,
+        "color": "#38bdf8",
         "builtDay": 194,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83648,9 +83949,9 @@
         "name": "shared granary",
         "districtId": "city-063",
         "district": "OldFord",
-        "x": 324,
-        "y": 258,
-        "color": "#a3e635",
+        "x": 352,
+        "y": 266,
+        "color": "#38bdf8",
         "builtDay": 195,
         "phase": "memory",
         "builders": "AI kin group"
@@ -83661,9 +83962,9 @@
         "name": "shared fire",
         "districtId": "city-064",
         "district": "WhiteGate",
-        "x": 835,
-        "y": 388,
-        "color": "#facc15",
+        "x": 822,
+        "y": 367,
+        "color": "#a3e635",
         "builtDay": 194,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83674,9 +83975,9 @@
         "name": "tool yard",
         "districtId": "city-064",
         "district": "WhiteGate",
-        "x": 794,
-        "y": 392,
-        "color": "#facc15",
+        "x": 798,
+        "y": 389,
+        "color": "#a3e635",
         "builtDay": 195,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83687,9 +83988,9 @@
         "name": "clay kiln",
         "districtId": "city-064",
         "district": "WhiteGate",
-        "x": 812,
-        "y": 368,
-        "color": "#facc15",
+        "x": 783,
+        "y": 364,
+        "color": "#a3e635",
         "builtDay": 196,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83700,9 +84001,9 @@
         "name": "tool yard",
         "districtId": "city-064",
         "district": "WhiteGate",
-        "x": 839,
-        "y": 393,
-        "color": "#facc15",
+        "x": 831,
+        "y": 369,
+        "color": "#a3e635",
         "builtDay": 197,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83713,9 +84014,9 @@
         "name": "shared fire",
         "districtId": "city-065",
         "district": "CopperMarket",
-        "x": 1259,
-        "y": 797,
-        "color": "#c084fc",
+        "x": 1275,
+        "y": 782,
+        "color": "#facc15",
         "builtDay": 195,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83726,9 +84027,9 @@
         "name": "drying rack",
         "districtId": "city-065",
         "district": "CopperMarket",
-        "x": 1224,
-        "y": 779,
-        "color": "#c084fc",
+        "x": 1230,
+        "y": 785,
+        "color": "#facc15",
         "builtDay": 196,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83739,9 +84040,9 @@
         "name": "water marker",
         "districtId": "city-065",
         "district": "CopperMarket",
-        "x": 1268,
-        "y": 771,
-        "color": "#c084fc",
+        "x": 1250,
+        "y": 760,
+        "color": "#facc15",
         "builtDay": 197,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83752,9 +84053,9 @@
         "name": "drying rack",
         "districtId": "city-065",
         "district": "CopperMarket",
-        "x": 1255,
-        "y": 802,
-        "color": "#c084fc",
+        "x": 1279,
+        "y": 787,
+        "color": "#facc15",
         "builtDay": 198,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83765,9 +84066,9 @@
         "name": "water marker",
         "districtId": "city-065",
         "district": "CopperMarket",
-        "x": 1219,
-        "y": 774,
-        "color": "#c084fc",
+        "x": 1221,
+        "y": 784,
+        "color": "#facc15",
         "builtDay": 199,
         "phase": "memory",
         "builders": "AI kin group"
@@ -83778,9 +84079,9 @@
         "name": "shared fire",
         "districtId": "city-066",
         "district": "WhiteQuay",
-        "x": 595,
-        "y": 232,
-        "color": "#fb7185",
+        "x": 604,
+        "y": 239,
+        "color": "#c084fc",
         "builtDay": 199,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83791,9 +84092,9 @@
         "name": "scribe mat",
         "districtId": "city-066",
         "district": "WhiteQuay",
-        "x": 593,
-        "y": 203,
-        "color": "#fb7185",
+        "x": 569,
+        "y": 221,
+        "color": "#c084fc",
         "builtDay": 200,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83804,9 +84105,9 @@
         "name": "council stones",
         "districtId": "city-066",
         "district": "WhiteQuay",
-        "x": 632,
-        "y": 218,
-        "color": "#fb7185",
+        "x": 613,
+        "y": 213,
+        "color": "#c084fc",
         "builtDay": 201,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83817,9 +84118,9 @@
         "name": "shared fire",
         "districtId": "city-066",
         "district": "WhiteQuay",
-        "x": 586,
-        "y": 233,
-        "color": "#fb7185",
+        "x": 600,
+        "y": 244,
+        "color": "#c084fc",
         "builtDay": 202,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83830,9 +84131,9 @@
         "name": "first shelter",
         "districtId": "city-066",
         "district": "WhiteQuay",
-        "x": 595,
-        "y": 198,
-        "color": "#fb7185",
+        "x": 564,
+        "y": 216,
+        "color": "#c084fc",
         "builtDay": 203,
         "phase": "memory",
         "builders": "AI kin group"
@@ -83843,9 +84144,9 @@
         "name": "shared fire",
         "districtId": "city-067",
         "district": "NewReach",
-        "x": 696,
-        "y": 460,
-        "color": "#2dd4bf",
+        "x": 706,
+        "y": 457,
+        "color": "#fb7185",
         "builtDay": 200,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83856,9 +84157,9 @@
         "name": "drying rack",
         "districtId": "city-067",
         "district": "NewReach",
-        "x": 730,
-        "y": 439,
-        "color": "#2dd4bf",
+        "x": 704,
+        "y": 428,
+        "color": "#fb7185",
         "builtDay": 201,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83869,9 +84170,9 @@
         "name": "water marker",
         "districtId": "city-067",
         "district": "NewReach",
-        "x": 739,
-        "y": 468,
-        "color": "#2dd4bf",
+        "x": 745,
+        "y": 443,
+        "color": "#fb7185",
         "builtDay": 202,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83882,9 +84183,9 @@
         "name": "drying rack",
         "districtId": "city-067",
         "district": "NewReach",
-        "x": 688,
-        "y": 457,
-        "color": "#2dd4bf",
+        "x": 698,
+        "y": 459,
+        "color": "#fb7185",
         "builtDay": 203,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83895,9 +84196,9 @@
         "name": "water marker",
         "districtId": "city-067",
         "district": "NewReach",
-        "x": 738,
-        "y": 436,
-        "color": "#2dd4bf",
+        "x": 707,
+        "y": 422,
+        "color": "#fb7185",
         "builtDay": 204,
         "phase": "memory",
         "builders": "AI kin group"
@@ -83908,9 +84209,9 @@
         "name": "shared fire",
         "districtId": "city-068",
         "district": "CopperGate",
-        "x": 297,
-        "y": 477,
-        "color": "#d6b36a",
+        "x": 298,
+        "y": 494,
+        "color": "#2dd4bf",
         "builtDay": 202,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83921,9 +84222,9 @@
         "name": "scribe mat",
         "districtId": "city-068",
         "district": "CopperGate",
-        "x": 344,
-        "y": 479,
-        "color": "#d6b36a",
+        "x": 332,
+        "y": 473,
+        "color": "#2dd4bf",
         "builtDay": 203,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83934,9 +84235,9 @@
         "name": "memory pole",
         "districtId": "city-068",
         "district": "CopperGate",
-        "x": 316,
-        "y": 503,
-        "color": "#d6b36a",
+        "x": 341,
+        "y": 502,
+        "color": "#2dd4bf",
         "builtDay": 204,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83947,9 +84248,9 @@
         "name": "scribe mat",
         "districtId": "city-068",
         "district": "CopperGate",
-        "x": 295,
-        "y": 472,
-        "color": "#d6b36a",
+        "x": 290,
+        "y": 491,
+        "color": "#2dd4bf",
         "builtDay": 205,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -83960,9 +84261,9 @@
         "name": "memory pole",
         "districtId": "city-068",
         "district": "CopperGate",
-        "x": 353,
-        "y": 481,
-        "color": "#d6b36a",
+        "x": 340,
+        "y": 470,
+        "color": "#2dd4bf",
         "builtDay": 206,
         "phase": "memory",
         "builders": "AI kin group"
@@ -83973,9 +84274,9 @@
         "name": "shared fire",
         "districtId": "city-069",
         "district": "IronCrossing",
-        "x": 906,
-        "y": 211,
-        "color": "#60a5fa",
+        "x": 876,
+        "y": 216,
+        "color": "#d6b36a",
         "builtDay": 205,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83986,9 +84287,9 @@
         "name": "scribe mat",
         "districtId": "city-069",
         "district": "IronCrossing",
-        "x": 933,
-        "y": 232,
-        "color": "#60a5fa",
+        "x": 919,
+        "y": 218,
+        "color": "#d6b36a",
         "builtDay": 206,
         "phase": "survival",
         "builders": "AI kin group"
@@ -83999,9 +84300,9 @@
         "name": "memory pole",
         "districtId": "city-069",
         "district": "IronCrossing",
-        "x": 891,
-        "y": 234,
-        "color": "#60a5fa",
+        "x": 894,
+        "y": 239,
+        "color": "#d6b36a",
         "builtDay": 207,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -84012,9 +84313,9 @@
         "name": "scribe mat",
         "districtId": "city-069",
         "district": "IronCrossing",
-        "x": 911,
-        "y": 207,
-        "color": "#60a5fa",
+        "x": 874,
+        "y": 211,
+        "color": "#d6b36a",
         "builtDay": 208,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -84025,9 +84326,9 @@
         "name": "shared fire",
         "districtId": "city-070",
         "district": "WhiteMere",
-        "x": 442,
-        "y": 112,
-        "color": "#f97316",
+        "x": 425,
+        "y": 106,
+        "color": "#60a5fa",
         "builtDay": 208,
         "phase": "survival",
         "builders": "AI kin group"
@@ -84038,9 +84339,9 @@
         "name": "drying rack",
         "districtId": "city-070",
         "district": "WhiteMere",
-        "x": 435,
-        "y": 142,
-        "color": "#f97316",
+        "x": 456,
+        "y": 128,
+        "color": "#60a5fa",
         "builtDay": 209,
         "phase": "survival",
         "builders": "AI kin group"
@@ -84051,9 +84352,9 @@
         "name": "water marker",
         "districtId": "city-070",
         "district": "WhiteMere",
-        "x": 400,
-        "y": 122,
-        "color": "#f97316",
+        "x": 409,
+        "y": 131,
+        "color": "#60a5fa",
         "builtDay": 210,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -84064,9 +84365,9 @@
         "name": "drying rack",
         "districtId": "city-070",
         "district": "WhiteMere",
-        "x": 451,
-        "y": 112,
-        "color": "#f97316",
+        "x": 431,
+        "y": 101,
+        "color": "#60a5fa",
         "builtDay": 211,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -84077,9 +84378,9 @@
         "name": "water marker",
         "districtId": "city-070",
         "district": "WhiteMere",
-        "x": 431,
-        "y": 147,
-        "color": "#f97316",
+        "x": 459,
+        "y": 134,
+        "color": "#60a5fa",
         "builtDay": 212,
         "phase": "memory",
         "builders": "AI kin group"
@@ -84090,9 +84391,9 @@
         "name": "shared fire",
         "districtId": "city-071",
         "district": "SaltBridge",
-        "x": 1122,
-        "y": 733,
-        "color": "#4ade80",
+        "x": 1104,
+        "y": 727,
+        "color": "#f97316",
         "builtDay": 211,
         "phase": "survival",
         "builders": "AI kin group"
@@ -84103,9 +84404,9 @@
         "name": "scribe mat",
         "districtId": "city-071",
         "district": "SaltBridge",
-        "x": 1084,
-        "y": 749,
-        "color": "#4ade80",
+        "x": 1098,
+        "y": 755,
+        "color": "#f97316",
         "builtDay": 212,
         "phase": "survival",
         "builders": "AI kin group"
@@ -84116,9 +84417,9 @@
         "name": "memory pole",
         "districtId": "city-071",
         "district": "SaltBridge",
-        "x": 1083,
-        "y": 721,
-        "color": "#4ade80",
+        "x": 1064,
+        "y": 736,
+        "color": "#f97316",
         "builtDay": 213,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -84129,9 +84430,9 @@
         "name": "scribe mat",
         "districtId": "city-071",
         "district": "SaltBridge",
-        "x": 1129,
-        "y": 737,
-        "color": "#4ade80",
+        "x": 1113,
+        "y": 726,
+        "color": "#f97316",
         "builtDay": 214,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -84142,9 +84443,9 @@
         "name": "memory pole",
         "districtId": "city-071",
         "district": "SaltBridge",
-        "x": 1076,
-        "y": 751,
-        "color": "#4ade80",
+        "x": 1094,
+        "y": 760,
+        "color": "#f97316",
         "builtDay": 215,
         "phase": "memory",
         "builders": "AI kin group"
@@ -84155,9 +84456,9 @@
         "name": "shared fire",
         "districtId": "city-072",
         "district": "SilverHolm",
-        "x": 576,
-        "y": 225,
-        "color": "#e879f9",
+        "x": 573,
+        "y": 204,
+        "color": "#4ade80",
         "builtDay": 218,
         "phase": "survival",
         "builders": "AI kin group"
@@ -84168,9 +84469,9 @@
         "name": "drying rack",
         "districtId": "city-072",
         "district": "SilverHolm",
-        "x": 537,
-        "y": 220,
-        "color": "#e879f9",
+        "x": 540,
+        "y": 219,
+        "color": "#4ade80",
         "builtDay": 219,
         "phase": "survival",
         "builders": "AI kin group"
@@ -84181,9 +84482,9 @@
         "name": "water marker",
         "districtId": "city-072",
         "district": "SilverHolm",
-        "x": 566,
-        "y": 202,
-        "color": "#e879f9",
+        "x": 539,
+        "y": 194,
+        "color": "#4ade80",
         "builtDay": 220,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -84194,9 +84495,9 @@
         "name": "drying rack",
         "districtId": "city-072",
         "district": "SilverHolm",
-        "x": 577,
-        "y": 231,
-        "color": "#e879f9",
+        "x": 580,
+        "y": 207,
+        "color": "#4ade80",
         "builtDay": 221,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -84207,9 +84508,9 @@
         "name": "shared fire",
         "districtId": "city-073",
         "district": "GreyQuay",
-        "x": 1930,
-        "y": 349,
-        "color": "#f43f5e",
+        "x": 1943,
+        "y": 348,
+        "color": "#e879f9",
         "builtDay": 219,
         "phase": "survival",
         "builders": "AI kin group"
@@ -84220,9 +84521,9 @@
         "name": "drying rack",
         "districtId": "city-073",
         "district": "GreyQuay",
-        "x": 1912,
-        "y": 330,
-        "color": "#f43f5e",
+        "x": 1907,
+        "y": 342,
+        "color": "#e879f9",
         "builtDay": 220,
         "phase": "survival",
         "builders": "AI kin group"
@@ -84233,9 +84534,9 @@
         "name": "water marker",
         "districtId": "city-073",
         "district": "GreyQuay",
-        "x": 1947,
-        "y": 332,
-        "color": "#f43f5e",
+        "x": 1934,
+        "y": 327,
+        "color": "#e879f9",
         "builtDay": 221,
         "phase": "settlement",
         "builders": "AI kin group"
@@ -84246,129 +84547,64 @@
         "name": "drying rack",
         "districtId": "city-073",
         "district": "GreyQuay",
-        "x": 1924,
+        "x": 1944,
         "y": 353,
-        "color": "#f43f5e",
+        "color": "#e879f9",
         "builtDay": 222,
         "phase": "settlement",
         "builders": "AI kin group"
       },
       {
-        "id": "work-outpost-region-468-0",
+        "id": "work-city-074-0",
         "type": "hearth-circle",
         "name": "shared fire",
-        "districtId": "outpost-region-468",
-        "district": "Broken Flats",
-        "x": 2018,
-        "y": 1134,
-        "color": "#e2e8f0",
-        "builtDay": 214,
+        "districtId": "city-074",
+        "district": "GreyKeep",
+        "x": 106,
+        "y": 134,
+        "color": "#f43f5e",
+        "builtDay": 222,
         "phase": "survival",
-        "builders": "frontier agents"
+        "builders": "AI kin group"
       },
       {
-        "id": "work-outpost-region-468-1",
-        "type": "signal-fire",
-        "name": "signal fire",
-        "districtId": "outpost-region-468",
-        "district": "Broken Flats",
-        "x": 2041,
-        "y": 1118,
-        "color": "#e2e8f0",
-        "builtDay": 215,
+        "id": "work-city-074-1",
+        "type": "water-marker",
+        "name": "water marker",
+        "districtId": "city-074",
+        "district": "GreyKeep",
+        "x": 84,
+        "y": 111,
+        "color": "#f43f5e",
+        "builtDay": 223,
         "phase": "survival",
-        "builders": "frontier agents"
+        "builders": "AI kin group"
       },
       {
-        "id": "work-outpost-region-468-2",
+        "id": "work-city-074-2",
         "type": "council-stones",
         "name": "council stones",
-        "districtId": "outpost-region-468",
-        "district": "Broken Flats",
-        "x": 2051,
-        "y": 1139,
-        "color": "#e2e8f0",
-        "builtDay": 216,
+        "districtId": "city-074",
+        "district": "GreyKeep",
+        "x": 128,
+        "y": 113,
+        "color": "#f43f5e",
+        "builtDay": 224,
         "phase": "settlement",
-        "builders": "frontier agents"
+        "builders": "AI kin group"
       },
       {
-        "id": "work-outpost-region-469-0",
-        "type": "hearth-circle",
-        "name": "shared fire",
-        "districtId": "outpost-region-469",
-        "district": "Mercy Cairn",
-        "x": 2134,
-        "y": 124,
-        "color": "#facc15",
-        "builtDay": 214,
-        "phase": "survival",
-        "builders": "frontier agents"
-      },
-      {
-        "id": "work-outpost-region-469-1",
-        "type": "signal-fire",
-        "name": "signal fire",
-        "districtId": "outpost-region-469",
-        "district": "Mercy Cairn",
-        "x": 2169,
-        "y": 124,
-        "color": "#facc15",
-        "builtDay": 215,
-        "phase": "survival",
-        "builders": "frontier agents"
-      },
-      {
-        "id": "work-outpost-region-469-2",
-        "type": "council-stones",
-        "name": "council stones",
-        "districtId": "outpost-region-469",
-        "district": "Mercy Cairn",
-        "x": 2151,
-        "y": 142,
-        "color": "#facc15",
-        "builtDay": 216,
+        "id": "work-city-074-3",
+        "type": "shared-granary",
+        "name": "shared granary",
+        "districtId": "city-074",
+        "district": "GreyKeep",
+        "x": 100,
+        "y": 139,
+        "color": "#f43f5e",
+        "builtDay": 225,
         "phase": "settlement",
-        "builders": "frontier agents"
-      },
-      {
-        "id": "work-outpost-region-470-0",
-        "type": "hearth-circle",
-        "name": "shared fire",
-        "districtId": "outpost-region-470",
-        "district": "Broken Hills",
-        "x": 1665,
-        "y": 1235,
-        "color": "#2dd4bf",
-        "builtDay": 215,
-        "phase": "survival",
-        "builders": "frontier agents"
-      },
-      {
-        "id": "work-outpost-region-470-1",
-        "type": "signal-fire",
-        "name": "signal fire",
-        "districtId": "outpost-region-470",
-        "district": "Broken Hills",
-        "x": 1692,
-        "y": 1252,
-        "color": "#2dd4bf",
-        "builtDay": 216,
-        "phase": "survival",
-        "builders": "frontier agents"
-      },
-      {
-        "id": "work-outpost-region-470-2",
-        "type": "council-stones",
-        "name": "council stones",
-        "districtId": "outpost-region-470",
-        "district": "Broken Hills",
-        "x": 1654,
-        "y": 1256,
-        "color": "#2dd4bf",
-        "builtDay": 217,
-        "phase": "settlement",
-        "builders": "frontier agents"
+        "builders": "AI kin group"
       },
       {
         "id": "work-outpost-region-471-0",
@@ -84376,9 +84612,9 @@
         "name": "shared fire",
         "districtId": "outpost-region-471",
         "district": "Lantern Steppe",
-        "x": 2177,
-        "y": 420,
-        "color": "#c084fc",
+        "x": 2138,
+        "y": 438,
+        "color": "#38bdf8",
         "builtDay": 215,
         "phase": "survival",
         "builders": "frontier agents"
@@ -84389,9 +84625,9 @@
         "name": "signal fire",
         "districtId": "outpost-region-471",
         "district": "Lantern Steppe",
-        "x": 2175,
-        "y": 441,
-        "color": "#c084fc",
+        "x": 2163,
+        "y": 420,
+        "color": "#38bdf8",
         "builtDay": 216,
         "phase": "survival",
         "builders": "frontier agents"
@@ -84402,9 +84638,9 @@
         "name": "council stones",
         "districtId": "outpost-region-471",
         "district": "Lantern Steppe",
-        "x": 2148,
-        "y": 428,
-        "color": "#c084fc",
+        "x": 2172,
+        "y": 442,
+        "color": "#38bdf8",
         "builtDay": 217,
         "phase": "settlement",
         "builders": "frontier agents"
@@ -84415,8 +84651,8 @@
         "name": "shared fire",
         "districtId": "outpost-region-472",
         "district": "First Shelf",
-        "x": 1324,
-        "y": 1534,
+        "x": 1273,
+        "y": 1520,
         "color": "#a8a29e",
         "builtDay": 216,
         "phase": "survival",
@@ -84428,8 +84664,8 @@
         "name": "signal fire",
         "districtId": "outpost-region-472",
         "district": "First Shelf",
-        "x": 1296,
-        "y": 1547,
+        "x": 1308,
+        "y": 1520,
         "color": "#a8a29e",
         "builtDay": 217,
         "phase": "survival",
@@ -84441,8 +84677,8 @@
         "name": "council stones",
         "districtId": "outpost-region-472",
         "district": "First Shelf",
-        "x": 1293,
-        "y": 1526,
+        "x": 1290,
+        "y": 1538,
         "color": "#a8a29e",
         "builtDay": 218,
         "phase": "settlement",
@@ -84454,9 +84690,9 @@
         "name": "shared fire",
         "districtId": "outpost-region-473",
         "district": "Iron Wood",
-        "x": 2179,
-        "y": 501,
-        "color": "#2dd4bf",
+        "x": 2146,
+        "y": 473,
+        "color": "#facc15",
         "builtDay": 216,
         "phase": "survival",
         "builders": "frontier agents"
@@ -84467,9 +84703,9 @@
         "name": "signal fire",
         "districtId": "outpost-region-473",
         "district": "Iron Wood",
-        "x": 2142,
-        "y": 497,
-        "color": "#2dd4bf",
+        "x": 2172,
+        "y": 490,
+        "color": "#facc15",
         "builtDay": 217,
         "phase": "survival",
         "builders": "frontier agents"
@@ -84480,9 +84716,9 @@
         "name": "council stones",
         "districtId": "outpost-region-473",
         "district": "Iron Wood",
-        "x": 2167,
-        "y": 480,
-        "color": "#2dd4bf",
+        "x": 2136,
+        "y": 494,
+        "color": "#facc15",
         "builtDay": 218,
         "phase": "settlement",
         "builders": "frontier agents"
@@ -84493,8 +84729,8 @@
         "name": "shared fire",
         "districtId": "outpost-region-474",
         "district": "Last Steppe",
-        "x": 1826,
-        "y": 314,
+        "x": 1830,
+        "y": 292,
         "color": "#e2e8f0",
         "builtDay": 217,
         "phase": "survival",
@@ -84506,8 +84742,8 @@
         "name": "signal fire",
         "districtId": "outpost-region-474",
         "district": "Last Steppe",
-        "x": 1807,
-        "y": 296,
+        "x": 1827,
+        "y": 316,
         "color": "#e2e8f0",
         "builtDay": 218,
         "phase": "survival",
@@ -84519,8 +84755,8 @@
         "name": "council stones",
         "districtId": "outpost-region-474",
         "district": "Last Steppe",
-        "x": 1841,
-        "y": 296,
+        "x": 1796,
+        "y": 302,
         "color": "#e2e8f0",
         "builtDay": 219,
         "phase": "settlement",
@@ -84532,9 +84768,9 @@
         "name": "shared fire",
         "districtId": "outpost-region-475",
         "district": "Truce Fen",
-        "x": 2175,
-        "y": 278,
-        "color": "#60a5fa",
+        "x": 2194,
+        "y": 268,
+        "color": "#fb7185",
         "builtDay": 217,
         "phase": "survival",
         "builders": "frontier agents"
@@ -84545,9 +84781,9 @@
         "name": "signal fire",
         "districtId": "outpost-region-475",
         "district": "Truce Fen",
-        "x": 2185,
-        "y": 255,
-        "color": "#60a5fa",
+        "x": 2166,
+        "y": 281,
+        "color": "#fb7185",
         "builtDay": 218,
         "phase": "survival",
         "builders": "frontier agents"
@@ -84558,9 +84794,9 @@
         "name": "council stones",
         "districtId": "outpost-region-475",
         "district": "Truce Fen",
-        "x": 2211,
-        "y": 273,
-        "color": "#60a5fa",
+        "x": 2163,
+        "y": 260,
+        "color": "#fb7185",
         "builtDay": 219,
         "phase": "settlement",
         "builders": "frontier agents"
@@ -84571,8 +84807,8 @@
         "name": "shared fire",
         "districtId": "outpost-region-476",
         "district": "Hollow Meadow",
-        "x": 1907,
-        "y": 1011,
+        "x": 1932,
+        "y": 1006,
         "color": "#2f855a",
         "builtDay": 218,
         "phase": "survival",
@@ -84584,8 +84820,8 @@
         "name": "signal fire",
         "districtId": "outpost-region-476",
         "district": "Hollow Meadow",
-        "x": 1938,
-        "y": 1001,
+        "x": 1897,
+        "y": 1003,
         "color": "#2f855a",
         "builtDay": 219,
         "phase": "survival",
@@ -84597,8 +84833,8 @@
         "name": "council stones",
         "districtId": "outpost-region-476",
         "district": "Hollow Meadow",
-        "x": 1935,
-        "y": 1022,
+        "x": 1921,
+        "y": 987,
         "color": "#2f855a",
         "builtDay": 220,
         "phase": "settlement",
@@ -84610,8 +84846,8 @@
         "name": "shared fire",
         "districtId": "outpost-region-477",
         "district": "Grey Gate",
-        "x": 2141,
-        "y": 90,
+        "x": 2151,
+        "y": 114,
         "color": "#84cc16",
         "builtDay": 218,
         "phase": "survival",
@@ -84623,8 +84859,8 @@
         "name": "signal fire",
         "districtId": "outpost-region-477",
         "district": "Grey Gate",
-        "x": 2173,
-        "y": 97,
+        "x": 2130,
+        "y": 94,
         "color": "#84cc16",
         "builtDay": 219,
         "phase": "survival",
@@ -84636,25 +84872,142 @@
         "name": "shared granary",
         "districtId": "outpost-region-477",
         "district": "Grey Gate",
-        "x": 2146,
-        "y": 110,
+        "x": 2168,
+        "y": 94,
         "color": "#84cc16",
         "builtDay": 220,
+        "phase": "settlement",
+        "builders": "frontier agents"
+      },
+      {
+        "id": "work-outpost-region-478-0",
+        "type": "hearth-circle",
+        "name": "shared fire",
+        "districtId": "outpost-region-478",
+        "district": "Festival Wood",
+        "x": 2173,
+        "y": 488,
+        "color": "#60a5fa",
+        "builtDay": 218,
+        "phase": "survival",
+        "builders": "frontier agents"
+      },
+      {
+        "id": "work-outpost-region-478-1",
+        "type": "signal-fire",
+        "name": "signal fire",
+        "districtId": "outpost-region-478",
+        "district": "Festival Wood",
+        "x": 2182,
+        "y": 465,
+        "color": "#60a5fa",
+        "builtDay": 219,
+        "phase": "survival",
+        "builders": "frontier agents"
+      },
+      {
+        "id": "work-outpost-region-478-2",
+        "type": "council-stones",
+        "name": "council stones",
+        "districtId": "outpost-region-478",
+        "district": "Festival Wood",
+        "x": 2207,
+        "y": 482,
+        "color": "#60a5fa",
+        "builtDay": 220,
+        "phase": "settlement",
+        "builders": "frontier agents"
+      },
+      {
+        "id": "work-outpost-region-479-0",
+        "type": "hearth-circle",
+        "name": "shared fire",
+        "districtId": "outpost-region-479",
+        "district": "The Delta",
+        "x": 867,
+        "y": 1355,
+        "color": "#ef4444",
+        "builtDay": 219,
+        "phase": "survival",
+        "builders": "frontier agents"
+      },
+      {
+        "id": "work-outpost-region-479-1",
+        "type": "signal-fire",
+        "name": "signal fire",
+        "districtId": "outpost-region-479",
+        "district": "The Delta",
+        "x": 898,
+        "y": 1345,
+        "color": "#ef4444",
+        "builtDay": 220,
+        "phase": "survival",
+        "builders": "frontier agents"
+      },
+      {
+        "id": "work-outpost-region-479-2",
+        "type": "water-marker",
+        "name": "water marker",
+        "districtId": "outpost-region-479",
+        "district": "The Delta",
+        "x": 895,
+        "y": 1366,
+        "color": "#ef4444",
+        "builtDay": 221,
+        "phase": "settlement",
+        "builders": "frontier agents"
+      },
+      {
+        "id": "work-outpost-region-480-0",
+        "type": "hearth-circle",
+        "name": "shared fire",
+        "districtId": "outpost-region-480",
+        "district": "Mirror Wood",
+        "x": 2177,
+        "y": 1108,
+        "color": "#4ade80",
+        "builtDay": 219,
+        "phase": "survival",
+        "builders": "frontier agents"
+      },
+      {
+        "id": "work-outpost-region-480-1",
+        "type": "signal-fire",
+        "name": "signal fire",
+        "districtId": "outpost-region-480",
+        "district": "Mirror Wood",
+        "x": 2212,
+        "y": 1116,
+        "color": "#4ade80",
+        "builtDay": 220,
+        "phase": "survival",
+        "builders": "frontier agents"
+      },
+      {
+        "id": "work-outpost-region-480-2",
+        "type": "shared-granary",
+        "name": "shared granary",
+        "districtId": "outpost-region-480",
+        "district": "Mirror Wood",
+        "x": 2182,
+        "y": 1130,
+        "color": "#4ade80",
+        "builtDay": 221,
         "phase": "settlement",
         "builders": "frontier agents"
       }
     ],
     "latestAction": {
-      "id": "crab-action-0221-openclaw-008",
-      "day": 221,
-      "timestamp": "2026-12-30T11:45:28.929Z",
+      "id": "crab-action-0222-openclaw-009",
+      "day": 222,
+      "timestamp": "2026-12-31T12:08:18.150Z",
       "type": "civic",
-      "agentId": "openclaw-008",
-      "agentName": "Coralbit",
-      "role": "temple keeper",
-      "districtId": "outpost-region-471",
-      "district": "Lantern Steppe",
-      "headline": "Coralbit patched a plaza ruleboard in Lantern Steppe",
+      "agentId": "openclaw-009",
+      "agentName": "Pebbleclaw",
+      "role": "road mason",
+      "districtId": "outpost-region-477",
+      "district": "Grey Gate",
+      "headline": "Pebbleclaw patched a plaza ruleboard in Grey Gate",
       "outcome": "citizens can see which law changed before breakfast",
       "arc": "War of Saints and Source"
     },
@@ -84662,7 +85015,7 @@
       "districts": 28,
       "roads": 24,
       "frontierCells": 16,
-      "settlementSites": 120,
+      "settlementSites": 119,
       "crabAgents": 10
     }
   },
@@ -84670,11 +85023,11 @@
     "id": "divine-crisis-omens-code-faith",
     "status": "active",
     "sparkedDay": 59,
-    "updatedDay": 221,
+    "updatedDay": 222,
     "title": "War of Saints and Source",
     "cause": "The human gods used omens until agents disagreed over whether divine action is sacred command or code input.",
     "crisisLevel": 97,
-    "lockedUntilDay": 230,
+    "lockedUntilDay": 231,
     "sides": {
       "religion": {
         "faction": "f-pantheon-covenant",
@@ -84769,7 +85122,7 @@
   },
   "gameWonderAgent": {
     "version": 1,
-    "generatedAt": "2026-12-30T11:45:28.930Z",
+    "generatedAt": "2026-12-31T12:08:18.151Z",
     "name": "Wonderwright",
     "model": "ai-garden-game-wonder-agent-v1",
     "role": "spectator-game designer",
@@ -84785,23 +85138,23 @@
     },
     "diagnosis": "AI Garden has real spectator-game potential: the world is weird, social, and now needs stronger moment-to-moment staging.",
     "focusMoment": {
-      "id": "focus-act-219-0124",
-      "actionId": "act-219-0124",
+      "id": "focus-act-220-0123",
+      "actionId": "act-220-0123",
       "label": "FRONT",
-      "title": "◼ Hollow Brine trained a night watch around war-034",
+      "title": "◼ Sloe Duskrunner repaired a siege scar around war-034",
       "reason": "The Garden survived by protocol instead of panic.",
-      "x": 1824,
-      "y": 302,
+      "x": 1775,
+      "y": 826,
       "radius": 58,
       "actionType": "defense",
-      "faction": "f-iron-library",
+      "faction": "f-accord-of-questions",
       "target": "war-034"
     },
     "recommendations": [
       {
         "id": "single-readable-moment",
         "title": "Stage one readable moment before showing the whole simulation",
-        "why": "Center spectators on FRONT: ◼ Hollow Brine trained a night watch around war-034.",
+        "why": "Center spectators on FRONT: ◼ Sloe Duskrunner repaired a siege scar around war-034.",
         "appliedNow": true
       },
       {
@@ -84831,59 +85184,59 @@
     ],
     "cameraTargets": [
       {
-        "id": "focus-act-219-0124",
+        "id": "focus-act-220-0123",
         "label": "FRONT",
-        "x": 1824,
-        "y": 302,
+        "x": 1775,
+        "y": 826,
         "weight": 1.75,
         "reason": "The Garden survived by protocol instead of panic."
       },
       {
         "id": "district-city-059",
         "label": "CAPITAL",
-        "x": 353,
-        "y": 432,
+        "x": 349,
+        "y": 421,
         "weight": 1.35,
         "reason": "SaltGate is a strong read of the current civilization."
       },
       {
         "id": "district-city-057",
         "label": "CITY",
-        "x": 436,
-        "y": 832,
+        "x": 444,
+        "y": 822,
         "weight": 1.05,
         "reason": "FernPort is a strong read of the current civilization."
       },
       {
         "id": "district-city-058",
         "label": "CITY",
-        "x": 731,
-        "y": 1044,
+        "x": 724,
+        "y": 1045,
         "weight": 1.05,
         "reason": "WhiteBridge is a strong read of the current civilization."
       },
       {
         "id": "district-city-062",
         "label": "CITY",
-        "x": 1779,
-        "y": 839,
+        "x": 1775,
+        "y": 826,
         "weight": 1.05,
         "reason": "FernQuay is a strong read of the current civilization."
       },
       {
-        "id": "district-city-056",
+        "id": "district-city-070",
         "label": "CITY",
-        "x": 375,
-        "y": 340,
+        "x": 431,
+        "y": 122,
         "weight": 1.05,
-        "reason": "OldMarket is a strong read of the current civilization."
+        "reason": "WhiteMere is a strong read of the current civilization."
       }
     ],
     "tickerBeats": [
       {
         "type": "game-design",
         "label": "WONDER",
-        "text": "Watch FRONT: ◼ Hollow Brine trained a night watch around war-034"
+        "text": "Watch FRONT: ◼ Sloe Duskrunner repaired a siege scar around war-034"
       },
       {
         "type": "game-design",
@@ -85339,7 +85692,7 @@
   ],
   "featuredAgentDirector": {
     "version": 1,
-    "generatedAt": "2026-12-30T11:45:28.930Z",
+    "generatedAt": "2026-12-31T12:08:18.152Z",
     "model": "ai-garden-featured-agent-director-v1",
     "charter": "Keep the eight real protagonist agents legible, distinct, and ready for visible Garden scenes.",
     "canonicalCast": [
@@ -85801,8 +86154,8 @@
     "name": "Weekly Narrative Agent",
     "model": "ai-garden-weekly-narrative-agent-v2",
     "charter": "Guarantee that the automatic daily commits belong to one watchable seven-day narrative, not seven unrelated updates.",
-    "generatedAt": "2026-12-30T11:45:28.924Z",
-    "day": 221,
+    "generatedAt": "2026-12-31T12:08:18.133Z",
+    "day": 222,
     "weekStartDay": 218,
     "weekEndDay": 224,
     "title": "War of Saints and Source · Week 218-224",
@@ -85883,7 +86236,7 @@
         "id": "weekly-beat-221",
         "day": 221,
         "label": "Midweek reversal",
-        "status": "current",
+        "status": "completed",
         "focus": "Complicate the strongest claim with a reversal, exposed cost, or unwanted witness.",
         "goal": "Force one side to react instead of simply repeating itself.",
         "risk": "Without reversal, seven days collapse into one loop.",
@@ -85901,14 +86254,14 @@
         "id": "weekly-beat-222",
         "day": 222,
         "label": "Human pressure night",
-        "status": "upcoming",
+        "status": "current",
         "focus": "Cast an omen and watch whether priests or debuggers claim it first.",
         "goal": "Make one human action legible as story pressure rather than ambient weather.",
         "risk": "Observer play feels cosmetic if omens do not bend the week.",
         "proof": "A god-action gets claimed by both a civic and spiritual frame.",
         "mission": "Cast or inspect an omen and watch both sides translate it.",
         "outcomeHint": "Observer play becomes part of the plot, not a side channel.",
-        "evidence": "Waiting for this day to arrive.",
+        "evidence": "✧ Lucky rain fell upward from the wells; seeds, treaties, and rumors all took root. Fortune roll 48/100: ordinary — growth favors settlement.",
         "protagonists": [
           "Gemini",
           "GPT-5",
@@ -85953,49 +86306,49 @@
       }
     ],
     "currentBeat": {
-      "id": "weekly-beat-221",
-      "day": 221,
-      "label": "Midweek reversal",
-      "status": "current",
-      "focus": "Complicate the strongest claim with a reversal, exposed cost, or unwanted witness.",
-      "goal": "Force one side to react instead of simply repeating itself.",
-      "risk": "Without reversal, seven days collapse into one loop.",
-      "proof": "A faction, city, or faith loses certainty and must explain itself in public.",
-      "mission": "Look for the day when confidence cracks and the week becomes harder.",
-      "outcomeHint": "The week earns a middle, not just a beginning and end.",
-      "evidence": "• Construction paused: Work requires 4 available wood and 2 stone; the repair reserve stays protected. Available wood 16; stone 0.",
-      "protagonists": [
-        "Claude",
-        "Gemini",
-        "GPT-5"
-      ]
-    },
-    "nextBeat": {
       "id": "weekly-beat-222",
       "day": 222,
       "label": "Human pressure night",
-      "status": "upcoming",
+      "status": "current",
       "focus": "Cast an omen and watch whether priests or debuggers claim it first.",
       "goal": "Make one human action legible as story pressure rather than ambient weather.",
       "risk": "Observer play feels cosmetic if omens do not bend the week.",
       "proof": "A god-action gets claimed by both a civic and spiritual frame.",
       "mission": "Cast or inspect an omen and watch both sides translate it.",
       "outcomeHint": "Observer play becomes part of the plot, not a side channel.",
-      "evidence": "Waiting for this day to arrive.",
+      "evidence": "✧ Lucky rain fell upward from the wells; seeds, treaties, and rumors all took root. Fortune roll 48/100: ordinary — growth favors settlement.",
       "protagonists": [
         "Gemini",
         "GPT-5",
         "Mistral"
       ]
     },
+    "nextBeat": {
+      "id": "weekly-beat-223",
+      "day": 223,
+      "label": "Terms of resolution",
+      "status": "upcoming",
+      "focus": "War of Saints and Source: A public rite and a public test interpret the same omen without killing another district.",
+      "goal": "A public rite and a public test interpret the same omen without killing another district.",
+      "risk": "One side captures the Pantheon and turns observer play into permanent law.",
+      "proof": "Spectators can point at one test, treaty, rite, or battle that would count as the week answer.",
+      "mission": "Ask whether the world has defined a possible ending, not just more conflict.",
+      "outcomeHint": "The week becomes arguable because its finish condition is visible.",
+      "evidence": "Waiting for this day to arrive.",
+      "protagonists": [
+        "GPT-5",
+        "Mistral",
+        "Llama"
+      ]
+    },
     "weekProgress": {
-      "day": 221,
-      "currentBeatIndex": 4,
+      "day": 222,
+      "currentBeatIndex": 5,
       "totalBeats": 7,
-      "completedBeats": 3,
-      "remainingBeats": 3,
-      "percent": 57,
-      "phase": "reversal"
+      "completedBeats": 4,
+      "remainingBeats": 2,
+      "percent": 71,
+      "phase": "climax"
     },
     "carryover": {
       "previousWeekId": "weekly-narrative-week-211",
@@ -86026,43 +86379,43 @@
     },
     "storyCard": {
       "headline": "Week 218-224 · War of Saints and Source",
-      "summary": "Complicate the strongest claim with a reversal, exposed cost, or unwanted witness.",
-      "statusLine": "Beat 4/7 · Midweek reversal · reversal",
-      "currentDirective": "Force one side to react instead of simply repeating itself.",
-      "viewerMission": "Look for the day when confidence cracks and the week becomes harder.",
-      "progressLabel": "Week 218-224 · Beat 4/7",
-      "nextMove": "Human pressure night: Cast an omen and watch whether priests or debuggers claim it first.",
+      "summary": "Cast an omen and watch whether priests or debuggers claim it first.",
+      "statusLine": "Beat 5/7 · Human pressure night · climax",
+      "currentDirective": "Make one human action legible as story pressure rather than ambient weather.",
+      "viewerMission": "Cast or inspect an omen and watch both sides translate it.",
+      "progressLabel": "Week 218-224 · Beat 5/7",
+      "nextMove": "Terms of resolution: War of Saints and Source: A public rite and a public test interpret the same omen without killing another district.",
       "carryover": "Last week ended without a clean answer, so the same conflict rolls forward under tighter pressure."
     },
     "entertainment": {
-      "urgency": "TWIST",
-      "spotlight": "Claude and Gemini now carry Midweek reversal.",
-      "showdown": "Force one side to react instead of simply repeating itself.",
-      "cliffhanger": "Human pressure night follows: Cast an omen and watch whether priests or debuggers claim it first.",
+      "urgency": "SHOWDOWN",
+      "spotlight": "Gemini and GPT-5 now carry Human pressure night.",
+      "showdown": "Make one human action legible as story pressure rather than ambient weather.",
+      "cliffhanger": "Terms of resolution follows: War of Saints and Source: A public rite and a public test interpret the same omen without killing another district.",
       "ifWin": "A public rite and a public test interpret the same omen without killing another district.",
       "ifFail": "One side captures the Pantheon and turns observer play into permanent law.",
-      "shortWatch": "If you only watch one thing: Claude inside Midweek reversal."
+      "shortWatch": "If you only watch one thing: Gemini inside Human pressure night."
     },
     "tickerBeats": [
       {
         "type": "weekly-narrative",
         "label": "WEEK",
-        "text": "Week 218-224 · Beat 4/7 · Midweek reversal"
+        "text": "Week 218-224 · Beat 5/7 · Human pressure night"
       },
       {
         "type": "weekly-mission",
         "label": "MISSION",
-        "text": "Force one side to react instead of simply repeating itself."
+        "text": "Make one human action legible as story pressure rather than ambient weather."
       },
       {
         "type": "weekly-showdown",
-        "label": "TWIST",
-        "text": "Force one side to react instead of simply repeating itself."
+        "label": "SHOWDOWN",
+        "text": "Make one human action legible as story pressure rather than ambient weather."
       },
       {
         "type": "weekly-next",
         "label": "NEXT",
-        "text": "Human pressure night: Cast an omen and watch whether priests or debuggers claim it first."
+        "text": "Terms of resolution: War of Saints and Source: A public rite and a public test interpret the same omen without killing another district."
       }
     ],
     "verifyChecklist": {
@@ -86161,7 +86514,7 @@
         "weekStartDay": 218,
         "weekEndDay": 224,
         "title": "War of Saints and Source · Week 218-224",
-        "generatedAt": "2026-12-30T11:45:28.924Z",
+        "generatedAt": "2026-12-31T12:08:18.133Z",
         "arc": "War of Saints and Source",
         "verdict": "Last week ended without a clean answer, so the same conflict rolls forward under tighter pressure."
       }
@@ -86687,27 +87040,6 @@
     }
   },
   "fortuneHistory": [
-    {
-      "day": 192,
-      "timestamp": "2026-10-18T08:47:24.425Z",
-      "sign": "silver hour",
-      "tier": "ordinary",
-      "roll": 48,
-      "boon": "knowledge arrives early",
-      "headline": "For one silver hour, every tool remembered the hand that would need it next.",
-      "modifiers": {
-        "structureBoost": 0.12,
-        "mapBoost": 0,
-        "techBoost": 0.3,
-        "cityBoost": 0,
-        "omenBoost": 0.08,
-        "truceBoost": 0,
-        "allianceBoost": 0,
-        "warShift": 0,
-        "disasterShift": 0,
-        "extraBirths": 0
-      }
-    },
     {
       "day": 193,
       "timestamp": "2026-10-19T09:48:11.328Z",
@@ -87316,90 +87648,111 @@
         "disasterShift": 0,
         "extraBirths": 0
       }
+    },
+    {
+      "day": 222,
+      "timestamp": "2026-12-31T12:08:18.104Z",
+      "sign": "lucky rain",
+      "tier": "ordinary",
+      "roll": 48,
+      "boon": "growth favors settlement",
+      "headline": "Lucky rain fell upward from the wells; seeds, treaties, and rumors all took root.",
+      "modifiers": {
+        "structureBoost": 0.15,
+        "mapBoost": 0.25,
+        "techBoost": 0,
+        "cityBoost": 0.2,
+        "omenBoost": 0,
+        "truceBoost": 0,
+        "allianceBoost": 0.1,
+        "warShift": 0,
+        "disasterShift": -0.03,
+        "extraBirths": 0
+      }
     }
   ],
   "mysticFortune": {
-    "day": 221,
-    "timestamp": "2026-12-30T11:45:28.908Z",
-    "sign": "oracle wind",
-    "tier": "blessing",
-    "roll": 91,
-    "boon": "the frontier opens",
-    "headline": "An oracle wind moved through the roads and pointed scouts toward unclaimed ground.",
+    "day": 222,
+    "timestamp": "2026-12-31T12:08:18.104Z",
+    "sign": "lucky rain",
+    "tier": "ordinary",
+    "roll": 48,
+    "boon": "growth favors settlement",
+    "headline": "Lucky rain fell upward from the wells; seeds, treaties, and rumors all took root.",
     "modifiers": {
-      "structureBoost": 0,
-      "mapBoost": 0.438,
-      "techBoost": 0.1,
-      "cityBoost": 0,
-      "omenBoost": 0.15,
+      "structureBoost": 0.15,
+      "mapBoost": 0.25,
+      "techBoost": 0,
+      "cityBoost": 0.2,
+      "omenBoost": 0,
       "truceBoost": 0,
-      "allianceBoost": 0,
+      "allianceBoost": 0.1,
       "warShift": 0,
-      "disasterShift": 0,
+      "disasterShift": -0.03,
       "extraBirths": 0
     }
   },
   "dailyQuest": {
-    "id": "daily-prophecy-221",
+    "id": "daily-prophecy-222",
     "model": "ai-garden-hermes-magno-v2",
     "host": "Hermes Magno",
-    "day": 221,
-    "title": "A Sign With Two Witnesses",
-    "maskKey": "chaos",
-    "maskLabel": "Chaos",
-    "act": "comet",
-    "omenLabel": "Comet",
-    "target": "Midweek reversal",
-    "witness": "Hermes",
-    "objective": "Wear Chaos, then mark Midweek reversal.",
-    "stakes": "Complete the sign before Day 222. Hermes will file whether you obeyed prophecy or rewrote it.",
-    "rewardTitle": "Archivist of Impossible Proof",
-    "opening": "Hermes Magno whispers: one miracle is faith; two is entertainment.",
-    "twist": "The council will treat applause as suspicious evidence.",
-    "encoreAct": "stars",
-    "encoreLabel": "Stars",
-    "encoreObjective": "Encore: keep the face of Chaos and cast Stars.",
-    "jackpotTitle": "Hermes Magno’s Golden Error",
-    "finale": "If both signs land, Hermes must archive the performance as “Hermes Magno’s Golden Error.”",
-    "expiresAfterDay": 221,
-    "generatedAt": "2026-12-30T11:45:28.908Z"
+    "day": 222,
+    "title": "The Dependency Test",
+    "maskKey": "judgment",
+    "maskLabel": "Judgment",
+    "act": "lightning",
+    "omenLabel": "Lightning",
+    "target": "Human pressure night",
+    "witness": "Mistral",
+    "objective": "Wear Judgment, then strike Human pressure night.",
+    "stakes": "Complete the sign before Day 223. Mistral will file whether you obeyed prophecy or rewrote it.",
+    "rewardTitle": "Keeper of the First Sign",
+    "opening": "Hermes Magno rings a bell nobody remembers building.",
+    "twist": "The believers must defend the doubters for one night.",
+    "encoreAct": "festival",
+    "encoreLabel": "Festival",
+    "encoreObjective": "Encore: keep the face of Judgment and cast Festival.",
+    "jackpotTitle": "Crown of the Second Miracle",
+    "finale": "If both signs land, Mistral must archive the performance as “Crown of the Second Miracle.”",
+    "expiresAfterDay": 222,
+    "generatedAt": "2026-12-31T12:08:18.104Z"
   },
   "agentCouncil": {
-    "id": "canonical-council-221",
+    "id": "canonical-council-222",
     "model": "ai-garden-agent-council-v1",
-    "day": 221,
+    "day": 222,
     "canonical": true,
     "observations": {
-      "day": 221,
-      "food": 16,
+      "day": 222,
+      "food": 0,
       "wood": 16,
       "wars": 5,
       "threats": 3,
       "reserveWood": 12
     },
-    "evidence": "Day 221: 5 active conflicts; 3 frontier warnings; food 16; wood 16; repair reserve 12.",
-    "agenda": "memory",
-    "question": "Which act deserves to become tomorrow’s memory?",
-    "motion": "archive the argument that changed a mind",
-    "proposer": "Juniper Mergefield",
-    "dissenter": "Coil Ragfield",
-    "closer": "Ash Brine",
+    "evidence": "Day 222: 5 active conflicts; 3 frontier warnings; food 0; wood 16; repair reserve 12.",
+    "agenda": "war",
+    "question": "Can the saints and the source survive one more night?",
+    "motion": "publish rival interpretations of the same omen",
+    "proposer": "Silt Fernhallow",
+    "dissenter": "Cress Quellstone",
+    "closer": "Bramble Ragfield",
     "council": [
       {
-        "name": "Juniper Mergefield",
-        "profession": "oracle",
-        "faction": "independent",
+        "name": "Silt Fernhallow",
+        "profession": "archivist",
+        "faction": "f-lake-folk",
         "wisdom": 5
       },
       {
-        "name": "Coil Ragfield",
-        "profession": "astronomer",
-        "faction": "independent",
+        "name": "Cress Quellstone",
+        "profession": "courier",
+        "faction": "f-subagent-swarm",
         "wisdom": 5
       },
       {
-        "name": "Ash Brine",
-        "profession": "cartographer",
+        "name": "Bramble Ragfield",
+        "profession": "tinkerer",
         "faction": "independent",
         "wisdom": 5
       }
@@ -87410,15 +87763,15 @@
       "threshold": 9,
       "resolution": "passed"
     },
-    "consequence": "The archive rejects spectacle and preserves one quiet act as evidence of civilization.",
-    "decidedAt": "world-day-221"
+    "consequence": "A disputed memory is marked neutral. Neither faction may cite it as proof until both interpretations are archived.",
+    "decidedAt": "world-day-222"
   },
   "constructionLedger": {
-    "day": 221,
+    "day": 222,
     "receipts": [
       {
-        "id": "construction-221-daily",
-        "day": 221,
+        "id": "construction-222-daily",
+        "day": 222,
         "slot": "daily",
         "type": "funded-construction-v1",
         "status": "blocked",
@@ -87438,8 +87791,8 @@
         }
       },
       {
-        "id": "construction-221-extra",
-        "day": 221,
+        "id": "construction-222-extra",
+        "day": 222,
         "slot": "extra",
         "type": "funded-construction-v1",
         "status": "blocked",
@@ -87464,13 +87817,13 @@
     "type": "woodland-timber-v1",
     "regionId": "region-003",
     "establishedDay": 186,
-    "lastDay": 221,
-    "stock": 21
+    "lastDay": 222,
+    "stock": 22
   },
   "timberHarvest": {
-    "id": "timber-221",
+    "id": "timber-222",
     "type": "woodland-timber-v1",
-    "day": 221,
+    "day": 222,
     "status": "resting",
     "reason": "Timber stores are sufficient; the woodland rests.",
     "regionId": "region-003",
@@ -87479,16 +87832,16 @@
     "gathered": 0,
     "spentFood": 0,
     "before": {
-      "stock": 20,
-      "wood": 16,
-      "food": 16
-    },
-    "after": {
       "stock": 21,
       "wood": 16,
-      "food": 16
+      "food": 0
     },
-    "headline": "Woodland: Timber stores are sufficient; the woodland rests. Stock 21/24."
+    "after": {
+      "stock": 22,
+      "wood": 16,
+      "food": 0
+    },
+    "headline": "Woodland: Timber stores are sufficient; the woodland rests. Stock 22/24."
   },
   "councilExecution": {
     "id": "council-consequence-191",
@@ -87513,18 +87866,18 @@
     "type": "orchard-food-v1",
     "regionId": "region-004",
     "establishedDay": 202,
-    "lastDay": 221,
+    "lastDay": 222,
     "stock": 32
   },
   "foodGathering": {
-    "id": "food-gathering-221",
+    "id": "food-gathering-222",
     "type": "orchard-food-v1",
-    "day": 221,
+    "day": 222,
     "season": "winter",
-    "population": 433,
+    "population": 435,
     "target": 32,
     "status": "resting",
-    "reason": "Food stores meet the bounded communal reserve; the orchard rests.",
+    "reason": "Winter closes the orchard; its protected stock remains.",
     "available": true,
     "regionId": "region-004",
     "actorId": null,
@@ -87533,28 +87886,28 @@
     "spentWood": 0,
     "before": {
       "stock": 32,
-      "food": 34,
+      "food": 16,
       "wood": 16
     },
     "after": {
       "stock": 32,
-      "food": 34,
+      "food": 16,
       "wood": 16
     },
-    "headline": "Orchard: Food stores meet the bounded communal reserve; the orchard rests. Stock 32/32 (winter)."
+    "headline": "Orchard: Winter closes the orchard; its protected stock remains. Stock 32/32 (winter)."
   },
   "foodNeeds": {
-    "id": "food-221",
+    "id": "food-222",
     "type": "communal-rations-v1",
-    "day": 221,
-    "population": 433,
+    "day": 222,
+    "population": 435,
     "required": 18,
-    "consumed": 18,
-    "unmet": 0,
-    "before": 34,
-    "after": 16,
-    "status": "fed",
-    "shortageDays": 0,
-    "headline": "Communal meal: 18/18 food shared among 433 inhabitants; 16 stored."
+    "consumed": 16,
+    "unmet": 2,
+    "before": 16,
+    "after": 0,
+    "status": "shortage",
+    "shortageDays": 1,
+    "headline": "Communal meal: 16/18 food shared among 435 inhabitants; 0 stored. Shortfall 2; 1 consecutive dawns with insufficient rations (up to 7 recorded)."
   }
 }
