@@ -145,18 +145,22 @@ test('the actual daemon gathers before funded works and publishes conserved rece
     assert.equal(result.status, 0, result.stderr);
     const after = JSON.parse(fs.readFileSync(file, 'utf8'));
     assert.equal(after.chronicle.day, world.chronicle.day + 2);
-    assert.equal(after.structures.length, world.structures.length + 1);
-    assert.equal(after.economy.resources.wood, 4);
-    assert.equal(after.economy.resources.stone, 0);
+    // The finite quarry now supplies stone, so both dawns can fund a work.
+    assert.equal(after.structures.length, world.structures.length + 2);
+    assert.equal(after.economy.resources.wood, 0);
+    assert.equal(after.economy.resources.stone, 2);
     const meals = after.history.slice(-2).flatMap(h => h.events).filter(e => e.kind === 'food-needs');
     assert.equal(meals.length, 2);
-    assert.equal(after.economy.resources.food, 296 - meals.reduce((sum, e) => sum + e.foodNeeds.consumed, 0));
+    const quarries = after.history.slice(-2).flatMap(h => h.events).filter(e => e.kind === 'stone-quarry');
+    assert.equal(quarries.length, 2);
+    const quarryFood = quarries.reduce((sum, e) => sum + e.stoneQuarry.spentFood, 0);
+    assert.equal(after.economy.resources.food, 296 - quarryFood - meals.reduce((sum, e) => sum + e.foodNeeds.consumed, 0));
     assert.equal(after.economy.repairReserveWood, 12);
     assert.equal(after.woodlandStock.stock, 17);
     const events = after.history.slice(-2).flatMap(h => h.events);
     assert.equal(events.filter(e => e.kind === 'timber-harvest').length, 2);
-    assert.equal(events.filter(e => e.kind === 'structure').length, 1);
-    assert.ok(events.some(e => e.kind === 'construction-blocked'));
+    assert.equal(events.filter(e => e.kind === 'structure').length, 2);
+    assert.ok(!events.some(e => e.kind === 'construction-blocked'));
     const validation = spawnSync(process.execPath, [path.join(directory, 'scripts/validate-world-state.js')], { encoding: 'utf8', timeout: 15000 });
     assert.equal(validation.status, 0, validation.stderr);
   } finally { fs.rmSync(directory, { recursive: true, force: true }); }

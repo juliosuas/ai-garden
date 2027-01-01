@@ -16,6 +16,7 @@ const { COST, SLOTS, TYPE } = require('./construction');
 const food = require('./food-needs');
 const gathering = require('./food-gathering');
 const timber = require('./timber-harvest');
+const quarry = require('./stone-quarry');
 
 const ROOT = path.join(__dirname, '..');
 const WORLD_PATH = process.env.AI_GARDEN_WORLD_PATH || path.join(ROOT, 'experiments', 'world-state.json');
@@ -169,6 +170,27 @@ if (world) {
     } else {
       check(harvest.actorId === null, 'unfulfilled timber gathering cannot claim a worker');
     }
+  }
+  const quarryStock = world.quarryStock;
+  const quarryReceipt = world.stoneQuarry;
+  if (quarryStock) {
+    check(quarry.sourceValid(quarryStock, (world.chronicle || {}).day) &&
+      (world.map?.regions || []).some(r => r.id === quarryStock.regionId),
+      'quarryStock must be one finite source tied to an existing region');
+    check(quarryReceipt && quarryReceipt.day === quarryStock.lastDay && quarryReceipt.regionId === quarryStock.regionId &&
+      quarryReceipt.after && quarryReceipt.after.stock === quarryStock.stock,
+      'quarryStock requires its latest once-only quarry receipt');
+  }
+  if (quarryReceipt) {
+    check(quarry.validReceipt(quarryReceipt, (world.chronicle || {}).day),
+      'stoneQuarry must conserve one finite quarry, its stone yield and its food cost');
+    if (quarryReceipt.status === 'quarried') {
+      check((world.citizens || []).some(c => c && c.id === quarryReceipt.actorId && c.profession === 'miner'),
+        'stone quarrying needs a recorded miner');
+    }
+    check(quarryStock ? quarryReceipt.regionId === quarryStock.regionId
+      : quarryReceipt.regionId === null && quarryReceipt.before?.stock === null,
+      'stoneQuarry receipt must match its quarry');
   }
   // Historical structures need no migration. Only new funded works carry this
   // contract; the latest bounded ledger survives chronicle retention and reload.
