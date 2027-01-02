@@ -1,0 +1,24 @@
+name: CI smoke
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run unit and characterization tests
+        run: node --test scripts/*.test.js
+      - name: Validate canonical world state
+        run: node scripts/validate-world-state.js
+      - name: Run spectator playtest
+        run: node scripts/playtest-subagent.js
